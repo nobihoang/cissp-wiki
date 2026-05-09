@@ -199,8 +199,7 @@ td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertica
 
   /* Fix margin-left set via inline style or Tailwind utility on mobile */
   function fixLayout() {
-    if (window.innerWidth > 768) return;
-    var main = document.querySelector('main, .main, #main');
+      var main = document.querySelector('main, .main, #main');
     if (!main) return;
     main.style.marginLeft = '0';
     /* ensure top padding for hamburger */

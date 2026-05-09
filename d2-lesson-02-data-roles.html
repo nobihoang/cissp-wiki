@@ -24,8 +24,11 @@ td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertica
 .nav-prev{background:#f1f5f9;color:#475569}
 .nav-next{background:#2563eb;color:white}
 </style>
+<link rel="stylesheet" href="_responsive.css">
 </head>
 <body class="bg-gray-50">
+<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
 <!-- SIDEBAR -->
 <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
@@ -251,4 +254,57 @@ td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertica
 
 </div>
 </main>
+
+<script>
+(function () {
+  function getSidebar() {
+    return document.querySelector('aside, nav.sidebar, .sidebar');
+  }
+  function getOverlay() {
+    return document.getElementById('sidebar-overlay');
+  }
+
+  window.toggleSidebar = function () {
+    var sb = getSidebar();
+    var ov = getOverlay();
+    if (!sb) return;
+    var opening = !sb.classList.contains('sidebar-open');
+    sb.classList.toggle('sidebar-open', opening);
+    if (ov) ov.classList.toggle('active', opening);
+    document.getElementById('hamburger-btn').textContent = opening ? '✕' : '☰';
+  };
+
+  /* Fix margin-left set via inline style or Tailwind utility on mobile */
+  function fixLayout() {
+    if (window.innerWidth > 768) return;
+    var main = document.querySelector('main, .main, #main');
+    if (!main) return;
+    main.style.marginLeft = '0';
+    /* ensure top padding for hamburger */
+    var curPad = parseInt(getComputedStyle(main).paddingTop) || 0;
+    if (curPad < 56) main.style.paddingTop = '4rem';
+  }
+
+  /* Close sidebar when a nav link is clicked on mobile */
+  document.addEventListener('DOMContentLoaded', function () {
+    fixLayout();
+    var sb = getSidebar();
+    if (!sb) return;
+    sb.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+          sb.classList.remove('sidebar-open');
+          var ov = getOverlay();
+          if (ov) ov.classList.remove('active');
+          var btn = document.getElementById('hamburger-btn');
+          if (btn) btn.textContent = '☰';
+        }
+      });
+    });
+  });
+
+  window.addEventListener('resize', fixLayout);
+})();
+</script>
+
 </body></html>

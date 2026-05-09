@@ -61,8 +61,11 @@ tr:last-child td{border-bottom:none}
 .footer-links a{display:inline-block;background:white;color:#92400e;font-weight:700;padding:.65rem 1.5rem;border-radius:.5rem;font-size:.9rem;transition:opacity .15s}
 .footer-links a:hover{opacity:.9}
 </style>
+<link rel="stylesheet" href="_responsive.css">
 </head>
 <body>
+<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
 <!-- SIDEBAR -->
 <nav class="sidebar">
@@ -387,5 +390,58 @@ tr:last-child td{border-bottom:none}
 
 </div>
 </main>
+
+<script>
+(function () {
+  function getSidebar() {
+    return document.querySelector('aside, nav.sidebar, .sidebar');
+  }
+  function getOverlay() {
+    return document.getElementById('sidebar-overlay');
+  }
+
+  window.toggleSidebar = function () {
+    var sb = getSidebar();
+    var ov = getOverlay();
+    if (!sb) return;
+    var opening = !sb.classList.contains('sidebar-open');
+    sb.classList.toggle('sidebar-open', opening);
+    if (ov) ov.classList.toggle('active', opening);
+    document.getElementById('hamburger-btn').textContent = opening ? '✕' : '☰';
+  };
+
+  /* Fix margin-left set via inline style or Tailwind utility on mobile */
+  function fixLayout() {
+    if (window.innerWidth > 768) return;
+    var main = document.querySelector('main, .main, #main');
+    if (!main) return;
+    main.style.marginLeft = '0';
+    /* ensure top padding for hamburger */
+    var curPad = parseInt(getComputedStyle(main).paddingTop) || 0;
+    if (curPad < 56) main.style.paddingTop = '4rem';
+  }
+
+  /* Close sidebar when a nav link is clicked on mobile */
+  document.addEventListener('DOMContentLoaded', function () {
+    fixLayout();
+    var sb = getSidebar();
+    if (!sb) return;
+    sb.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+          sb.classList.remove('sidebar-open');
+          var ov = getOverlay();
+          if (ov) ov.classList.remove('active');
+          var btn = document.getElementById('hamburger-btn');
+          if (btn) btn.textContent = '☰';
+        }
+      });
+    });
+  });
+
+  window.addEventListener('resize', fixLayout);
+})();
+</script>
+
 </body>
 </html>

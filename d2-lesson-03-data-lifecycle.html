@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data Lifecycle &amp; Data States | CISSP D2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:'Inter',sans-serif}
+.callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#2563eb;color:white}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+  <div class="px-4 py-4 border-b border-slate-700">
+    <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+    <a href="domain-2-asset-security.html" class="block mt-2 font-bold text-blue-400 text-sm">D2: Asset Security</a>
+    <span class="text-slate-500 text-xs">5 Lessons · 10%</span>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+    <a href="d2-lesson-01-classification.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">01 Data Classification</a>
+    <a href="d2-lesson-02-data-roles.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">02 Data Ownership Roles</a>
+    <a href="d2-lesson-03-data-lifecycle.html" class="flex items-center px-3 py-2 rounded-lg bg-blue-700 text-white font-semibold">03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-04-destruction-retention.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">04 Destruction &amp; Retention</a>
+    <a href="d2-lesson-05-privacy-controls.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">05 Privacy Controls</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="min-h-screen p-8" style="margin-left:260px">
+<div class="max-w-3xl">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm text-slate-500 mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> ›
+    <a href="domain-2-asset-security.html" class="hover:text-blue-600">D2: Asset Security</a> ›
+    Data Lifecycle &amp; States
+  </div>
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-xl p-6 mb-6">
+    <div class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 2 · Lesson 3 of 5</div>
+    <h1 class="text-2xl font-bold mb-1">Data Lifecycle &amp; Data States</h1>
+    <p class="text-blue-200 text-sm">Vòng đời Dữ liệu &amp; Trạng thái Dữ liệu</p>
+  </div>
+
+  <!-- THEORY -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Theory</h2>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Data Lifecycle Stages &amp; Controls</h3>
+    <p class="text-slate-600 text-sm mb-3">Data passes through six stages from creation to destruction. Security controls must be applied at <strong>every stage</strong> — there is no safe gap in the lifecycle.</p>
+    <table>
+      <tr><th>Stage</th><th>Tiếng Việt</th><th>Key Controls</th><th>TS Example</th></tr>
+      <tr>
+        <td><strong>Create</strong></td>
+        <td>Tạo</td>
+        <td>Input validation, classification at ingestion, consent capture</td>
+        <td>Customer submits loan application; KYC data captured via Partner C/Platform C onboarding</td>
+      </tr>
+      <tr>
+        <td><strong>Store</strong></td>
+        <td>Lưu trữ</td>
+        <td>Encryption at rest, access control (RBAC), backup and recovery, integrity controls</td>
+        <td>AES-256-CTR in PostgreSQL (Platform C); signed PDFs in GCS; card tokens in encrypted store</td>
+      </tr>
+      <tr>
+        <td><strong>Use</strong></td>
+        <td>Sử dụng</td>
+        <td>Authorization enforcement, audit logging, need-to-know access, minimize in-memory exposure</td>
+        <td>Credit scoring service processes income data; AML screening queries customer profile</td>
+      </tr>
+      <tr>
+        <td><strong>Share</strong></td>
+        <td>Chia sẻ</td>
+        <td>Encryption in transit (TLS/mTLS), data sharing agreements (DPA/NDA), data minimization in payloads</td>
+        <td>Send credit score to Partner A via H2H; AML check with AML Vendor; biometric verify with eKYC Vendor</td>
+      </tr>
+      <tr>
+        <td><strong>Archive</strong></td>
+        <td>Lưu trữ lâu dài</td>
+        <td>Retention schedule compliance, continued encryption, restricted access, integrity verification</td>
+        <td>Closed Partner A loan records archived to cold GCS storage after 2 years; access restricted to compliance team</td>
+      </tr>
+      <tr>
+        <td><strong>Destroy</strong></td>
+        <td>Hủy</td>
+        <td>NIST SP 800-88 method appropriate to media, verification and documentation of destruction</td>
+        <td>Platform B 30-day soft-delete window expires; NIST media sanitization for decommissioned hardware</td>
+      </tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-5">Data States &amp; Their Controls</h3>
+    <p class="text-slate-600 text-sm mb-3">At any point in its lifecycle, data exists in one of three states. Each state requires different protection mechanisms:</p>
+    <table>
+      <tr><th>State</th><th>Tiếng Việt</th><th>Controls</th></tr>
+      <tr>
+        <td><strong>At Rest</strong></td>
+        <td>Lưu trữ (tĩnh)</td>
+        <td>AES-256 encryption, full-disk encryption (FDE), database encryption, access control lists, key management (Vault)</td>
+      </tr>
+      <tr>
+        <td><strong>In Transit</strong></td>
+        <td>Truyền tải</td>
+        <td>TLS 1.3, mTLS (mutual authentication), VPN tunnels, SFTP, certificate pinning</td>
+      </tr>
+      <tr>
+        <td><strong>In Use</strong></td>
+        <td>Đang xử lý</td>
+        <td>Secure enclaves (Intel SGX, AWS Nitro), minimize exposure time, memory scrubbing, process isolation</td>
+      </tr>
+    </table>
+
+    <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3">
+      <p class="text-sm font-semibold text-red-800 mb-1">In Use — The Hardest State to Protect</p>
+      <p class="text-sm text-red-700">When data is actively being processed, it must be decrypted in RAM. Standard encryption does not apply to data in memory. This is why secure enclaves (isolated memory regions that prevent even the OS from reading the data) are used for the most sensitive operations. Memory-scrapers and cold-boot attacks target this state specifically.</p>
+    </div>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Data Minimization</h3>
+    <p class="text-slate-600 text-sm">A core GDPR principle: <strong>collect only what is necessary</strong> for the stated purpose, and <strong>retain only as long as necessary</strong>. Collecting more data than needed increases breach impact, regulatory exposure, and storage costs. For FinTech Company X: collect the minimum credit decision fields; do not collect data "because it might be useful later."</p>
+  </div>
+
+  <!-- KEY TERMS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Lifecycle</span> — the six stages data passes through: Create, Store, Use, Share, Archive, Destroy</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">At Rest</span> — data stored on disk, database, or media; protected by encryption and access control</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">In Transit</span> — data moving across a network; protected by TLS, mTLS, VPN</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">In Use</span> — data actively processed in memory (RAM); hardest to protect; requires secure enclaves</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Minimization</span> — GDPR principle to collect and retain only minimum necessary data</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Archiving</span> — moving data to long-term storage; classification and controls must be maintained</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Retention Schedule</span> — formal policy defining how long each data type must be kept before destruction</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Secure Enclave</span> — isolated memory region (e.g., Intel SGX) where data can be processed without OS access</div>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Exam Tips</h2>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 1 — In Use Is the Hardest to Protect</span>
+      Exam questions frequently test this. Data in RAM is decrypted — no standard encryption protects it. Secure enclaves provide hardware-level isolation, but are not universally deployed. If a question asks which data state is most vulnerable, the answer is In Use.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 2 — Data Minimization Limits Both Collection AND Retention</span>
+      GDPR's data minimization principle applies at two points: (1) at the Create stage — collect only what's needed; (2) at the Archive/Destroy stage — don't retain longer than the stated purpose requires. Both are exam-relevant.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 3 — Security Controls Apply at EVERY Lifecycle Stage</span>
+      A common exam trap: "once data is archived, it no longer needs protection." Wrong — archived data retains its original classification level and requires continued encryption and access control. "Archived" does not mean "no longer sensitive."
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 4 — Archived Data Keeps Its Original Classification</span>
+      Data classified as Confidential when active is still Confidential when archived. Classification does not automatically downgrade when data moves to archive. Only a formal reclassification review can change the classification level.
+    </div>
+  </div>
+
+  <!-- WORK APPLICATION -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Work Application — FinTech Company X</h2>
+    <div class="callout callout-action">
+      <span class="ct">Action Item — Audit Platform C Data Lifecycle</span>
+      Audit each lifecycle stage for Platform C customer data:
+    </div>
+    <table>
+      <tr><th>Stage</th><th>Audit Question</th><th>Expected State</th></tr>
+      <tr>
+        <td><strong>Create</strong></td>
+        <td>Is consent captured and logged (with timestamp + version) for every data field collected?</td>
+        <td>Consent log in immutable store; field-level consent mapping</td>
+      </tr>
+      <tr>
+        <td><strong>Store</strong></td>
+        <td>Is AES-256-CTR confirmed active for all PII fields in PostgreSQL?</td>
+        <td>Encryption verified; Vault key rotation schedule active</td>
+      </tr>
+      <tr>
+        <td><strong>Use</strong></td>
+        <td>Is the credit scoring service audit-logged for every data access event?</td>
+        <td>SIEM receiving access logs; anomaly alerting enabled</td>
+      </tr>
+      <tr>
+        <td><strong>Share</strong></td>
+        <td>Is mTLS enforced for the AML Vendor AML API call? Is payload minimized to required fields only?</td>
+        <td>mTLS certificates verified; no PII beyond required AML fields in payload</td>
+      </tr>
+      <tr>
+        <td><strong>Archive</strong></td>
+        <td>Are closed Partner A loan records encrypted in cold GCS storage with access restricted to compliance team?</td>
+        <td>GCS bucket: encryption on, public access off, IAM role-gated</td>
+      </tr>
+      <tr>
+        <td><strong>Destroy</strong></td>
+        <td>Platform B 30-day soft-delete: does it also purge Redis cache, Kafka events, Elasticsearch index, AND eKYC Vendor biometrics?</td>
+        <td>All data stores included in deletion job; eKYC Vendor biometric deletion confirmed via API</td>
+      </tr>
+    </table>
+    <div class="bg-amber-50 border border-amber-200 rounded p-3 mt-2 text-sm text-amber-900">
+      <strong>Critical gap to check:</strong> Kafka is append-only — you cannot delete individual records from a Kafka topic. If customer PII flows through Kafka, the payload must be anonymized (not just the offset deleted) to achieve true erasure at the Destroy stage.
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Practice Questions</h2>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q1. An Platform B customer's data is loaded into RAM during their active session for profile rendering and credit limit display. Which data state does this represent?</p>
+      <p class="text-sm text-slate-600 mb-2">A) At Rest &nbsp; B) In Transit &nbsp; C) In Use &nbsp; D) In Archive</p>
+      <span class="quiz-correct">✓ C) In Use</span>
+      <div class="quiz-rationale">Data actively being processed in memory (RAM) is In Use. At this point, the data is decrypted and accessible to the application process. Standard disk encryption (AES-256-CTR) does not protect data once it is loaded into RAM for processing — hence In Use is the most vulnerable data state.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q2. mTLS (mutual TLS) between Platform C and the AML Vendor AML API protects data in which state?</p>
+      <p class="text-sm text-slate-600 mb-2">A) At Rest &nbsp; B) In Use &nbsp; C) In Transit &nbsp; D) In Archive</p>
+      <span class="quiz-correct">✓ C) In Transit</span>
+      <div class="quiz-rationale">mTLS is a transport-layer security protocol — it encrypts data as it moves between two systems over a network. Once data arrives at AML Vendor's servers and is written to disk, it is At Rest. Once it is loaded into AML Vendor's processing engine, it is In Use. mTLS specifically protects the In Transit state.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q3. Partner A loan records are moved to a cold GCS archive after 2 years. What classification level applies to this archived data?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Unclassified — archived data is no longer active &nbsp; B) Internal — reduced sensitivity over time &nbsp; C) Same Confidential/Restricted level as when active &nbsp; D) Public — data is historical</p>
+      <span class="quiz-correct">✓ C) Same Confidential/Restricted level as when active</span>
+      <div class="quiz-rationale">Archived data retains its original classification. Moving data to archive does not change its sensitivity — a customer's credit score and loan history are just as sensitive whether the loan is active or closed 2 years ago. Classification can only change through a formal reclassification review process initiated by the Data Owner.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q4. Why is the "In Use" data state considered the hardest to protect?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Encryption algorithms are weaker for RAM &nbsp; B) Data must be decrypted in memory for processing, making standard encryption inapplicable &nbsp; C) Regulations don't cover In Use data &nbsp; D) It is only temporary, so controls are skipped</p>
+      <span class="quiz-correct">✓ B) Data must be decrypted in memory for processing</span>
+      <div class="quiz-rationale">For an application to use data, the CPU must work on the plaintext. This means the data exists unencrypted in RAM during processing. Memory-scraping attacks, cold-boot attacks, and hypervisor attacks can extract this data. Secure enclaves (Intel SGX, AWS Nitro Enclaves) partially mitigate this by creating hardware-isolated memory regions, but they are not universally deployed.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q5. GDPR's data minimization principle requires that an organization:</p>
+      <p class="text-sm text-slate-600 mb-2">A) Encrypt all data at rest &nbsp; B) Collect only necessary data and retain it only as long as needed &nbsp; C) Share data only within the EU &nbsp; D) Anonymize all data before storage</p>
+      <span class="quiz-correct">✓ B) Collect only necessary data and retain it only as long as needed</span>
+      <div class="quiz-rationale">Data minimization (GDPR Article 5(1)(c)) has two dimensions: (1) collection minimization — only collect data that is adequate, relevant, and limited to what is necessary for the stated purpose; (2) retention minimization — do not keep data longer than necessary for the original purpose. For FinTech Company X: only collect KYC fields required for credit decisions, and delete them when the purpose expires or the customer exercises erasure rights.</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="lesson-nav">
+    <a href="d2-lesson-02-data-roles.html" class="nav-btn nav-prev">← 02 Data Ownership Roles</a>
+    <a href="d2-lesson-04-destruction-retention.html" class="nav-btn nav-next">04 Destruction &amp; Retention →</a>
+  </div>
+
+</div>
+</main>
+</body></html>

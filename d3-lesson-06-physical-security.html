@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L06: Physical Security &amp; Environmental Controls | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+    .layer-card{border-radius:.6rem;padding:.9rem 1.1rem;margin-bottom:.5rem;border-left:4px solid}
+    .layer-1{background:#fef3c7;border-color:#f59e0b}
+    .layer-2{background:#eff6ff;border-color:#3b82f6}
+    .layer-3{background:#f0fdf4;border-color:#10b981}
+    .layer-4{background:#fdf4ff;border-color:#a855f7}
+    .fire-best{background:#dcfce7;color:#166534;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700}
+    .fire-bad{background:#fee2e2;color:#991b1b;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700}
+    .fire-warn{background:#fef9c3;color:#854d0e;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700}
+    .fire-banned{background:#f1f5f9;color:#475569;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700;text-decoration:line-through}
+    .dc-spec{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.4rem;padding:.6rem 1rem;margin-bottom:.35rem;font-size:.85rem}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 6 of 6</div>
+      <h1 class="text-3xl font-extrabold mb-1">Physical Security &amp; Environmental Controls</h1>
+      <p class="text-violet-200 text-sm">Bảo mật Vật lý &amp; Kiểm soát Môi trường</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">Mantrap</span>
+          <span class="term-badge">CPTED</span>
+          <span class="term-badge">Tailgating</span>
+          <span class="term-badge">Piggybacking</span>
+          <span class="term-badge">UPS</span>
+          <span class="term-badge">PDU</span>
+          <span class="term-badge">Generator</span>
+          <span class="term-badge">Wet Pipe</span>
+          <span class="term-badge">Dry Pipe</span>
+          <span class="term-badge">Pre-action</span>
+          <span class="term-badge">FM-200</span>
+          <span class="term-badge">CO2</span>
+          <span class="term-badge">Halon</span>
+          <span class="term-badge">HVAC</span>
+          <span class="term-badge">Data Center Tier</span>
+        </div>
+      </div>
+
+      <!-- PHYSICAL ACCESS LAYERS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Physical Access Control Layers (Outer → Inner)</h2>
+        <p class="text-slate-600 text-sm mb-4">Physical security follows the Defense in Depth principle — concentric rings of protection from the perimeter to the most sensitive equipment. Each layer must be independently secured.</p>
+
+        <div class="layer-card layer-1">
+          <div class="font-bold text-amber-900 text-sm mb-1">Layer 1 — Site Perimeter</div>
+          <div class="text-amber-800 text-xs">Fencing (3ft deters casual, 8ft+ deters determined), bollards (anti-vehicle), lighting (eliminates shadows — no dark areas near doors), CCTV (deter + evidence), security guards, natural barriers (landscaping as CPTED)</div>
+        </div>
+
+        <div class="layer-card layer-2">
+          <div class="font-bold text-blue-900 text-sm mb-1">Layer 2 — Building Exterior</div>
+          <div class="text-blue-800 text-xs">Badge readers at all entrances, visitor management system (sign-in, escort required), reception desk, parking access control (separate employee/visitor parking), motion-activated lighting</div>
+        </div>
+
+        <div class="layer-card layer-3">
+          <div class="font-bold text-emerald-900 text-sm mb-1">Layer 3 — Interior Access Control</div>
+          <div class="text-emerald-800 text-xs"><strong>Mantrap/Airlock:</strong> Two doors with interlocking control — only ONE door can be open at a time. Person enters first door, door closes and locks, identity verified, second door opens. Defeats tailgating and piggybacking. CCTV on all corridors. Turnstiles at floor access points.</div>
+        </div>
+
+        <div class="layer-card layer-4">
+          <div class="font-bold text-purple-900 text-sm mb-1">Layer 4 — Equipment Room / Data Center</div>
+          <div class="text-purple-800 text-xs">Biometric + badge (two-factor physical authentication required), cage locks for individual racks, cable locks for portable equipment, no windows, raised flooring, positive air pressure (keeps dust out), all visitor access logged and escorted</div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4 text-sm text-blue-900">
+          <strong>CPTED — Crime Prevention Through Environmental Design:</strong>
+          <ul class="list-disc list-inside mt-1 space-y-1 text-xs">
+            <li><strong>Natural Surveillance:</strong> Design spaces so legitimate users can observe what is happening (open sight lines, adequate lighting)</li>
+            <li><strong>Natural Access Control:</strong> Use landscaping, fencing, and building layout to guide traffic through controlled entry points</li>
+            <li><strong>Territorial Reinforcement:</strong> Clear signals about public vs. private space (signage, fencing, landscaping) discourages unauthorized access</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mt-3 text-sm text-slate-700">
+          <strong>Tailgating vs. Piggybacking:</strong>
+          <ul class="list-disc list-inside mt-1 space-y-1 text-xs">
+            <li><strong>Tailgating:</strong> Unauthorized person follows an authorized person through a door WITHOUT the authorized person's knowledge or consent</li>
+            <li><strong>Piggybacking:</strong> Unauthorized person follows WITH the authorized person's consent ("hold the door") — insider threat element</li>
+            <li>Mantrap defeats BOTH — the second door cannot open until the first is fully closed and identity is verified</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ENVIRONMENTAL CONTROLS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Environmental Controls</h2>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-3">Temperature &amp; Humidity Requirements</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="dc-spec">
+            <div class="font-semibold text-slate-800">Temperature</div>
+            <div class="text-violet-700 font-bold text-lg">64–76°F (18–24°C)</div>
+            <div class="text-slate-500 text-xs mt-1">Too hot: equipment thermal throttling, failures, shortened lifespan. Too cold: condensation risk. ASHRAE recommends 18-27°C for server inlet.</div>
+          </div>
+          <div class="dc-spec">
+            <div class="font-semibold text-slate-800">Relative Humidity</div>
+            <div class="text-violet-700 font-bold text-lg">45–55% RH</div>
+            <div class="text-slate-500 text-xs mt-1">Too dry (&lt;40% RH): static electricity discharge (ESD) can destroy components. Too humid (&gt;60% RH): condensation on components causes shorts and corrosion.</div>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-3">Power Controls</h3>
+        <table>
+          <thead>
+            <tr><th>Control</th><th>Purpose</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">UPS (Uninterruptible Power Supply)</td>
+              <td>Battery backup — instant failover during power interruptions</td>
+              <td>Provides minutes to hours of power. Allows graceful shutdown or generator startup.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Generator</td>
+              <td>Extended power backup via diesel/gas generator</td>
+              <td>Takes 10-30 seconds to start — UPS bridges the gap. Fuel supply must be maintained.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Dual Power Feeds</td>
+              <td>Two independent utility feeds from different substations</td>
+              <td>If one utility feed fails, the other takes over. Highest availability for critical facilities.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">PDU (Power Distribution Unit)</td>
+              <td>Distributes power within rack; monitors per-outlet power consumption</td>
+              <td>Intelligent PDUs provide remote outlet control and power monitoring alerts.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Under-floor Water Sensors</td>
+              <td>Detect water intrusion before equipment is damaged</td>
+              <td>Critical in raised-floor data centers. Alert before water reaches server level.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FIRE SUPPRESSION -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Fire Suppression Systems</h2>
+        <p class="text-slate-600 text-sm mb-3">Fire suppression is a critical exam topic. The system chosen depends on the environment, occupancy, and trade-offs between equipment protection and human safety.</p>
+
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr><th>System</th><th>Mechanism</th><th>Best For</th><th>Key Risk / Note</th><th>Exam Rating</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Wet Pipe</td>
+                <td>Pipes always filled with pressurized water; sprinklers activate individually on heat</td>
+                <td>General office areas, warehouses</td>
+                <td>Accidental discharge (pipe break, mechanical failure); freezing risk in cold environments</td>
+                <td>Most common general use</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Dry Pipe</td>
+                <td>Pipes filled with pressurized air; water released only when sprinkler opens</td>
+                <td>Cold storage, unheated warehouses, parking structures</td>
+                <td>Slower response than wet pipe (air must vent before water flows)</td>
+                <td>Cold environment use</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-violet-700">Pre-action</td>
+                <td>Two independent triggers required before water releases: (1) heat/smoke detector fires, (2) sprinkler head opens. Double interlock prevents accidental discharge.</td>
+                <td><span class="fire-best">DATA CENTERS</span> — occupied equipment rooms</td>
+                <td>Most complex; highest equipment protection; almost no accidental discharge risk</td>
+                <td class="text-violet-700 font-bold">EXAM FAVORITE</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Deluge</td>
+                <td>All sprinkler heads open simultaneously on system activation — floods area instantly</td>
+                <td>Aircraft hangars, chemical plants, transformer vaults</td>
+                <td><span class="fire-bad">NOT FOR DATA CENTERS</span> — total flooding destroys all equipment</td>
+                <td>Industrial only</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-red-700 line-through">Halon</td>
+                <td>Chemical agent that disrupts combustion chain reaction; no residue</td>
+                <td>N/A — prohibited</td>
+                <td><span class="fire-banned">BANNED</span> — Montreal Protocol (1987). Depletes ozone layer. Existing systems being phased out.</td>
+                <td class="text-red-700">BANNED — exam trap</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-emerald-700">FM-200 (HFC-227ea)</td>
+                <td>Clean agent — removes heat from combustion; no water; no residue</td>
+                <td>Data centers with people present, telecom rooms, archives</td>
+                <td>Safe for humans at design concentrations. NOAEL threshold must not be exceeded. Legal Halon replacement.</td>
+                <td class="text-emerald-700 font-semibold">Data center standard</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-600">CO₂</td>
+                <td>Displaces oxygen — suppresses fire by removing oxygen from combustion triangle</td>
+                <td>Unoccupied areas: electrical switchgear rooms, transformer vaults, machinery spaces</td>
+                <td><span class="fire-bad">DANGEROUS TO HUMANS</span> — must evacuate before activation. Causes rapid unconsciousness and death at fire-suppression concentrations.</td>
+                <td class="text-red-700">EVACUATE FIRST</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-4 text-sm text-amber-900">
+          <strong>Fire Triangle:</strong> Combustion requires Fuel + Heat + Oxygen. Fire suppression works by removing one element:
+          <ul class="list-disc list-inside mt-1 text-xs space-y-0.5">
+            <li>Water (wet/dry pipe): removes HEAT (cooling)</li>
+            <li>FM-200: removes HEAT (molecular level interruption)</li>
+            <li>CO₂: removes OXYGEN (displacement)</li>
+            <li>Halon (banned): interrupts COMBUSTION CHAIN REACTION (chemical)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Physical Security</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>Pre-action sprinkler = BEST for data centers</strong> — requires two independent triggers before water releases. Lowest risk of accidental water damage to equipment.</li>
+          <li><strong>CO₂ is dangerous to humans</strong> — must evacuate before activation. At fire-suppression concentrations (35%+), CO₂ causes rapid loss of consciousness and death within minutes.</li>
+          <li><strong>Halon is BANNED</strong> under the Montreal Protocol (ozone depleting). FM-200 (HFC-227ea) is the legal, approved clean agent replacement for data centers.</li>
+          <li><strong>Mantrap prevents tailgating</strong> — two interlocking doors with only one open at a time. The most effective physical control for high-security server room entrances.</li>
+          <li><strong>Wet pipe = most common</strong> but always has water in pipes — risk of accidental discharge in freezing environments or from mechanical failure. Not ideal for data centers.</li>
+          <li><strong>Temperature: 18–24°C; Humidity: 45–55% RH</strong> — memorize these ranges. Too dry = ESD; too humid = condensation; too hot = equipment failure.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Work Application — Partner E Manila Data Center Planning</span>
+        <p class="text-sm mb-3">For Platform C's planned Manila data center supporting Partner E Philippines card processing, the following physical and environmental controls should be specified in the data center requirements:</p>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>Fire suppression:</strong> Pre-action system (preferred — engineers work in the server room daily, equipment is expensive). FM-200 clean agent is acceptable as an alternative, especially for areas where pre-action pipes would be impractical. Do NOT use deluge (destroys all equipment) or Halon (banned in Philippines under Montreal Protocol).</li>
+          <li><strong>Environmental:</strong> Temperature maintained at 20°C (within 18–24°C range); relative humidity 50% (within 45–55% range). Automated HVAC alerts to operations team when temperature exceeds 22°C or drops below 17°C. N+1 HVAC redundancy.</li>
+          <li><strong>Power:</strong> Dual power feeds from different utility substations (Meralco primary + backup substation). APC UPS with 30-minute battery runtime. Diesel generator with 72-hour fuel supply. Automatic transfer switch &lt;100ms failover.</li>
+          <li><strong>Physical access:</strong> Mantrap at server room entrance (biometric + badge — two-factor physical auth). All visitor access logged with escort. CCTV coverage of all access points with 90-day retention. No windows in server room.</li>
+          <li><strong>Equipment:</strong> All racks locked. Cable locks on portable devices. Raised flooring with under-floor water sensors. Positive air pressure to prevent dust ingress.</li>
+          <li><strong>No single point of failure:</strong> Partner E card processing infrastructure distributed across at least two physical racks on separate power circuits, with cross-rack redundancy for all critical services.</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A company is building a new data center where engineers work inside the server room regularly. They need a fire suppression system that protects expensive equipment from water damage and does not endanger personnel who may be present when a fire is detected. Which system is MOST appropriate?</p>
+          <span class="quiz-correct">A. Pre-action sprinkler system — requires two independent signals before water releases, minimizing accidental discharge risk while protecting equipment</span>
+          <div class="quiz-rationale">Pre-action is the gold standard for occupied data centers. It requires (1) a heat or smoke detector to activate AND (2) a sprinkler head to physically open before water is released. This double interlock prevents accidental water release from a single sensor malfunction or a mechanical sprinkler failure. FM-200 is also acceptable for occupied spaces. Wet pipe (water always in pipes) risks accidental discharge; deluge floods the entire area and destroys all equipment.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. An electrical equipment room is protected by a CO₂ fire suppression system. A fire is detected and the suppression system activates. What is the primary danger to personnel?</p>
+          <span class="quiz-correct">A. CO₂ at fire-suppression concentrations (35%+) rapidly displaces oxygen, causing unconsciousness and death — all personnel must evacuate BEFORE system activation</span>
+          <div class="quiz-rationale">CO₂ fire suppression works by displacing oxygen to below the level that supports combustion (~15%). At fire-suppression concentrations (typically 34–75% CO₂), the atmosphere is immediately life-threatening. Unconsciousness can occur within seconds, and death within minutes. CO₂ is appropriate only for unoccupied or normally unoccupied spaces where personnel can evacuate before or when the system activates. Alarms must sound well before discharge to allow evacuation.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. A legacy telecommunications facility uses Halon gas fire suppression. During a compliance audit, the auditor flags this as a regulatory violation. Why?</p>
+          <span class="quiz-correct">A. Halon is banned under the Montreal Protocol (1987) due to its ozone-depleting properties — it must be replaced with an approved clean agent such as FM-200</span>
+          <div class="quiz-rationale">The Montreal Protocol on Substances that Deplete the Ozone Layer banned the production and import of Halon in most countries. Organizations with existing Halon systems must phase them out. FM-200 (HFC-227ea) is the most common legal replacement — it is a clean agent that does not deplete the ozone layer, leaves no residue, and is safe for personnel at design concentrations. Exam tip: if a question mentions Halon as an option, it is almost always the wrong answer for a new installation.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. A high-security data center requires that no unauthorized person can enter the server room even if they follow immediately behind an authorized employee. Which physical control prevents this?</p>
+          <span class="quiz-correct">A. Mantrap (airlock) — two interlocking doors where only one can be open at a time; the second door does not open until the first is fully closed and identity is verified</span>
+          <div class="quiz-rationale">A mantrap (also called an airlock or sally port) is specifically designed to prevent tailgating and piggybacking. A person enters through the first door, which closes and locks. The person's identity is verified (badge + biometric). Only then does the second inner door unlock. This physical separation ensures only one verified person enters at a time. Even if an attacker waits for the first door to open, they cannot follow through — the first door must fully close before the second can open.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. During an inspection of a data center in a tropical climate (Manila), an auditor measures 28°C server room temperature and 65% relative humidity. Which of the following identifies the risks correctly?</p>
+          <span class="quiz-correct">A. Both measurements are out of spec — 28°C exceeds the 18–24°C target (risk: equipment thermal failure) and 65% RH exceeds the 45–55% target (risk: condensation and component corrosion)</span>
+          <div class="quiz-rationale">CISSP standards: temperature range is 18–24°C (64–76°F) and humidity is 45–55% RH. At 28°C, servers may thermal-throttle, reducing performance, and components have shortened operational lifespans. At 65% RH, condensation can form on cold components when airflow changes, causing short circuits and corrosion over time. In tropical climates, HVAC sizing and redundancy are critical — Manila's ambient heat and humidity require significantly more cooling capacity than temperate locations.</div>
+        </div>
+
+      </div>
+
+      <!-- DOMAIN COMPLETION -->
+      <div class="bg-violet-50 border border-violet-200 rounded-xl p-5 mb-6">
+        <div class="font-bold text-violet-900 text-base mb-2">Domain 3 Complete!</div>
+        <p class="text-violet-800 text-sm mb-3">You've completed all 6 lessons of Domain 3: Security Architecture &amp; Engineering. You've covered secure design principles, security models, cryptography, PKI, cloud/container security, and physical security.</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+          <a href="d3-lesson-01-design-principles.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">01 Design Principles</a>
+          <a href="d3-lesson-02-security-models.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">02 Security Models</a>
+          <a href="d3-lesson-03-cryptography.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">03 Cryptography</a>
+          <a href="d3-lesson-04-pki-keymanagement.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">04 PKI &amp; Key Mgmt</a>
+          <a href="d3-lesson-05-virtualization-cloud.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">05 Virtualization</a>
+          <a href="d3-lesson-06-physical-security.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center font-bold">06 Physical (this page)</a>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="d3-lesson-05-virtualization-cloud.html" class="nav-btn nav-prev">← Lesson 05: Virtualization &amp; Cloud</a>
+        <a href="domain-4-network-security.html" class="nav-btn nav-next">Domain 4: Network Security →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

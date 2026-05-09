@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Network Attacks &amp; Mitigations | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        Network Attacks &amp; Mitigations
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 6 of 6</div>
+        <h1 class="text-2xl font-bold mb-1">Network Attacks &amp; Mitigations</h1>
+        <p class="text-sky-200 text-sm">Tấn công Mạng &amp; Biện pháp Phòng chống</p>
+      </div>
+
+      <!-- Comprehensive Attack Table -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Comprehensive Attack Reference Table</h2>
+        <p class="text-slate-600 text-sm mb-4">For each attack, know: which OSI layer it targets, the mechanism, and the specific mitigation. These are high-frequency exam topics — memorize the layer-attack-mitigation triple for each.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Attack</th>
+                <th>Layer</th>
+                <th>Mechanism</th>
+                <th>Primary Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">SYN Flood</td>
+                <td><span class="bg-blue-100 text-blue-700 text-xs font-bold px-1.5 py-0.5 rounded">L4</span></td>
+                <td>Sends massive TCP SYN packets without completing the 3-way handshake, exhausting the server's connection state table with half-open connections</td>
+                <td>SYN cookies (server doesn't store state for unacknowledged SYNs), firewall rate limiting, stateful firewall connection limits</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">ARP Poisoning</td>
+                <td><span class="bg-slate-100 text-slate-700 text-xs font-bold px-1.5 py-0.5 rounded">L2</span></td>
+                <td>Sends gratuitous ARP replies associating the attacker's MAC address with a legitimate IP, redirecting traffic through the attacker (LAN MITM)</td>
+                <td>DAI (Dynamic ARP Inspection) on managed switches, static ARP entries for critical devices, 802.1X</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">VLAN Hopping</td>
+                <td><span class="bg-slate-100 text-slate-700 text-xs font-bold px-1.5 py-0.5 rounded">L2</span></td>
+                <td>Double-tagging 802.1Q frames to escape attacker's VLAN, or exploiting DTP (Dynamic Trunking Protocol) to negotiate a trunk link and access all VLANs</td>
+                <td>Disable DTP on all non-trunk ports, use a dedicated native VLAN ID not used for any user traffic, prune unused VLANs from trunks</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">DNS Poisoning</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-1.5 py-0.5 rounded">L7</span></td>
+                <td>Inject malicious DNS records into a resolver's cache to redirect users to attacker-controlled IP addresses</td>
+                <td>DNSSEC (signed DNS records), RPKI for BGP-level protection, randomized source ports and transaction IDs</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">DDoS (Volumetric)</td>
+                <td><span class="bg-orange-100 text-orange-700 text-xs font-bold px-1.5 py-0.5 rounded">L3/L4</span></td>
+                <td>Overwhelm network bandwidth with massive volumes of traffic (UDP flood, ICMP flood, DNS amplification) using a botnet — traffic volume exceeds available bandwidth</td>
+                <td>CloudFlare/Akamai/AWS Shield scrubbing centers (absorb at scale), anycast routing, ISP-level blackholing (RTBH)</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">DDoS (Application L7)</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-1.5 py-0.5 rounded">L7</span></td>
+                <td>Overwhelm web application with HTTP requests that appear legitimate — Slowloris (slow headers), HTTP flood, credential stuffing bots</td>
+                <td>WAF rate limiting, CAPTCHA challenges, bot detection (behavioral analysis), CDN caching to reduce origin load</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Man-in-the-Middle</td>
+                <td><span class="bg-purple-100 text-purple-700 text-xs font-bold px-1.5 py-0.5 rounded">Multi</span></td>
+                <td>Attacker intercepts and optionally modifies traffic between two communicating parties — can be achieved via ARP poisoning (L2), rogue AP (L2), BGP hijack (L3), or SSL stripping (L7)</td>
+                <td>TLS with certificate validation, mTLS, HSTS, certificate pinning, VPN for untrusted networks</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">IP Spoofing</td>
+                <td><span class="bg-blue-100 text-blue-700 text-xs font-bold px-1.5 py-0.5 rounded">L3</span></td>
+                <td>Send packets with a forged source IP address to impersonate another host, bypass IP-based access controls, or amplify DDoS attacks</td>
+                <td>BCP38 ingress filtering (ISP-level — block packets with source IPs not belonging to the originating network), anti-spoofing ACLs</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">BGP Hijacking</td>
+                <td><span class="bg-blue-100 text-blue-700 text-xs font-bold px-1.5 py-0.5 rounded">L3 Routing</span></td>
+                <td>Malicious or misconfigured router announces false BGP routes, attracting traffic destined for legitimate networks — can redirect internet traffic globally</td>
+                <td>RPKI (Resource Public Key Infrastructure) — cryptographically signs BGP route announcements. BGP monitoring services (Cloudflare Radar, BGPmon).</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">SSL Stripping</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-1.5 py-0.5 rounded">L7</span></td>
+                <td>MITM attacker intercepts HTTP redirect to HTTPS, serves HTTP to the client while maintaining HTTPS upstream — client unknowingly communicates in plaintext</td>
+                <td>HSTS preloading (browser always uses HTTPS, refuses HTTP even before redirect), force HTTPS at load balancer</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Pass the Hash</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-1.5 py-0.5 rounded">L7 Auth</span></td>
+                <td>Attacker extracts NTLM password hash from memory (using Mimikatz) and uses the hash directly to authenticate without knowing the plaintext password — hash IS the credential in NTLM</td>
+                <td>Disable NTLM authentication, use Kerberos instead, Windows Credential Guard (protects hash in memory), least privilege</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DoS vs DDoS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">DoS vs DDoS — Key Differences</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="p-4 rounded-lg border border-orange-200 bg-orange-50">
+            <div class="font-semibold text-orange-800 text-sm mb-2">DoS (Denial of Service)</div>
+            <ul class="text-orange-700 text-xs space-y-1">
+              <li>• Single source — one attacker machine</li>
+              <li>• Easier to block — just block that source IP</li>
+              <li>• Limited by single machine's bandwidth</li>
+              <li>• Attacker's machine may be detectable/traceable</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg border border-red-200 bg-red-50">
+            <div class="font-semibold text-red-800 text-sm mb-2">DDoS (Distributed Denial of Service)</div>
+            <ul class="text-red-700 text-xs space-y-1">
+              <li>• Thousands or millions of sources (botnet)</li>
+              <li>• Cannot block by IP — traffic looks legitimate</li>
+              <li>• Traffic volumes that overwhelm any single site</li>
+              <li>• Requires upstream scrubbing (CloudFlare, Akamai)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">Botnets</h3>
+        <p class="text-slate-600 text-sm mb-3">A botnet is a network of compromised devices (computers, IoT devices, routers) controlled by an attacker (botmaster) via a Command and Control (C2) infrastructure. Botnets are used for:</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div class="p-2 bg-slate-50 rounded text-center text-xs text-slate-600">DDoS attacks</div>
+          <div class="p-2 bg-slate-50 rounded text-center text-xs text-slate-600">Spam campaigns</div>
+          <div class="p-2 bg-slate-50 rounded text-center text-xs text-slate-600">Crypto mining</div>
+          <div class="p-2 bg-slate-50 rounded text-center text-xs text-slate-600">Credential stuffing</div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">SYN Cookies — How They Work</h3>
+        <p class="text-slate-600 text-sm mb-3">SYN cookies solve SYN flood by eliminating server state for unacknowledged connections:</p>
+        <div class="space-y-2">
+          <div class="flex gap-3 p-2 bg-slate-50 rounded text-xs">
+            <span class="font-bold text-slate-600 min-w-[40px]">Normal:</span>
+            <span class="text-slate-600">Server receives SYN → stores half-open connection in table → table fills → new connections rejected (DoS achieved)</span>
+          </div>
+          <div class="flex gap-3 p-2 bg-green-50 rounded text-xs">
+            <span class="font-bold text-green-700 min-w-[40px]">SYN cookies:</span>
+            <span class="text-green-700">Server receives SYN → computes cryptographic cookie as ISN (Initial Sequence Number) → sends SYN-ACK → stores NOTHING → only completes handshake if valid ACK with cookie returns. Legitimate clients respond; spoofed SYNs (no real source) never return an ACK.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SYN Flood</span><p class="text-slate-600 text-xs mt-1">Layer 4 DoS — exhausts server TCP connection table with half-open connections. Mitigated by SYN cookies.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SYN Cookies</span><p class="text-slate-600 text-xs mt-1">Server-side mitigation — uses a cryptographic cookie as ISN so no state is stored for unacknowledged SYN connections.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">ARP Poisoning</span><p class="text-slate-600 text-xs mt-1">Layer 2 MITM attack — fake ARP replies redirect LAN traffic through attacker. Mitigated by DAI on switches.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DAI (Dynamic ARP Inspection)</span><p class="text-slate-600 text-xs mt-1">Switch feature that validates ARP replies against DHCP snooping binding table. Drops spoofed ARP at Layer 2.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">VLAN Hopping</span><p class="text-slate-600 text-xs mt-1">Layer 2 attack — escape VLAN segmentation via double-tagging or DTP exploitation. Disable DTP to prevent.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DTP (Dynamic Trunking Protocol)</span><p class="text-slate-600 text-xs mt-1">Cisco proprietary — allows switches to auto-negotiate trunk links. Disable on all non-trunk (access) ports to prevent VLAN hopping.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DDoS</span><p class="text-slate-600 text-xs mt-1">Distributed Denial of Service — thousands of sources overwhelming a target. Requires upstream scrubbing (CloudFlare, Akamai).</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">BGP Hijacking</span><p class="text-slate-600 text-xs mt-1">False BGP route announcements redirect internet traffic. Mitigated by RPKI — cryptographic signing of route origins.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">RPKI</span><p class="text-slate-600 text-xs mt-1">Resource Public Key Infrastructure — cryptographically binds IP prefixes to ASNs (Autonomous System Numbers) to validate BGP routes.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">BCP38</span><p class="text-slate-600 text-xs mt-1">RFC 2827 — ISP-level ingress filtering that blocks packets with source IPs that cannot legitimately originate from that network. Prevents IP spoofing and DDoS amplification.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Man-in-the-Middle</span><p class="text-slate-600 text-xs mt-1">Attacker intercepts communication between two parties. Can be active (modifies data) or passive (eavesdrops). Mitigated by TLS/mTLS.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Pass the Hash</span><p class="text-slate-600 text-xs mt-1">Use stolen NTLM hash directly as credential without cracking it. Disable NTLM; use Kerberos; deploy Credential Guard.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">HSTS</span><p class="text-slate-600 text-xs mt-1">HTTP Strict Transport Security — browser-enforced HTTPS. Prevents SSL stripping by refusing HTTP connections even before redirect.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Botnet</span><p class="text-slate-600 text-xs mt-1">Network of compromised devices controlled via C2 infrastructure. Used for DDoS, spam, credential stuffing, crypto mining.</p></div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Network Attacks</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>SYN cookies: server doesn't store half-open connections.</strong> The cryptographic cookie in the SYN-ACK's ISN encodes the state — only extracted when a valid ACK returns. Legitimate clients respond; spoofed IP addresses cannot.</li>
+          <li><strong>ARP operates at Layer 2 — DAI mitigates at Layer 2.</strong> Both the attack and the control are at the Data Link layer. DAI requires DHCP snooping to be enabled first (the binding table is the source of truth).</li>
+          <li><strong>VLAN hopping requires DTP to be enabled</strong> — disable DTP on all access ports (<code>switchport nonegotiate</code>). Also: the native VLAN (untagged VLAN) must be a dedicated ID not used for any user or management traffic.</li>
+          <li><strong>HSTS prevents SSL stripping</strong> by telling the browser to ALWAYS use HTTPS for the domain for a specified period. The browser will refuse an HTTP connection even if an attacker removes the HTTPS redirect. HSTS preloading extends this to first-visit protection.</li>
+          <li><strong>DDoS mitigation: CloudFlare/Akamai are better than on-premises</strong> for volumetric attacks — they have terabit-scale scrubbing capacity and anycast routing to absorb attacks close to their source. On-premises appliances cannot absorb 100+ Gbps volumetric floods.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Platform C/Partner C Network Attack Defense</span>
+        <ul class="text-sm space-y-2 pl-3">
+          <li><strong>Volumetric DDoS:</strong> CloudFlare absorbs at edge before traffic reaches GCP. CloudFlare's scrubbing capacity is multi-terabit — no on-premises solution needed. Ensure CloudFlare "Under Attack Mode" is tested and understood by the team. Configure automatic mode activation via CloudFlare Workers or Firewall Rules triggered by traffic anomalies.</li>
+          <li><strong>Application-layer DDoS (HTTP flood) on Partner C:</strong> CloudFlare WAF rate limiting (e.g., 100 requests/minute per IP to public endpoints). CAPTCHA challenge for suspicious request patterns. Bot Fight Mode enabled on CloudFlare. This is highest priority — Partner C has the most public exposure (PH market, consumer-facing loan application).</li>
+          <li><strong>OTP brute-force (L7 application DoS):</strong> Rate limit: 5 OTP attempts per phone number per hour (sliding window in Redis). Implement account lockout after 10 failed OTPs across 24 hours. This is separate from WAF — enforced at application layer in Platform C API service.</li>
+          <li><strong>Partner D B2B API — DDoS surface elimination:</strong> Fixed-IP allowlist at GCP firewall layer (only Partner D's registered IPs can reach the endpoint). All external IPs are hard-rejected at L3 before reaching the application. This eliminates virtually all external DDoS attack surface on the Partner D API endpoint.</li>
+          <li><strong>SFTP (Partner D batch):</strong> Fixed-IP allowlist + certificate-based authentication. No password authentication. Rate limit concurrent sessions. Monitor for unexpected file upload volumes (anomaly detection).</li>
+          <li><strong>SSL Stripping:</strong> All TS domains served via CloudFlare with HSTS enabled (max-age=31536000, includeSubDomains). Force HTTPS at CloudFlare edge. No HTTP-accessible endpoints.</li>
+          <li><strong>Pass the Hash:</strong> TS engineers use GCP IAM with short-lived OAuth tokens (not NTLM). Production Vault uses Kubernetes ServiceAccount JWT tokens. No NTLM in the environment — but verify any Windows-based jump hosts or legacy systems in VPN path.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — Network Attacks &amp; Mitigations</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. How do SYN cookies defeat a SYN flood attack?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. By increasing the TCP connection table size to absorb all SYN packets</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. By blocking all SYN packets from unknown IP addresses</div>
+            <span class="quiz-correct">C. By encoding connection state into the ISN so no state is stored for unacknowledged SYNs ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. By rate-limiting SYN packets at the firewall before they reach the server</div>
+          </div>
+          <div class="quiz-rationale">SYN cookies make the server stateless during the handshake initiation. The server computes a cryptographic value as the Initial Sequence Number (ISN) in the SYN-ACK and stores nothing. Only when a valid ACK returns with the correct ISN is the connection state created. Spoofed SYNs (from non-existent sources) never return an ACK, so no state is ever created — the connection table cannot be exhausted.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. ARP poisoning is best mitigated at Layer 2 by which control?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Stateful firewall with connection tracking</div>
+            <span class="quiz-correct">B. DAI (Dynamic ARP Inspection) on managed switches ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. HSTS enforcement on all web servers</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. IPSec ESP tunnel mode between all hosts</div>
+          </div>
+          <div class="quiz-rationale">DAI (Dynamic ARP Inspection) is a Layer 2 control on managed switches that validates all ARP replies against the DHCP snooping binding table. ARP replies claiming IP-to-MAC mappings that are not in the binding table are dropped. This prevents ARP poisoning at the switch level — the correct layer for this attack.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. VLAN hopping via DTP exploitation can be prevented by which specific configuration?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Enable VLAN pruning on all switch trunk ports</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Use the same native VLAN ID as the management VLAN</div>
+            <span class="quiz-correct">C. Disable DTP on all non-trunk (access) ports ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Enable BPDU guard on all uplink ports</div>
+          </div>
+          <div class="quiz-rationale">DTP (Dynamic Trunking Protocol) allows switches to auto-negotiate trunk links. An attacker can exploit DTP on an access port to negotiate a trunk link, gaining access to all VLANs. Disabling DTP (switchport nonegotiate + switchport mode access) on all non-trunk ports prevents this. Additionally, the native VLAN should be a dedicated unused VLAN ID to prevent double-tagging attacks.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. How does HSTS prevent SSL stripping attacks?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. HSTS encrypts HTTP traffic to prevent interception</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. HSTS verifies the server's TLS certificate before connection</div>
+            <span class="quiz-correct">C. HSTS tells the browser to refuse HTTP connections entirely for the domain ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. HSTS pins the server's certificate hash in the browser</div>
+          </div>
+          <div class="quiz-rationale">HSTS sends the header Strict-Transport-Security, which instructs the browser that for the specified max-age period, it must ONLY connect via HTTPS — refusing any HTTP connection attempt. Even if a MITM attacker removes the HTTPS redirect and serves an HTTP link, the browser will internally rewrite it to HTTPS before making the connection. HSTS preloading extends this to first-visit protection by including the domain in browsers' built-in HTTPS lists.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. Why is DDoS generally harder to block than DoS?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. DDoS uses encrypted traffic that cannot be inspected</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. DDoS always targets Layer 7, which cannot be rate-limited</div>
+            <span class="quiz-correct">C. DDoS traffic originates from many legitimate-looking IPs, making IP blocking ineffective ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. DDoS cannot be detected until the target is already unreachable</div>
+          </div>
+          <div class="quiz-rationale">DoS comes from a single source — block that IP and the attack stops. DDoS comes from thousands or millions of distributed sources (a botnet) — each individual source sends a small amount of traffic that appears legitimate. Blocking individual IPs is like playing whack-a-mole. Only upstream scrubbing services (CloudFlare, Akamai) with massive bandwidth and anycast routing can absorb and filter DDoS traffic effectively.</div>
+        </div>
+      </div>
+
+      <!-- Domain Complete Banner -->
+      <div class="section-card" style="background:linear-gradient(135deg,#0c4a6e,#0e7490);border-color:#0284c7">
+        <div class="text-center text-white">
+          <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-2">Domain 4 Complete</div>
+          <h2 class="text-xl font-bold mb-2">You've Finished Domain 4: Network Security</h2>
+          <p class="text-sky-200 text-sm mb-4">6 lessons covering OSI layers, firewalls, VPN/TLS, wireless, email/DNS security, and network attacks. Review the key themes: match every attack to an OSI layer, and every control to its layer. Then move on to Domain 5: Identity &amp; Access Management.</p>
+          <a href="domain-5-iam.html" class="inline-flex items-center gap-2 bg-white text-sky-800 font-bold text-sm px-5 py-2 rounded-lg hover:bg-sky-50">Continue to Domain 5: IAM →</a>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="d4-lesson-05-email-dns.html" class="nav-btn nav-prev">← Lesson 05: Email &amp; DNS</a>
+        <a href="domain-5-iam.html" class="nav-btn nav-next">Domain 5: IAM →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

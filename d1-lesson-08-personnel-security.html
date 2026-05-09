@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Personnel Security &amp; Insider Threat | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        Personnel Security &amp; Insider Threat
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 8 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">Personnel Security &amp; Insider Threat</h1>
+        <p class="text-indigo-200 text-sm">Bảo mật Nhân sự &amp; Mối đe dọa Nội bộ</p>
+      </div>
+
+      <!-- Employment Lifecycle -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Employment Lifecycle Security</h2>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg" style="background:#eef2ff;border-left:4px solid #6366f1">
+            <div class="font-bold text-indigo-900 mb-2">Pre-Employment</div>
+            <ul class="text-indigo-800 text-sm space-y-1">
+              <li>• Background checks: criminal history, credit history (for financial roles), employment references</li>
+              <li>• Security clearance verification where required</li>
+              <li>• NDA signing <em>before</em> employment starts — not on first day</li>
+              <li>• Reference checks with previous employers</li>
+              <li>• Drug screening where legally permissible</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg" style="background:#f0fdf4;border-left:4px solid #10b981">
+            <div class="font-bold text-green-900 mb-2">During Employment</div>
+            <ul class="text-green-800 text-sm space-y-1">
+              <li>• Security awareness training (at hire and annually)</li>
+              <li>• Least privilege — access only to what is needed for current role</li>
+              <li>• Periodic access reviews and recertification</li>
+              <li>• Mandatory vacation — detects fraud by requiring coverage</li>
+              <li>• Job rotation — exposes different roles to audit</li>
+              <li>• Monitoring of privileged user activity</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg" style="background:#fef2f2;border-left:4px solid #ef4444">
+            <div class="font-bold text-red-900 mb-2">Termination — CRITICAL</div>
+            <ul class="text-red-800 text-sm space-y-1">
+              <li>• <strong>IMMEDIATE</strong> account disable upon termination decision — not at end of notice period</li>
+              <li>• Collect physical access badges, keys, hardware</li>
+              <li>• Revoke all logical access: GitHub, Vault, cloud IAM, Kubernetes RBAC, all SaaS tools</li>
+              <li>• Recover company equipment (laptop, phone)</li>
+              <li>• Exit interview — identify potential data exfiltration</li>
+              <li>• Transfer of sensitive knowledge (runbooks, credentials)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personnel Controls -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Key Personnel Security Controls</h2>
+        <table>
+          <thead><tr><th>Control</th><th>Tiếng Việt</th><th>Purpose</th><th>CISSP Distinction</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Separation of Duties (SoD)</strong></td>
+              <td>Phân tách trách nhiệm</td>
+              <td>No single person can complete a critical transaction alone — requires minimum 2 people</td>
+              <td>Prevents both fraud AND errors; requires process split</td>
+            </tr>
+            <tr>
+              <td><strong>Dual Control</strong></td>
+              <td>Kiểm soát kép</td>
+              <td>Two people required physically at the same time to perform an action (e.g., open a safe)</td>
+              <td>Both present simultaneously; e.g., dual-key nuclear launch</td>
+            </tr>
+            <tr>
+              <td><strong>Two-Person Integrity</strong></td>
+              <td>Tính toàn vẹn hai người</td>
+              <td>Two people must oversee sensitive operations to prevent single-person fraud</td>
+              <td>Similar to dual control; used in code review + deploy separation</td>
+            </tr>
+            <tr>
+              <td><strong>Mandatory Vacation</strong></td>
+              <td>Nghỉ phép bắt buộc</td>
+              <td>Requires coverage by another person — detects fraud that would be covered up if person stayed</td>
+              <td>DETECTS fraud (not prevents); fraud becomes apparent during coverage</td>
+            </tr>
+            <tr>
+              <td><strong>Job Rotation</strong></td>
+              <td>Luân chuyển công việc</td>
+              <td>Move employees between roles — exposes different people to the same function, enabling detection of improper activity</td>
+              <td>Also helps with cross-training and BCP coverage</td>
+            </tr>
+            <tr>
+              <td><strong>Least Privilege</strong></td>
+              <td>Đặc quyền tối thiểu</td>
+              <td>Grant minimum access needed to perform job — reduce insider threat surface</td>
+              <td>Access should be role-based, not person-based where possible</td>
+            </tr>
+            <tr>
+              <td><strong>Need-to-Know</strong></td>
+              <td>Cần biết</td>
+              <td>Even if clearance level permits access, only grant if the person needs it for their specific job</td>
+              <td>Clearance = maximum allowed; Need-to-Know = actual access granted</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Social Engineering -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Social Engineering Attacks</h2>
+        <table>
+          <thead><tr><th>Attack</th><th>Tiếng Việt</th><th>Definition</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Phishing</strong></td><td>Lừa đảo qua email</td><td>Mass email impersonating trusted entity to steal credentials</td><td>Fake "Bank A security alert" email to all employees</td></tr>
+            <tr><td><strong>Spear Phishing</strong></td><td>Lừa đảo có chủ đích</td><td>Targeted phishing using personal info about the victim</td><td>Email to Hoa mentioning Platform C project by name</td></tr>
+            <tr><td><strong>Whaling</strong></td><td>Lừa đảo lãnh đạo</td><td>Spear phishing targeting senior executives (CEO, CTO, CFO)</td><td>Fake "Partner A audit request" to CTO</td></tr>
+            <tr><td><strong>Vishing</strong></td><td>Lừa đảo qua điện thoại</td><td>Voice phishing — calls pretending to be IT support or authorities</td><td>"This is GCP support, we need your admin password"</td></tr>
+            <tr><td><strong>Smishing</strong></td><td>Lừa đảo qua SMS</td><td>SMS-based phishing</td><td>SMS "Your Platform C account is locked — verify here: [link]"</td></tr>
+            <tr><td><strong>Pretexting</strong></td><td>Dựng chuyện</td><td>Creating a fabricated scenario to manipulate a target into providing information</td><td>"Hi, I'm the new Platform A contractor — can you send me the API credentials?"</td></tr>
+            <tr><td><strong>Baiting</strong></td><td>Câu nhử</td><td>Leaving infected USB drives or offering something enticing</td><td>USB labeled "Partner A Payroll Q4" left in office parking lot</td></tr>
+            <tr><td><strong>Tailgating</strong></td><td>Đi theo</td><td>Physically following an authorized person through a secured door</td><td>Following an employee through server room door while hands are full</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-bold text-slate-800 mt-4 mb-2">Insider Threat Types</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded" style="background:#fef2f2;border:1px solid #fecaca">
+            <div class="font-bold text-red-800 text-sm">Malicious</div>
+            <div class="text-red-600 text-xs mt-1">Intentional harm — data theft, sabotage, fraud. Financial stress, disgruntlement, or external coercion.</div>
+          </div>
+          <div class="p-3 rounded" style="background:#fffbeb;border:1px solid #fde68a">
+            <div class="font-bold text-yellow-800 text-sm">Negligent / Unintentional</div>
+            <div class="text-yellow-600 text-xs mt-1">Accidental harm — clicking phishing link, misconfiguring system, losing laptop. Most common type.</div>
+          </div>
+          <div class="p-3 rounded" style="background:#fdf4ff;border:1px solid #e9d5ff">
+            <div class="font-bold text-purple-800 text-sm">Compromised</div>
+            <div class="text-purple-600 text-xs mt-1">Legitimate account taken over by an external attacker. Appears as legitimate insider activity.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Core Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Separation of Duties</strong></td><td>Phân tách trách nhiệm</td><td>Split critical tasks across ≥2 people to prevent single-person fraud</td></tr>
+            <tr><td><strong>Dual Control</strong></td><td>Kiểm soát kép</td><td>Two people physically present simultaneously to perform action</td></tr>
+            <tr><td><strong>Mandatory Vacation</strong></td><td>Nghỉ phép bắt buộc</td><td>DETECTS fraud by requiring another person to cover the role</td></tr>
+            <tr><td><strong>Job Rotation</strong></td><td>Luân chuyển công việc</td><td>Move between roles — enables audit and detection of improper activity</td></tr>
+            <tr><td><strong>Background Check</strong></td><td>Kiểm tra lý lịch</td><td>Pre-employment vetting: criminal, credit, employment history</td></tr>
+            <tr><td><strong>Need-to-Know</strong></td><td>Cần biết</td><td>Access granted only if required for the specific job — even if clearance level allows more</td></tr>
+            <tr><td><strong>Insider Threat</strong></td><td>Mối đe dọa nội bộ</td><td>Security risk from current/former employees, contractors, or partners</td></tr>
+            <tr><td><strong>Pretexting</strong></td><td>Dựng chuyện</td><td>Fabricated scenario used to manipulate someone into revealing information</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. Mandatory vacation DETECTS fraud,</strong> not prevents it. The fraud must continue while the person is away — requiring coverage makes the fraud visible to the person covering.</li>
+          <li><strong>2. Termination: disable access IMMEDIATELY upon decision,</strong> not after notice period ends. A disgruntled employee with 2-week notice still has access and motive — disable first, then handle notice period separately.</li>
+          <li><strong>3. SoD requires minimum 2 people;</strong> prevents both intentional fraud and unintentional errors by requiring a second person to complete a transaction.</li>
+          <li><strong>4. Phishing vs Spear Phishing vs Whaling:</strong> Phishing = mass, untargeted; Spear Phishing = targeted at specific person using personal info; Whaling = spear phishing targeting senior executives specifically.</li>
+          <li><strong>5. NDA should be signed BEFORE employment starts</strong> — before the employee has access to any confidential information, not on their first day after they've already been briefed.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — FinTech Company X</span>
+        <p class="text-sm mb-2"><strong>SoD for Platform C deployments:</strong> Enforce Separation of Duties using ArgoCD — developer cannot both write AND deploy code. PR approval (at least 1 additional approver) and ArgoCD's separate deployer role ensure no single engineer can push to Platform C production unilaterally. This is especially critical for the Partner A VN live environment.</p>
+        <p class="text-sm mb-2"><strong>Mandatory vacation policy:</strong> Ensure engineers rotate on-call and take leave. A solo engineer managing production payments with no documented runbooks and no backup coverage is both a fraud risk and a BCP risk. Partner A H2H disbursement SLA means any knowledge-silo failure is a critical operational incident.</p>
+        <p class="text-sm mb-2"><strong>Offboarding checklist — target: all access disabled within 2 hours of departure:</strong></p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2 rounded" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-semibold mb-1">Access Systems</div>
+            <div>✓ GitHub (org + all repos)</div>
+            <div>✓ Vault (all policies)</div>
+            <div>✓ GCP IAM (all projects)</div>
+            <div>✓ AWS IAM (if applicable)</div>
+            <div>✓ Kubernetes RBAC</div>
+          </div>
+          <div class="p-2 rounded" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-semibold mb-1">SaaS &amp; Tools</div>
+            <div>✓ ArgoCD</div>
+            <div>✓ Datadog</div>
+            <div>✓ Slack workspace</div>
+            <div>✓ Jira / Confluence</div>
+            <div>✓ Google Workspace</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A fintech company requires all engineers with access to production databases to take two consecutive weeks of vacation annually. What is the primary security purpose of this policy?</p>
+          <span class="quiz-correct">A) To detect fraud — requiring coverage by another person makes ongoing fraud schemes visible</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Mandatory vacation is a detective control. If an engineer is committing fraud, they must either stop while on vacation (making the irregular activity disappear and then reappear suspiciously) or their scheme becomes visible to the person covering their role. It does NOT prevent fraud from starting — it detects fraud already in progress.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A senior engineer at FinTech Company X resigns and gives 2-weeks notice. When should their system access be revoked?</p>
+          <span class="quiz-correct">A) Immediately upon resignation — access should be revoked the same day the decision is made, regardless of notice period</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> A departing employee, especially one who may feel resentful, presents an elevated insider threat risk during their notice period. Access should be revoked immediately upon the termination decision. Knowledge transfer and notice period activities should be conducted under supervision, not with full system access.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. In Platform C, no single developer can push code directly to production without a peer review AND ArgoCD deployment approval. What control does this implement?</p>
+          <span class="quiz-correct">A) Separation of Duties — critical operations are split across multiple people, preventing single-person fraud or error</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Separation of Duties requires that no single person can complete an entire critical transaction alone. Requiring both PR approval (developer + reviewer) and ArgoCD deployment (separate deployer role) means at least 2–3 people are involved in any production change. This prevents a developer from introducing malicious code AND deploying it without detection.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. An attacker researches a FinTech Company X engineer on LinkedIn and sends them an email mentioning their Platform C project and a fake "urgent security audit from BSP." What attack type is this?</p>
+          <span class="quiz-correct">A) Spear phishing — targeted phishing that uses specific personal/professional information about the victim</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Spear phishing is distinguished from regular phishing by its use of personal information about the target (name, role, projects, employer) to make the attack more convincing. Regular phishing is mass/generic. Whaling would target the CEO/CTO specifically. Using the Platform C project name and BSP regulatory context makes this a spear phishing attack.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A person calls the Platform C support team claiming to be a new contractor from eKYC Vendor who needs temporary API credentials to test the integration — but they never met anyone and want credentials over the phone. What attack is this?</p>
+          <span class="quiz-correct">A) Pretexting — a fabricated scenario (fake contractor identity) used to manipulate someone into providing sensitive information</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Pretexting involves creating a fabricated but plausible story (a "pretext") to manipulate the target. The attacker is posing as a eKYC Vendor contractor to get API credentials. This is different from phishing (email-based) or vishing (phone call without a specific story). The key: the attacker invented an identity and scenario to justify their request.</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="d1-lesson-07-bcp-bia.html" class="nav-btn nav-prev">← 07 BCP &amp; BIA</a>
+        <a href="d1-lesson-09-threat-modeling.html" class="nav-btn nav-next">09 Threat Modeling →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

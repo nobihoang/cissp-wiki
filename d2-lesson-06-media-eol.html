@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D2 Lesson 6 — Media Handling & EOL/EOS | CISSP Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1e293b;display:flex;min-height:100vh}
+
+  /* Sidebar */
+  .sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:#0f172a;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+  .sidebar-logo{padding:1.25rem 1rem;border-bottom:1px solid #1e293b;font-size:.75rem;font-weight:700;color:#94a3b8;letter-spacing:.1em;text-transform:uppercase}
+  .sidebar-logo span{color:#60a5fa;display:block;font-size:1rem;margin-top:.2rem}
+  .sidebar nav{padding:.75rem 0;flex:1}
+  .sidebar a{display:block;padding:.55rem 1rem;font-size:.8rem;color:#94a3b8;text-decoration:none;border-left:3px solid transparent;transition:all .15s}
+  .sidebar a:hover{background:#1e293b;color:#e2e8f0;border-left-color:#475569}
+  .sidebar a.active{background:#1d4ed8;color:#ffffff;border-left-color:#60a5fa;font-weight:600}
+  .sidebar .section-label{padding:.5rem 1rem .25rem;font-size:.65rem;font-weight:700;color:#475569;letter-spacing:.08em;text-transform:uppercase;margin-top:.5rem}
+
+  /* Main content */
+  .main{margin-left:260px;flex:1;min-width:0}
+
+  /* Header */
+  .header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 100%);color:white;padding:2rem 2.5rem 1.75rem}
+  .header-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd;margin-bottom:.5rem}
+  .header h1{font-size:1.75rem;font-weight:700;line-height:1.25;margin-bottom:.3rem}
+  .header .vn-title{font-size:.95rem;color:#bfdbfe;font-style:italic;margin-bottom:.9rem}
+  .breadcrumb{font-size:.78rem;color:#93c5fd}
+  .breadcrumb a{color:#93c5fd;text-decoration:none}
+  .breadcrumb a:hover{color:white}
+  .breadcrumb span{margin:0 .4rem}
+
+  /* Content area */
+  .content{padding:1.75rem 2.5rem 3rem;max-width:960px}
+
+  /* Section cards */
+  .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .section-card h2{font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+  .section-card h3{font-size:.95rem;font-weight:700;color:#1e293b;margin:1.25rem 0 .6rem}
+  .section-card p{font-size:.875rem;color:#334155;line-height:1.65;margin-bottom:.6rem}
+  .section-card ul{padding-left:1.25rem;margin-bottom:.6rem}
+  .section-card ul li{font-size:.875rem;color:#334155;line-height:1.65;margin-bottom:.3rem}
+
+  /* Callouts */
+  .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+  .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+  .callout-exam .ct::before{content:"⚡ "}
+  .callout-exam ol{padding-left:1.25rem;margin-top:.4rem}
+  .callout-exam ol li{font-size:.875rem;line-height:1.65;margin-bottom:.35rem;color:#92400e}
+  .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+  .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+  .callout-action .ct::before{content:"🚀 "}
+  .callout-action ol{padding-left:1.25rem;margin-top:.4rem}
+  .callout-action ol li{font-size:.875rem;line-height:1.65;margin-bottom:.35rem;color:#065f46}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;margin:.75rem 0}
+  th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+  td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  /* Badge / tag */
+  .badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:.25rem;vertical-align:middle;margin-left:.3rem}
+  .badge-red{background:#fee2e2;color:#b91c1c}
+  .badge-yellow{background:#fef9c3;color:#854d0e}
+  .badge-green{background:#dcfce7;color:#166534}
+
+  /* Quiz */
+  .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+  .quiz-box .q-num{font-size:.7rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+  .quiz-box .q-text{font-size:.9rem;font-weight:600;color:#1e293b;margin-bottom:.75rem;line-height:1.5}
+  .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0;font-size:.875rem}
+  .quiz-wrong{background:#fef2f2;border-left:3px solid #ef4444;padding:.3rem .75rem;border-radius:.25rem;font-weight:400;color:#991b1b;display:block;margin:.2rem 0;font-size:.875rem;text-decoration:line-through;opacity:.75}
+  .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem;line-height:1.6}
+  .quiz-rationale strong{color:#334155}
+
+  /* Key terms */
+  .term-vn{color:#7c3aed;font-size:.8rem;font-weight:600}
+
+  /* Navigation */
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;gap:1rem}
+  .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+  .nav-prev{background:#f1f5f9;color:#475569}
+  .nav-prev:hover{background:#e2e8f0;color:#1e293b}
+  .nav-next{background:#2563eb;color:white}
+  .nav-next:hover{background:#1d4ed8}
+
+  /* Highlight */
+  .highlight{background:#fef9c3;padding:.05rem .25rem;border-radius:.2rem;font-weight:600}
+
+  /* Process steps */
+  .steps{counter-reset:step;list-style:none;padding:0;margin:.5rem 0}
+  .steps li{counter-increment:step;display:flex;gap:.75rem;padding:.6rem 0;font-size:.875rem;color:#334155;line-height:1.6;border-bottom:1px dashed #e2e8f0}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(step);background:#2563eb;color:white;font-weight:700;font-size:.75rem;min-width:1.5rem;height:1.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:.15rem;flex-shrink:0}
+
+  /* Company tag */
+  .ts-tag{display:inline-block;background:#ede9fe;color:#5b21b6;font-size:.7rem;font-weight:700;padding:.1rem .4rem;border-radius:.25rem;margin-right:.25rem}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-logo" style="text-decoration:none;display:block">
+    CISSP Study
+    <span>Domain 2: Asset Security</span>
+  </a>
+  <nav>
+    <a href="index.html">🏠 Master Index</a>
+    <div class="section-label">Domain 2</div>
+    <a href="domain-2-asset-security.html">D2: Asset Security Overview</a>
+    <a href="d2-lesson-01-classification.html">01 Data Classification</a>
+    <a href="d2-lesson-02-data-roles.html">02 Data Ownership Roles</a>
+    <a href="d2-lesson-03-data-lifecycle.html">03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-04-destruction-retention.html">04 Destruction &amp; Retention</a>
+    <a href="d2-lesson-05-privacy-controls.html">05 Privacy Controls</a>
+    <a href="d2-lesson-06-media-eol.html" class="active">06 Media Handling &amp; EOL/EOS</a>
+  </nav>
+</aside>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">Domain 2 &middot; Lesson 6 of 6</div>
+    <h1>Media Handling, Labeling &amp; EOL/EOS Asset Management</h1>
+    <div class="vn-title">Quản lý Phương tiện Lưu trữ &amp; Vòng đời Tài sản</div>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="domain-2-asset-security.html">D2: Asset Security</a>
+      <span>›</span>
+      Lesson 6
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══════════════════════════════════════
+         SECTION 1 — THEORY
+    ══════════════════════════════════════ -->
+
+    <!-- 1A. Media Classification & Labeling -->
+    <div class="section-card">
+      <h2>📦 1A. Media Classification &amp; Labeling</h2>
+
+      <p>Every piece of physical or electronic media must carry a label that matches the data classification of its contents. Labels create an immediate visual indication of required handling procedures.</p>
+
+      <h3>Physical Labeling Requirements</h3>
+      <ul>
+        <li><strong>Restricted media</strong> → must be marked <span class="badge badge-red">RESTRICTED</span> prominently on the exterior</li>
+        <li><strong>Confidential media</strong> → must be marked <span class="badge badge-yellow">CONFIDENTIAL</span> on the exterior</li>
+        <li><strong>Label placement:</strong> visible externally; use tamper-evident labels that cannot be removed without visible damage</li>
+        <li><strong>Label durability:</strong> labels must survive transit conditions (moisture, temperature) — use permanent adhesive or engraved markings on hardware</li>
+      </ul>
+
+      <h3>Electronic Labeling</h3>
+      <ul>
+        <li>File headers and metadata tags embedded in documents (e.g., PDF metadata, Office document properties)</li>
+        <li>DRM (Digital Rights Management) watermarks embedded invisibly in content</li>
+        <li>Banner markings displayed on login screens for classified systems</li>
+      </ul>
+
+      <h3>Unlabeled Media Rule</h3>
+      <ul>
+        <li><span class="highlight">Treat unlabeled media as the MOST SENSITIVE classification</span> until contents are reviewed and properly labeled</li>
+        <li>Never assume unlabeled media is safe or Public — this is a common exam trap</li>
+      </ul>
+
+      <h3>Chain of Custody</h3>
+      <ul>
+        <li>Every physical media transfer must be logged: <strong>who</strong> transferred, <strong>when</strong>, <strong>where</strong> (from/to), <strong>why</strong></li>
+        <li>Chain of custody documentation must be continuous — a break in the chain = media is untrustworthy</li>
+        <li>Same principle applies to digital forensics evidence handling</li>
+      </ul>
+    </div>
+
+    <!-- 1B. Secure Media Transport -->
+    <div class="section-card">
+      <h2>🚚 1B. Secure Media Transport</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Risk Level</th>
+            <th>Transport Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Confidential / Restricted</strong></td>
+            <td>Locked container, dedicated courier with identity verification, chain-of-custody documentation at every handoff; media must be encrypted prior to transport</td>
+          </tr>
+          <tr>
+            <td><strong>Internal / Private</strong></td>
+            <td>Standard shipping with tracking number; packaging must prevent casual observation of contents</td>
+          </tr>
+          <tr>
+            <td><strong>Public</strong></td>
+            <td>No special requirements — standard mail or courier acceptable</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Key Transport Rules</h3>
+      <ul>
+        <li><span class="highlight">Encrypt BEFORE transport</span> for all Confidential/Restricted media — if media is lost or stolen in transit, encrypted data remains protected</li>
+        <li><strong>Two-person integrity (dual control):</strong> for highly classified media, two authorized personnel must be present during handling — neither person has sole custody</li>
+        <li>Never ship unencrypted media containing Restricted or Confidential data via standard mail</li>
+        <li><span class="ts-tag">TS</span> Engineer USB drives: if transporting customer PII, drive must be encrypted (VeraCrypt or hardware-encrypted drive) before leaving the office</li>
+      </ul>
+    </div>
+
+    <!-- 1C. Media Reuse and Sanitization -->
+    <div class="section-card">
+      <h2>♻️ 1C. Media Reuse &amp; Sanitization</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Required Method</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reuse <em>within</em> organization, same or lower classification</td>
+            <td>Clearing (overwrite)</td>
+            <td>Acceptable — data cannot be recovered by standard means; organizational controls still apply</td>
+          </tr>
+          <tr>
+            <td>Reuse <em>outside</em> organization (transfer, donation, sale)</td>
+            <td>Purging (degauss for HDD; cryptographic erasure for SSD)</td>
+            <td>Required — must be unrecoverable even with specialized lab equipment</td>
+          </tr>
+          <tr>
+            <td>Media contained Restricted/Confidential data, no reuse intended</td>
+            <td>Destruction (shred, melt, disintegrate)</td>
+            <td>Eliminates all recovery possibility; required for highest classifications</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>SSD Special Consideration</h3>
+      <ul>
+        <li><strong>SSD wear leveling</strong> distributes writes across cells — standard overwriting may miss previously written blocks that wear leveling has retired</li>
+        <li>For SSDs: <span class="highlight">cryptographic erasure is preferred</span> — destroy the encryption key, rendering all stored data permanently inaccessible regardless of which cells were written</li>
+        <li>Always verify sanitization method matches both the <em>media type</em> (HDD vs. SSD vs. tape) and the <em>classification level</em> of data stored</li>
+      </ul>
+    </div>
+
+    <!-- 1D. EOL vs EOS -->
+    <div class="section-card">
+      <h2>⏳ 1D. End-of-Life (EOL) vs. End-of-Support (EOS)</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Meaning</th>
+            <th>Security Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EOL — End of Life</strong></td>
+            <td>Vendor stops <em>selling</em> or manufacturing the product</td>
+            <td>No new features, but security patches may continue for a defined period after EOL</td>
+          </tr>
+          <tr>
+            <td><strong>EOS — End of Support</strong> <span class="badge badge-red">CRITICAL</span></td>
+            <td>Vendor stops providing security patches and updates</td>
+            <td><strong>Critical risk:</strong> no more patches; every newly discovered CVE is an unpatched zero-day for that system</td>
+          </tr>
+          <tr>
+            <td><strong>Extended Support</strong></td>
+            <td>Paid support agreement after standard EOS</td>
+            <td>Buys additional time; still has an end date — not a permanent solution (e.g., Windows 7 ESU, Oracle Java SE Extended Support)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-exam">
+        <span class="ct">EOS is the Critical Security Event</span>
+        An EOS system is <strong>permanently vulnerable</strong> to all newly discovered CVEs. Every vulnerability found after the EOS date is effectively a zero-day because no patch will ever be released. The system's attack surface grows larger over time, never smaller.
+      </div>
+    </div>
+
+    <!-- 1E. EOL/EOS Asset Management Process -->
+    <div class="section-card">
+      <h2>📋 1E. EOL/EOS Asset Management Process</h2>
+
+      <ol class="steps">
+        <li><strong>Inventory all software versions and hardware models</strong> — record in a CMDB (Configuration Management Database). You cannot manage what you do not know you have.</li>
+        <li><strong>Track EOS dates from vendor advisories</strong> — subscribe to vendor security bulletins (Oracle CPUs, Microsoft Security Update Guide, NIST NVD). Review quarterly.</li>
+        <li><strong>Plan migration/upgrade BEFORE EOS date</strong> — allow 6–12 months lead time for testing, deployment, and rollback planning. EOS is not a surprise if you track it.</li>
+        <li><strong>If migration cannot complete by EOS:</strong> isolate the system (dedicated network segment, no internet exposure), apply compensating controls (WAF, IDS/IPS, privilege restrictions), and obtain formal risk acceptance with management sign-off.</li>
+        <li><strong>Document all EOS systems in the risk register</strong> — include EOS date, compensating controls in place, migration timeline, and risk owner.</li>
+      </ol>
+
+      <h3>FinTech Company X Examples</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>EOL/EOS Status</th>
+            <th>Current Posture</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ts-tag">Platform A</span> Java 8</td>
+            <td>Community EOS: March 2019. Oracle commercial Extended Support: until 2030.</td>
+            <td>Compensating controls: WAF, network isolation, no direct internet exposure. Budget Java 21 LTS migration.</td>
+          </tr>
+          <tr>
+            <td><span class="ts-tag">Platform C</span> GCP Managed Services</td>
+            <td>Google handles hardware EOL — customer not responsible for underlying hardware lifecycle</td>
+            <td>Verify contractually in GCP SLA. Customer IS responsible for: OS versions, runtime versions, library updates within managed services.</td>
+          </tr>
+          <tr>
+            <td>React / Next.js / npm libraries</td>
+            <td>Library EOL varies; check npm repository end-of-life.date</td>
+            <td>Run <code>npm audit</code> weekly in CI/CD pipeline. Track major library EOS in CMDB.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- KEY TERMS -->
+    <div class="section-card">
+      <h2>📖 Key Terms / Thuật ngữ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Tiếng Việt</th>
+            <th>Definition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Media Labeling</strong></td>
+            <td><span class="term-vn">Dán nhãn phương tiện</span></td>
+            <td>Physical or electronic identification of the classification level of data stored on a media asset</td>
+          </tr>
+          <tr>
+            <td><strong>Chain of Custody</strong></td>
+            <td><span class="term-vn">Chuỗi kiểm soát</span></td>
+            <td>Documented record of every person who handled the media — who, when, where, and why at every transfer point</td>
+          </tr>
+          <tr>
+            <td><strong>EOL (End of Life)</strong></td>
+            <td><span class="term-vn">Kết thúc vòng đời</span></td>
+            <td>Vendor stops selling or manufacturing the product; security patches may continue for a period after EOL</td>
+          </tr>
+          <tr>
+            <td><strong>EOS (End of Support)</strong></td>
+            <td><span class="term-vn">Kết thúc hỗ trợ</span></td>
+            <td>Vendor stops providing security patches — the CRITICAL security risk event; system becomes permanently unpatched for new CVEs</td>
+          </tr>
+          <tr>
+            <td><strong>Compensating Control</strong></td>
+            <td><span class="term-vn">Kiểm soát bù đắp</span></td>
+            <td>An alternative control implemented when the ideal control is not feasible (e.g., WAF + isolation when OS cannot be patched)</td>
+          </tr>
+          <tr>
+            <td><strong>Asset Inventory</strong></td>
+            <td><span class="term-vn">Kiểm kê tài sản</span></td>
+            <td>Comprehensive, up-to-date list of all hardware and software assets — the foundation of any security program</td>
+          </tr>
+          <tr>
+            <td><strong>CMDB</strong></td>
+            <td><span class="term-vn">Cơ sở dữ liệu cấu hình</span></td>
+            <td>Configuration Management Database — tracks all assets, their versions, relationships, owners, and lifecycle status including EOS dates</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EXAM TIPS -->
+    <div class="callout-exam">
+      <span class="ct">Exam Tips — High Yield</span>
+      <ol>
+        <li><strong>Unlabeled media:</strong> always treat as the MOST SENSITIVE classification until verified — never assume it is safe, Internal, or Public. This is a frequent exam trap.</li>
+        <li><strong>EOS ≠ EOL.</strong> EOS is the critical security event: no more patches = permanently growing vulnerability. EOL = discontinued sales (patches may still continue).</li>
+        <li><strong>Media transport:</strong> encrypt BEFORE shipping any Confidential/Restricted media. Lost media = no breach if data is encrypted. Encryption is the primary control, physical security is secondary.</li>
+        <li><strong>EOL/EOS software in production:</strong> must have documented compensating controls AND formal risk acceptance signed by management — not just a verbal agreement.</li>
+        <li><strong>Chain of custody for media</strong> = same principle as evidence chain of custody in forensics — must be documented continuously at every transfer; a single break invalidates trust in the media.</li>
+      </ol>
+    </div>
+
+    <!-- WORK APPLICATION -->
+    <div class="callout-action">
+      <span class="ct">FinTech Company X Media &amp; EOL Audit — Action Items</span>
+      <ol>
+        <li><strong>Software EOL Tracker (CMDB):</strong> Java 8 on Platform A — Oracle Extended Support until 2030; budget and plan migration to Java 21 LTS by end of 2026. Python 3.9 — EOS October 2025, upgrade to 3.12 before EOL. React 17 — EOL, upgrade to React 18/19 in next sprint cycle. Track all entries with EOS date, owner, and migration target date.</li>
+        <li><strong>EOS systems still in production:</strong> for any system past EOS with no migration path yet — create risk register entry, document compensating controls (network isolation, WAF, enhanced monitoring), schedule annual CTO sign-off on risk acceptance. No EOS system runs without documented controls and management approval.</li>
+        <li><strong>Engineer laptop USB policy:</strong> USB drives prohibited for customer data unless encrypted (VeraCrypt software or hardware-encrypted drive minimum AES-256). Any USB-based data transfer must be logged in the ticket system: data classification, source system, destination, business justification, and engineer name. Zero tolerance for unencrypted PII on removable media.</li>
+        <li><strong>Cloud-managed services (GCP, AWS):</strong> hardware EOL for underlying infrastructure is Google's/Amazon's contractual responsibility — verify this in your SLA and BAA. The company IS responsible for: runtime versions (JVM, Python), OS versions within VMs, and library/dependency lifecycle within applications hosted on cloud platforms.</li>
+      </ol>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         QUIZ
+    ══════════════════════════════════════ -->
+    <div class="section-card">
+      <h2>🧪 Practice Questions</h2>
+
+      <!-- Q1 -->
+      <div class="quiz-box">
+        <div class="q-num">Question 1</div>
+        <div class="q-text">A security team discovers an unlabeled USB drive in the office breakroom. No one knows who left it or what is on it. What is the CORRECT immediate action?</div>
+        <span class="quiz-correct">✓ Treat the drive as the most sensitive / Restricted classification until contents are verified by the appropriate data owner or security team</span>
+        <span class="quiz-wrong">× Assume it contains Public data since no label indicates otherwise</span>
+        <span class="quiz-wrong">× Plug it into a workstation to identify the contents</span>
+        <div class="quiz-rationale">
+          <strong>Rationale:</strong> The CISSP principle for unlabeled media is always escalate to the highest classification, not the lowest. Plugging an unknown USB into a workstation is a significant malware vector risk (BadUSB, autorun exploits). The correct action is to secure the drive without mounting it and escalate to the security team for verified review.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-box">
+        <div class="q-num">Question 2</div>
+        <div class="q-text">A FinTech Company X engineer needs to physically ship a backup hard drive containing customer PII (classified Confidential) to the company's disaster recovery site in a different city. What controls are REQUIRED?</div>
+        <span class="quiz-correct">✓ Encrypt the drive before shipping + use a locked container + maintain chain-of-custody documentation at every handoff point</span>
+        <span class="quiz-wrong">× Use standard courier with a tracking number — tracking is sufficient</span>
+        <span class="quiz-wrong">× Wipe the drive before shipping and re-restore from cloud backup at the DR site</span>
+        <div class="quiz-rationale">
+          <strong>Rationale:</strong> Three controls are required for Confidential physical media transport: (1) encryption before transit so lost media does not become a data breach, (2) physical security via locked container and reputable courier, (3) documented chain of custody so any tampering or loss can be detected and attributed. Tracking alone does not protect data confidentiality.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-box">
+        <div class="q-num">Question 3</div>
+        <div class="q-text">FinTech Company X's Platform A platform runs on Java 8. Oracle announces that commercial Extended Support for Java 8 ends in 2030. From a CISSP security perspective, what is the MOST important security risk if the platform continues to run Java 8 after 2030?</div>
+        <span class="quiz-correct">✓ Any new vulnerabilities discovered in Java 8 after 2030 will never receive patches — permanent zero-day exposure for the lifetime of the system</span>
+        <span class="quiz-wrong">× The system will immediately stop working when Oracle stops support</span>
+        <span class="quiz-wrong">× Performance will degrade because no optimization updates will be released</span>
+        <div class="quiz-rationale">
+          <strong>Rationale:</strong> EOS does not cause systems to stop running — they continue functioning normally. The critical risk is security: every CVE discovered after the EOS date is permanently unpatched. Attackers will actively research and target known-unpatched vulnerabilities on EOS systems. Performance and availability are secondary concerns compared to the security risk.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-box">
+        <div class="q-num">Question 4</div>
+        <div class="q-text">A CISSP candidate is asked: "Which lifecycle event represents the CRITICAL security milestone for a software product — EOL or EOS?" Which answer is correct, and why?</div>
+        <span class="quiz-correct">✓ EOS (End of Support) — this is when vendor security patches stop. EOL (End of Life) stops sales but may still include a support period with patches.</span>
+        <span class="quiz-wrong">× EOL (End of Life) — this is when the product becomes dangerous to use</span>
+        <span class="quiz-wrong">× Both are equally critical — no distinction exists between the two terms</span>
+        <div class="quiz-rationale">
+          <strong>Rationale:</strong> The exam frequently tests the EOL vs. EOS distinction. EOL = vendor stops selling/manufacturing. EOS = vendor stops issuing patches. A product can be EOL (discontinued for purchase) while still receiving security patches for years (as Oracle does with Java SE). EOS is the security-critical event. Knowing this distinction separates strong candidates.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-box">
+        <div class="q-num">Question 5</div>
+        <div class="q-text">A decommissioned company laptop had a hard drive containing Confidential employee records. The company plans to donate the laptop to a local school. Which sanitization method is REQUIRED for the hard drive?</div>
+        <span class="quiz-correct">✓ Purging — degaussing (HDD) or NIST SP 800-88 Level Purge — to ensure data is unrecoverable even with specialized laboratory equipment</span>
+        <span class="quiz-wrong">× Clearing (standard overwrite) — sufficient because a school is unlikely to attempt data recovery</span>
+        <span class="quiz-wrong">× Factory reset / format the drive — adequate for donation purposes</span>
+        <div class="quiz-rationale">
+          <strong>Rationale:</strong> NIST SP 800-88 guidelines: Clearing is acceptable for media staying within the organization. Purging is required for media leaving the organization's control regardless of destination (school, recycler, sale). A factory reset or format leaves data recoverable with common forensic tools. The classification level (Confidential) and the destination (outside the organization) both mandate Purging or Destruction.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-row">
+      <a href="d2-lesson-05-privacy-controls.html" class="nav-btn nav-prev">
+        ← 05 Privacy Controls
+      </a>
+      <a href="domain-3-security-architecture.html" class="nav-btn nav-next">
+        Next Domain: D3 Security Architecture →
+      </a>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+</body>
+</html>

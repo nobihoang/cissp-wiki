@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Supply Chain Risk &amp; Security Awareness | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        Supply Chain Risk &amp; Security Awareness
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 10 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">Supply Chain Risk &amp; Security Awareness</h1>
+        <p class="text-indigo-200 text-sm">Rủi ro Chuỗi Cung ứng &amp; Nâng cao Nhận thức</p>
+      </div>
+
+      <!-- SCRM -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Supply Chain Risk Management (SCRM)</h2>
+        <p class="text-slate-600 text-sm mb-4">Every vendor, library, or hardware component you use is an attack surface. Supply chain attacks target the weakest link — often a trusted third party with privileged access to your systems.</p>
+
+        <h3 class="font-bold text-slate-800 mb-3">Third-Party Risk Management</h3>
+        <table>
+          <thead><tr><th>Activity</th><th>When</th><th>What to Check</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Vendor Due Diligence</strong></td>
+              <td>Before signing contract</td>
+              <td>SOC 2 Type 2 report; penetration test results; security questionnaire; data residency; breach notification SLA; regulatory compliance (PCI-DSS, ISO 27001)</td>
+            </tr>
+            <tr>
+              <td><strong>Contractual Requirements</strong></td>
+              <td>During contracting</td>
+              <td>NDA; DPA (required by law); right-to-audit clause; security SLA (max breach notification time); minimum security standards; liability for breach</td>
+            </tr>
+            <tr>
+              <td><strong>Ongoing Monitoring</strong></td>
+              <td>Post-contract (Due Care)</td>
+              <td>Annual SOC 2 renewal; monitor vendor security advisories; re-assess annually; review DPA for scope changes</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-bold text-slate-800 mt-5 mb-3">Software Supply Chain Risks</h3>
+        <div class="space-y-3">
+          <div class="p-3 rounded" style="background:#fef2f2;border-left:4px solid #ef4444">
+            <div class="font-bold text-red-800 text-sm mb-1">Open-Source Library Vulnerabilities</div>
+            <p class="text-red-700 text-sm">Log4Shell (Log4j 2021), XZ Utils backdoor (2024) — vulnerabilities in widely-used libraries can affect thousands of downstream products. Developers often don't know which version of which library is in their stack.</p>
+          </div>
+          <div class="p-3 rounded" style="background:#fff7ed;border-left:4px solid #f97316">
+            <div class="font-bold text-orange-800 text-sm mb-1">Dependency Confusion Attacks</div>
+            <p class="text-orange-700 text-sm">Attacker uploads a malicious package with the same name as an internal private package to a public registry. Package manager downloads the attacker's version because it has a higher version number. Mitigation: scope packages to private registry; verify package checksums.</p>
+          </div>
+          <div class="p-3 rounded" style="background:#fffbeb;border-left:4px solid #f59e0b">
+            <div class="font-bold text-yellow-800 text-sm mb-1">Compromised Update Mechanism (SolarWinds)</div>
+            <p class="text-yellow-700 text-sm">Attacker compromises the vendor's software build or update pipeline, inserting malware into a legitimate signed update. Thousands of organizations installed the malicious update because it was signed by the trusted vendor. Mitigation: code signing, build integrity verification, SBOM.</p>
+          </div>
+          <div class="p-3 rounded" style="background:#f0fdf4;border-left:4px solid #10b981">
+            <div class="font-bold text-green-800 text-sm mb-1">SBOM (Software Bill of Materials)</div>
+            <p class="text-green-700 text-sm">An inventory of all software components and dependencies used in a product. Enables rapid identification of exposure when a new vulnerability (e.g., Log4Shell) is disclosed. Now required by some regulations and US government contracts.</p>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mt-5 mb-2">Hardware Supply Chain Risks</h3>
+        <ul class="text-slate-600 text-sm space-y-1">
+          <li><strong>Counterfeit components:</strong> Fake chips in network equipment — may have backdoors or reduced reliability</li>
+          <li><strong>Firmware backdoors:</strong> Malicious firmware pre-installed by compromised manufacturer (e.g., nation-state actor in the supply chain)</li>
+          <li><strong>Mitigation:</strong> Buy from authorized distributors; verify firmware checksums; hardware security modules (HSMs) for crypto operations</li>
+        </ul>
+      </div>
+
+      <!-- Security Awareness -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Security Awareness &amp; Training Program</h2>
+
+        <h3 class="font-bold text-slate-800 mb-3">Awareness vs Training vs Education</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          <div class="p-4 rounded-lg text-center" style="background:#eef2ff;border:1px solid #c7d2fe">
+            <div class="text-2xl mb-2">👁</div>
+            <div class="font-bold text-indigo-900 text-sm mb-1">Awareness</div>
+            <div class="text-indigo-600 text-xs mb-2">Nhận thức</div>
+            <p class="text-indigo-800 text-xs">Recognize threats and understand why security matters. "Know what phishing looks like."</p>
+            <div class="mt-2 text-indigo-500 text-xs">Target: ALL employees</div>
+          </div>
+          <div class="p-4 rounded-lg text-center" style="background:#f0fdf4;border:1px solid #bbf7d0">
+            <div class="text-2xl mb-2">🛠</div>
+            <div class="font-bold text-green-900 text-sm mb-1">Training</div>
+            <div class="text-green-600 text-xs mb-2">Đào tạo</div>
+            <p class="text-green-800 text-xs">Skills to perform security-related job tasks. "How to handle an incident, configure Vault, review PRs for vulnerabilities."</p>
+            <div class="mt-2 text-green-500 text-xs">Target: Role-specific (engineers, ops)</div>
+          </div>
+          <div class="p-4 rounded-lg text-center" style="background:#fffbeb;border:1px solid #fde68a">
+            <div class="text-2xl mb-2">🎓</div>
+            <div class="font-bold text-yellow-900 text-sm mb-1">Education</div>
+            <div class="text-yellow-600 text-xs mb-2">Giáo dục</div>
+            <p class="text-yellow-800 text-xs">Deep expertise and understanding of security principles. "CISSP, formal degree, security research."</p>
+            <div class="mt-2 text-yellow-500 text-xs">Target: Security professionals</div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mb-3">Effective Security Awareness Program</h3>
+        <table>
+          <thead><tr><th>Element</th><th>Effective Approach</th><th>What NOT to Do</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Frequency</strong></td>
+              <td>Short, frequent touchpoints (monthly)</td>
+              <td>Annual 2-hour compliance checkbox marathon</td>
+            </tr>
+            <tr>
+              <td><strong>Content</strong></td>
+              <td>Relevant to actual job role and current threat landscape</td>
+              <td>Generic, dated content with no connection to real work</td>
+            </tr>
+            <tr>
+              <td><strong>Phishing Simulation</strong></td>
+              <td>Simulate then educate — click rate KPI, immediate teachable moment</td>
+              <td>Punish without educating; publicly shame employees</td>
+            </tr>
+            <tr>
+              <td><strong>Measurement</strong></td>
+              <td>Phishing click rate, quiz pass rates, incident reports, time-to-report</td>
+              <td>No metrics — impossible to know if program works</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-bold text-slate-800 mt-4 mb-2">Key Awareness Topics</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2 rounded text-xs flex items-center gap-2" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <span class="w-2 h-2 rounded-full bg-red-400 flex-shrink-0"></span>
+            Phishing recognition and reporting
+          </div>
+          <div class="p-2 rounded text-xs flex items-center gap-2" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <span class="w-2 h-2 rounded-full bg-orange-400 flex-shrink-0"></span>
+            Password hygiene and MFA
+          </div>
+          <div class="p-2 rounded text-xs flex items-center gap-2" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <span class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></span>
+            Physical security (tailgating, shoulder surfing)
+          </div>
+          <div class="p-2 rounded text-xs flex items-center gap-2" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <span class="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>
+            Data classification and handling
+          </div>
+          <div class="p-2 rounded text-xs flex items-center gap-2" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <span class="w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>
+            Incident reporting (how to report suspicious activity)
+          </div>
+          <div class="p-2 rounded text-xs flex items-center gap-2" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <span class="w-2 h-2 rounded-full bg-purple-400 flex-shrink-0"></span>
+            Social engineering recognition
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SCRM</strong></td><td>Quản lý rủi ro chuỗi cung ứng</td><td>Practices to identify and manage risks from vendors, suppliers, and third parties</td></tr>
+            <tr><td><strong>SBOM</strong></td><td>Danh sách thành phần phần mềm</td><td>Inventory of all software components and dependencies used in a product</td></tr>
+            <tr><td><strong>Supply Chain Attack</strong></td><td>Tấn công chuỗi cung ứng</td><td>Compromising a trusted vendor/supplier to reach the target organization</td></tr>
+            <tr><td><strong>SOC 2 Type 2</strong></td><td>Báo cáo SOC 2 loại 2</td><td>Audit report verifying security controls over a period of time (6–12 months)</td></tr>
+            <tr><td><strong>Right-to-Audit</strong></td><td>Quyền kiểm tra</td><td>Contractual clause allowing the customer to audit the vendor's security controls</td></tr>
+            <tr><td><strong>Security Awareness</strong></td><td>Nhận thức bảo mật</td><td>Recognizing threats; targeted at all employees; minimum security knowledge level</td></tr>
+            <tr><td><strong>Security Training</strong></td><td>Đào tạo bảo mật</td><td>Role-specific skills development for performing security tasks</td></tr>
+            <tr><td><strong>Phishing Simulation</strong></td><td>Giả lập tấn công lừa đảo</td><td>Controlled phishing test to measure and improve employee awareness</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. SOC 2 Type 2 is the gold standard for vendor assurance.</strong> Type 1 = point-in-time snapshot (limited value); Type 2 = covers a period (6–12 months), proving controls operate effectively over time. "Which SOC 2 provides more assurance?" → Type 2.</li>
+          <li><strong>2. SolarWinds = supply chain attack via compromised update mechanism.</strong> Trusted vendor + signed update + widely deployed = massive impact. The attacker compromised the vendor's build pipeline, not any individual organization.</li>
+          <li><strong>3. Security Awareness = recognizing threats (all employees); Training = performing security tasks (role-specific); Education = deep expertise (security professionals).</strong> These are a hierarchy, not synonyms.</li>
+          <li><strong>4. Phishing simulations must be followed by education</strong> — punishing without teaching does not reduce click rates and damages trust. The goal is behavior change, not gotcha moments.</li>
+          <li><strong>5. Right-to-audit clause</strong> in a vendor contract gives you the legal right to verify their security controls through on-site audits or review of third-party assessments. Without it, you must rely entirely on the vendor's self-reporting.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — FinTech Company X SCRM Checklist</span>
+        <p class="text-sm mb-3">SCRM checklist for each active vendor (sample — apply to all vendors handling PII):</p>
+        <table style="font-size:.75rem">
+          <thead><tr><th>Vendor</th><th>Service</th><th>SOC 2 T2?</th><th>DPA Signed?</th><th>72hr Breach SLA?</th><th>Right-to-Audit?</th><th>Data Residency OK?</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>eKYC Vendor</strong></td>
+              <td>eKYC biometric</td>
+              <td>Required</td>
+              <td>Required (biometric = special data)</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>VN data stays in VN region?</td>
+            </tr>
+            <tr>
+              <td><strong>AML Vendor</strong></td>
+              <td>AML screening</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>Recommended</td>
+              <td>AMLC/UNSC/OFAC coverage verified?</td>
+            </tr>
+            <tr>
+              <td><strong>Card Processor</strong></td>
+              <td>Card processing</td>
+              <td>PCI-DSS L1 cert</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>Cardholder data in-region</td>
+            </tr>
+            <tr>
+              <td><strong>eSign Vendor</strong></td>
+              <td>eSign</td>
+              <td>ISO 27001 acceptable</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>eSign legally valid in VN + BSP-accepted for PH?</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-sm mt-3"><strong>Awareness program for FinTech Company X engineering team:</strong> Monthly 5-minute security briefings at team all-hands; quarterly simulated phishing campaign with immediate "you clicked — here's why this was phishing" education, not blame; measure click rate trend over 6 months; role-specific training for new Go/PostgreSQL engineers on parameterized queries and secrets management (Vault onboarding).</p>
+      </div>
+
+      <!-- Domain 1 Completion -->
+      <div class="p-5 rounded-xl mb-6" style="background:linear-gradient(to right,#064e3b,#065f46);color:white">
+        <div class="text-green-300 text-xs font-semibold uppercase tracking-widest mb-2">Domain 1 Complete</div>
+        <h2 class="text-xl font-bold mb-2">You've completed all 10 D1 lessons!</h2>
+        <p class="text-green-200 text-sm mb-3">You've covered: Ethics → CIA → Governance → Legal → Risk Analysis → Risk Treatment → BCP/BIA → Personnel Security → Threat Modeling → SCRM &amp; Awareness. These 10 topics make up 15% of the CISSP exam.</p>
+        <p class="text-green-300 text-xs">Recommended next step: Review the lesson quizzes, then attempt the full Domain 1 quiz (when available) before moving to Domain 2.</p>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. Before signing a contract with AML Vendor, FinTech Company X requests their SOC 2 report. The vendor provides a SOC 2 Type 1. The security team asks for Type 2 instead. Why?</p>
+          <span class="quiz-correct">A) SOC 2 Type 2 covers a period of 6–12 months and proves controls operate effectively over time; Type 1 is a point-in-time snapshot with limited assurance</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> SOC 2 Type 1 reports on whether controls are "suitably designed" at a specific date — it doesn't prove they actually work day-to-day. SOC 2 Type 2 covers an extended period (typically 6–12 months) and validates that controls operate effectively throughout that period. For vendor assurance in a fintech regulated environment, Type 2 is the gold standard because it provides evidence of sustained control operation.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. Attackers compromised a software vendor's build system and inserted malware into a legitimate, signed software update distributed to 18,000 organizations worldwide. This is an example of which type of attack?</p>
+          <span class="quiz-correct">A) Supply chain attack — targeting the vendor's update mechanism to reach all downstream customers (similar to SolarWinds 2020)</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> The SolarWinds attack is the canonical supply chain attack example. Attackers compromised the build pipeline of Orion (SolarWinds' IT monitoring product), inserting the SUNBURST malware into a legitimate signed update. Because organizations trusted the signed update from a trusted vendor, they installed it without suspicion. The attack reached thousands of organizations through one vendor compromise — maximum impact, minimum direct exposure to targets.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. FinTech Company X generates an SBOM for the Platform C platform. What is the primary security purpose of an SBOM?</p>
+          <span class="quiz-correct">A) To inventory all software components and dependencies, enabling rapid identification of exposure when a new vulnerability (like Log4Shell) is disclosed</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> A Software Bill of Materials (SBOM) is an inventory of all components in a software product — including third-party libraries, open-source packages, and their versions. When a critical vulnerability is disclosed (e.g., Log4Shell in Log4j), organizations with an SBOM can immediately check if they use the affected version and prioritize remediation. Without an SBOM, teams spend days or weeks manually searching codebases to find affected dependencies.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. The Platform C security team runs a phishing simulation. Three engineers click the fake link. What should happen next?</p>
+          <span class="quiz-correct">A) Immediately provide targeted education to the engineers who clicked — explain why the email was phishing and how to identify it next time</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Phishing simulations are ineffective (and counterproductive) if they only identify who failed without educating them. The teachable moment is the click — immediately after clicking, the person is most receptive to learning. Punishment, public shaming, or ignoring failures all reduce the effectiveness of the program. The goal is behavior change, measured by declining click rates over successive simulations.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A FinTech Company X security engineer completes the CISSP certification and has deep knowledge of cryptographic systems, attack methods, and security architecture. Which category of security development does CISSP represent?</p>
+          <span class="quiz-correct">A) Education — deep expertise and formal understanding of security principles, distinct from Awareness (all employees) and Training (role-specific skills)</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> The ISC2 security development hierarchy: Awareness (recognize threats — all employees), Training (perform security tasks — role-specific), Education (deep expertise — security professionals). CISSP is a certification requiring deep theoretical and practical security knowledge — it represents the Education tier. It goes far beyond recognizing threats (Awareness) or configuring specific tools (Training).</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="d1-lesson-09-threat-modeling.html" class="nav-btn nav-prev">← 09 Threat Modeling</a>
+        <a href="domain-2-asset-security.html" class="nav-btn nav-next">Domain 2: Asset Security →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

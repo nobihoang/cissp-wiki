@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D7 L6: Physical Security Operations &amp; Environmental | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D7: Security Operations</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 6 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">06 Physical &amp; Environmental</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <a href="domain-7-security-operations.html" class="hover:text-orange-600">Domain 7</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 6: Physical &amp; Environmental</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 · Lesson 6 of 6</p>
+        <h1 class="text-2xl font-extrabold mb-1">Physical Security Operations &amp; Environmental</h1>
+        <p class="text-orange-200 font-medium">Vận hành Bảo mật Vật lý &amp; Môi trường</p>
+      </div>
+
+      <!-- Physical security operations -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Physical Security Operations</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="font-bold text-slate-700 text-sm mb-2">Guards &amp; Patrols</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>Deterrence (visible presence) + detection (respond to incidents)</li>
+              <li>Must have written procedures and patrol logs</li>
+              <li>Guards are a human control — can be compromised (social engineering, bribery)</li>
+              <li>Effectiveness depends on training and randomized patrol patterns</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="font-bold text-slate-700 text-sm mb-2">CCTV (Cameras)</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>Must be RECORDED — not just live monitoring</li>
+              <li>Retention: typically 30–90 days (varies by regulation)</li>
+              <li>Recordings must be stored securely (tamper-evident, restricted access)</li>
+              <li>Legal retention requirements: check local law (Philippines, Vietnam)</li>
+              <li>Camera coverage: all entry/exit points, server rooms, loading docks</li>
+            </ul>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="font-bold text-blue-700 text-sm mb-2">Access Logging</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>Badge swipe records, biometric events</li>
+              <li>Provides audit trail: who entered which area, when</li>
+              <li>Audit access logs periodically — look for anomalies (access at 3am)</li>
+              <li>Reconcile with HR records (terminated employees still showing access = major gap)</li>
+            </ul>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="font-bold text-green-700 text-sm mb-2">Visitor Management</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>Sign-in required at reception — log name, ID, host, purpose, time in/out</li>
+              <li>Escort required in ALL restricted/secure areas — no exceptions</li>
+              <li>Visitor badge (different color from employee badge — visually distinguishable)</li>
+              <li>Escort is responsible for visitor's actions in the secure area</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-amber-700">Media Handling &amp; Transport</p>
+          <p class="text-xs text-amber-700 mt-1">Classified media transported in locked, tamper-evident containers. Chain of custody maintained. Upon receipt, verify container seal integrity before opening. Any transport of sensitive media requires documentation.</p>
+        </div>
+      </div>
+
+      <!-- Fire suppression -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Fire Suppression Systems</h2>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+          <p class="text-base font-bold text-red-700">CRITICAL: CO2 Suppression — EVACUATE FIRST</p>
+          <p class="text-sm text-red-600 mt-1">CO2 suppression displaces oxygen. It will extinguish people as effectively as it extinguishes fires. All personnel MUST evacuate before CO2 activation. This is the most commonly tested fire suppression fact on the CISSP exam.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Activation Trigger</th>
+                <th>Human Safety</th>
+                <th>Equipment Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pre-action</strong></td>
+                <td>BOTH smoke AND heat detected (double-interlock)</td>
+                <td>Safe for people — human verification before discharge</td>
+                <td>Good — reduces accidental discharge risk</td>
+              </tr>
+              <tr>
+                <td><strong>FM-200 (HFC-227ea)</strong></td>
+                <td>Smoke / heat sensor</td>
+                <td>Safe for people at design concentrations</td>
+                <td>Excellent — clean agent, no residue</td>
+              </tr>
+              <tr style="background:#fef2f2;">
+                <td><strong class="text-red-700">CO2</strong></td>
+                <td>Manual activation or smoke sensor</td>
+                <td><strong class="text-red-700">EVACUATE ALL PERSONNEL FIRST</strong></td>
+                <td>Effective — but oxygen depletion is lethal to humans</td>
+              </tr>
+              <tr>
+                <td><strong>Wet Pipe Sprinkler</strong></td>
+                <td>Any single head heated above threshold</td>
+                <td>Safe for people (water)</td>
+                <td>Poor — water damages electronics; risk of accidental discharge</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-green-700 mb-1">Best for Data Centers</p>
+            <p class="text-xs text-slate-600">Pre-action or FM-200 (clean agent). FM-200 leaves no residue, safe for equipment and people. Pre-action prevents accidental water discharge. Both are preferred over wet pipe for server rooms.</p>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-red-700 mb-1">CO2 — Industrial / Unoccupied Spaces</p>
+            <p class="text-xs text-slate-600">CO2 is effective and cheap but requires guaranteed evacuation before activation. Suitable for unoccupied areas (transformer rooms, generator rooms) where personnel protocols can be strictly enforced.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Environmental monitoring -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Environmental Monitoring</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Alert Threshold</th>
+                <th>Risk if Exceeded</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Temperature</strong></td>
+                <td>Alert if &gt;27°C in server room</td>
+                <td>HVAC failure → hardware failure → unplanned downtime</td>
+              </tr>
+              <tr>
+                <td><strong>Humidity (low)</strong></td>
+                <td>Alert if &lt;40%</td>
+                <td>Static electricity risk — ESD damage to hardware</td>
+              </tr>
+              <tr>
+                <td><strong>Humidity (high)</strong></td>
+                <td>Alert if &gt;60%</td>
+                <td>Condensation — moisture damage to electronics</td>
+              </tr>
+              <tr>
+                <td><strong>Water leak</strong></td>
+                <td>Any detection</td>
+                <td>HVAC/cooling leak under raised floor or near CRAC units</td>
+              </tr>
+              <tr>
+                <td><strong>Power quality</strong></td>
+                <td>UPS activation</td>
+                <td>Power failure → UPS provides 15–30 min battery backup → generator must start within this window</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-amber-700">UPS &amp; Generator</p>
+            <p class="text-xs text-slate-600 mt-1">UPS (battery) provides 15–30 minutes of power during outage — enough time for the diesel generator to start and stabilize. Generator fuel level must be maintained at all times. Fuel monitoring alerts if level drops below 25% threshold.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-blue-700">Raised Floor Benefits</p>
+            <p class="text-xs text-slate-600 mt-1">Allows cold air distribution from below (CRAC units), cable management, and water leak detection sensors placed at floor level where water accumulates first. Water sensors under raised floor are essential in data centers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asset disposal and media sanitization -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Asset Disposal &amp; Media Sanitization</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Media Type</th>
+                <th>Sanitization Method</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HDD (magnetic)</strong></td>
+                <td>Overwrite ×3 (DoD 5220.22-M) or degauss</td>
+                <td>Degaussing destroys the drive — cannot be reused</td>
+              </tr>
+              <tr>
+                <td><strong>SSD / Flash</strong></td>
+                <td>Cryptographic erasure (encrypt then discard key) or physical shredding</td>
+                <td>Overwriting unreliable due to wear-leveling; physical shred is safest</td>
+              </tr>
+              <tr>
+                <td><strong>Tape backup</strong></td>
+                <td>Degauss or physical destruction</td>
+                <td>Degauss with certified equipment; physical shred for highly classified</td>
+              </tr>
+              <tr>
+                <td><strong>Paper / Printed</strong></td>
+                <td>Cross-cut shredding, not strip-cut</td>
+                <td>Strip-cut shredding can be reconstructed; cross-cut cannot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+          <p class="text-sm font-bold text-green-700">Destruction Certificate</p>
+          <p class="text-xs text-green-700 mt-1">Paper evidence that media was properly sanitized or destroyed — required for audit compliance. Must include: asset tag, media type, serial number, sanitization method, date, technician name, and witness signature. This is your proof to auditors that data was properly disposed of.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-slate-700">Asset Tracking</p>
+          <p class="text-xs text-slate-600 mt-1">Asset tag on all hardware. Quarterly reconciliation of physical assets against CMDB. Any unaccounted-for hardware = potential theft of data-bearing device. Equipment leaving the facility (repair, decommission) must be logged in chain of custody record.</p>
+        </div>
+        <h3 class="text-sm font-bold text-slate-700 mt-4 mb-2">Key Terms</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">CCTV</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Guard</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Visitor Management</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Escort Policy</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Media Handling</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Destruction Certificate</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">HVAC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">UPS</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Generator</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Water Detection</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Asset Tag</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Environmental Monitoring</span>
+        </div>
+      </div>
+
+      <!-- Exam tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>CO2 fire suppression: EVACUATE all personnel BEFORE activation. Oxygen displacement is lethal — this is the most frequently tested physical security question.</li>
+          <li>Visitor escorts: required in ALL restricted/secure areas — no exceptions, no "trusted vendors" exemptions.</li>
+          <li>Destruction certificate: required audit evidence that media was properly sanitized or destroyed. Without it, you cannot prove data was disposed of correctly.</li>
+          <li>UPS provides minutes of power — generator must start BEFORE UPS battery depletes. UPS bridges the gap; generator is the sustained power source.</li>
+          <li>CCTV two key requirements: (1) RECORDED (not just monitored live), and (2) stored securely with defined retention period (commonly 30–90 days).</li>
+          <li>SSDs cannot be reliably overwritten — use cryptographic erasure or physical shredding. Overwriting HDDs multiple times is acceptable but overwriting SSDs is unreliable due to wear-leveling algorithms.</li>
+        </ol>
+      </div>
+
+      <!-- Work application -->
+      <div class="callout-action">
+        <span class="ct">Work Application — Platform C GCP Cloud &amp; FinTech Company X Office Physical Security</span>
+        <div class="text-sm space-y-2">
+          <p><strong>Shared responsibility for GCP:</strong> Google manages physical security of GCP data centers — guards, biometrics, CCTV, fire suppression, environmental monitoring. This is covered by GCP's compliance certifications (SOC 2, ISO 27001). FinTech Company X can request evidence of physical controls via GCP compliance reports.</p>
+          <p><strong>Office physical security (Hanoi/Manila offices):</strong></p>
+          <ul class="list-disc list-inside ml-4 space-y-1 text-sm">
+            <li>Server room (if any): badge access + CCTV + visitor log. No tailgating policy.</li>
+            <li>All engineer laptops: full-disk encryption required (FileVault for macOS, BitLocker for Windows). Lost laptop = no data breach if encrypted.</li>
+            <li>Visitor policy: sign-in at reception, escort required in engineering areas, visitor badge different color from employee.</li>
+          </ul>
+          <p><strong>Media disposal:</strong> Any old hard drives from dev machines or replaced equipment — use physical shredding service with destruction certificate. Never donate or sell equipment without certified sanitization.</p>
+          <p><strong>Partner E Manila co-location (planned):</strong> Negotiate physical security SLA with co-lo provider before signing: uptime guarantee, badge access logs provided to FinTech Company X, CCTV coverage of cabinet, environmental monitoring alerts forwarded to Datadog, and key management (who holds access keys to the cage).</p>
+          <p><strong>Environmental monitoring for co-lo:</strong> Require the co-lo to send temperature/humidity/power alerts to FinTech Company X's Datadog. Do not rely solely on the co-lo provider's internal alerting — you need your own visibility.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. A CO2 fire suppression system activates in a server room. What must happen BEFORE activation?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">All personnel must evacuate the area before CO2 is released. CO2 extinguishes fires by displacing oxygen — at fire-suppression concentrations, CO2 is lethal to humans. The system should have evacuation alarms, countdown timers, and abort switches to allow safe egress before discharge.</span>
+            <div class="quiz-rationale">This is the #1 most tested physical security fact on the CISSP exam. CO2 is effective at fire suppression but creates an immediately dangerous atmosphere for humans. Modern CO2 systems have pre-discharge alarms (horn/strobe) and mandatory hold periods (typically 30-60 seconds) to allow evacuation. Halon (now banned due to ozone depletion) and its replacements (FM-200, Novec 1230) are safe for humans at suppression concentrations and are preferred for occupied spaces. CO2 should only be used in unoccupied spaces or with guaranteed evacuation protocols.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. A vendor representative needs to access the server room to replace hardware. What is required?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">An employee escort is required at all times. The vendor must sign in at reception, receive a visitor badge, and be accompanied by a designated employee throughout their time in the secure area. The escort is responsible for the visitor's actions.</span>
+            <div class="quiz-rationale">Escort policy applies to ALL visitors in restricted areas — including trusted vendors, contractors, and even auditors. The reason is accountability: without an escort, a visitor could access unauthorized systems, plant a device, or steal hardware/media. "Trusted vendor" is not a security category — the trust is in the relationship, not the person's physical presence in your secure space. The escort requirement also ensures someone with knowledge of your environment is present to prevent accidental damage or policy violations.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. Hard drives are being decommissioned from a fintech server. What is a destruction certificate and why is it required?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">A destruction certificate is a formal document that records that media was properly sanitized or physically destroyed. It includes asset tag, serial number, sanitization method, date, and technician's signature. It is required as audit evidence — without it, you cannot prove to regulators (NPC, BSP, auditors) that customer data was properly disposed of.</span>
+            <div class="quiz-rationale">Data protection regulations (GDPR, Philippines DPA, PCI-DSS) require organizations to ensure data is properly destroyed when no longer needed. "We destroyed it" is not enough — you need documented proof. If a regulator investigates a breach and asks "what happened to the hard drives from your 2024 server refresh?" you need the destruction certificates. A vendor that provides shredding services should always provide a certificate of destruction. For a fintech processing loan applicant PII, failing to produce destruction certificates = potential regulatory finding.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. Power fails at the co-location facility. What is the role of UPS vs generator?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">UPS (battery) provides immediate, seamless power for 15–30 minutes — bridging the gap during the power failure while the diesel generator starts and stabilizes. The generator then provides sustained power for as long as fuel is available. The UPS must hold long enough for the generator to be ready.</span>
+            <div class="quiz-rationale">The UPS-to-generator handoff is time-critical. A generator takes 10–30 seconds to start and stabilize to correct voltage/frequency. If the UPS battery depletes before the generator is stable, systems will experience a power interruption. This is why UPS runtime (15–30 min) must be longer than generator startup time (typically &lt;30 sec). The co-lo SLA should specify generator startup time and UPS runtime. At FinTech Company X, if Partner E Manila uses a co-lo, you need visibility into fuel level and last test date of the generator — these should be part of the vendor SLA and environmental monitoring feed to Datadog.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. What are the two key operational requirements for CCTV in a secure facility?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">(1) Recordings must be stored (not just live-monitored) — live monitoring alone is useless for forensic investigation. (2) Recordings must be stored securely with a defined retention period (typically 30–90 days) and restricted access — only authorized personnel can review recordings.</span>
+            <div class="quiz-rationale">Live-only CCTV is security theater — if an incident occurs at 3am and nobody was watching, there is no record. The recording is what makes CCTV valuable for forensics, incident investigation, and legal proceedings. Retention periods matter: recordings deleted after 24 hours are useless if an incident isn't discovered for 3 days. 30–90 days is the common standard, but regulations may require longer (financial sector regulators may require 6–12 months for high-risk areas). Recordings must also be protected from tampering — if an attacker can delete CCTV footage, they can erase evidence of physical intrusion.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Domain 7 completion -->
+      <div class="bg-gradient-to-r from-orange-900 to-amber-700 rounded-2xl p-6 mt-8 text-white">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 Complete</p>
+        <h3 class="text-xl font-extrabold mb-2">You've finished Security Operations!</h3>
+        <p class="text-orange-100 text-sm mb-4">6 lessons covering incident response, digital forensics, monitoring, change management, BCP/DRP, and physical security. Domain 7 is 13% of the CISSP exam — these operational controls are where all other domains get tested in the real world.</p>
+        <a href="domain-8-software-development.html" class="inline-flex items-center gap-2 bg-white text-orange-900 font-bold px-5 py-2 rounded-lg text-sm hover:bg-orange-50 transition-colors">Continue to Domain 8: Software Development Security →</a>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-6">
+        <a href="d7-lesson-05-bcp-drp.html" class="nav-btn nav-prev">← Lesson 5: BCP &amp; DRP</a>
+        <a href="domain-8-software-development.html" class="nav-btn nav-next">Domain 8: Software Development →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Security Governance &amp; Policy | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        Security Governance &amp; Policy
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 3 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">Security Governance &amp; Policy</h1>
+        <p class="text-indigo-200 text-sm">Quản trị Bảo mật &amp; Chính sách</p>
+      </div>
+
+      <!-- Governance Theory -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Security Governance Fundamentals</h2>
+        <p class="text-slate-600 text-sm mb-4"><strong>Security governance</strong> is the alignment of security strategy with business strategy — ensuring security decisions support organizational goals rather than impede them.</p>
+
+        <h3 class="font-bold text-slate-800 mb-3">Key Governance Roles</h3>
+        <table>
+          <thead><tr><th>Role</th><th>Responsibility</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CISO</strong></td><td>Chief Information Security Officer — owns security strategy</td><td>Strategic; reports to CEO/Board</td></tr>
+            <tr><td><strong>CIO</strong></td><td>Chief Information Officer — owns IT systems and infrastructure</td><td>Technology operations</td></tr>
+            <tr><td><strong>Data Owner</strong></td><td>Business executive who owns the data and sets classification</td><td>Business; decides sensitivity level</td></tr>
+            <tr><td><strong>Data Custodian</strong></td><td>IT role that implements controls the Data Owner requires</td><td>Technical; backs up, secures, stores</td></tr>
+            <tr><td><strong>Security Practitioner</strong></td><td>Day-to-day implementation of security controls</td><td>Technical execution</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Policy Hierarchy -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Policy Hierarchy (Top → Bottom)</h2>
+        <p class="text-slate-600 text-sm mb-4">Security governance documents follow a strict hierarchy. Higher-level documents define "what" and "why"; lower-level documents define "how".</p>
+
+        <div class="space-y-2 mb-4">
+          <div class="flex items-start gap-3 p-3 rounded-lg" style="background:#eef2ff;border-left:4px solid #6366f1">
+            <span class="bg-indigo-700 text-white text-xs font-bold px-2 py-1 rounded min-w-fit">POLICY</span>
+            <div>
+              <div class="font-semibold text-indigo-900 text-sm">High-level principles — "what we must do"</div>
+              <div class="text-indigo-600 text-xs mt-1">Example: "All PII must be encrypted at rest." | Created by: CTO / Board</div>
+              <div class="text-indigo-500 text-xs mt-1">Mandatory. Brief. Sets direction. Cannot conflict with law.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg" style="background:#f0fdf4;border-left:4px solid #10b981">
+            <span class="bg-green-700 text-white text-xs font-bold px-2 py-1 rounded min-w-fit">STANDARD</span>
+            <div>
+              <div class="font-semibold text-green-900 text-sm">Specific mandatory requirements — "the minimum bar"</div>
+              <div class="text-green-600 text-xs mt-1">Example: "Use AES-256-CTR minimum for PII encryption." | Created by: CISO</div>
+              <div class="text-green-500 text-xs mt-1">Mandatory. Defines the specific technical or procedural requirement.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg" style="background:#fffbeb;border-left:4px solid #f59e0b">
+            <span class="bg-yellow-600 text-white text-xs font-bold px-2 py-1 rounded min-w-fit">GUIDELINE</span>
+            <div>
+              <div class="font-semibold text-yellow-900 text-sm">Recommendations — "best practice suggestions"</div>
+              <div class="text-yellow-600 text-xs mt-1">Example: "Prefer GCM over CTR for new services." | Created by: Security Team</div>
+              <div class="text-yellow-500 text-xs mt-1">Optional. Recommended but not mandatory. Provides flexibility.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg" style="background:#fdf4ff;border-left:4px solid #a855f7">
+            <span class="bg-purple-700 text-white text-xs font-bold px-2 py-1 rounded min-w-fit">PROCEDURE</span>
+            <div>
+              <div class="font-semibold text-purple-900 text-sm">Step-by-step instructions — "exactly how to do it"</div>
+              <div class="text-purple-600 text-xs mt-1">Example: "How to configure Vault encryption for a new service." | Created by: Engineering</div>
+              <div class="text-purple-500 text-xs mt-1">Mandatory where required. Operational detail. Changes frequently.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mb-2 mt-4">Policy Types by Purpose</h3>
+        <table>
+          <thead><tr><th>Type</th><th>Purpose</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Regulatory</strong></td><td>Required by law or regulation — must comply</td><td>"Breach must be reported within 72 hours per Decree 13/2023"</td></tr>
+            <tr><td><strong>Advisory</strong></td><td>Strongly recommended — consequences for non-compliance</td><td>"Employees should not use personal email for work data"</td></tr>
+            <tr><td><strong>Informative</strong></td><td>For awareness — no compliance requirement</td><td>"Background on why we use zero-trust architecture"</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Due Care / Due Diligence -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Due Care vs Due Diligence</h2>
+        <p class="text-slate-600 text-sm mb-3">This is one of the most frequently tested distinctions in Domain 1. People often confuse these two.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg" style="background:#eef2ff;border:1px solid #c7d2fe">
+            <div class="font-bold text-indigo-900 mb-1">Due Diligence</div>
+            <div class="text-indigo-600 text-xs font-semibold mb-2">Thẩm định trước · BEFORE</div>
+            <p class="text-indigo-800 text-sm">Researching and verifying <em>before</em> making a decision. Doing your homework.</p>
+            <div class="mt-2 text-indigo-600 text-xs">Examples: reviewing a vendor's SOC 2 report before signing a contract; assessing risks before deploying a new system; background checks before hiring.</div>
+          </div>
+          <div class="p-4 rounded-lg" style="background:#f0fdf4;border:1px solid #bbf7d0">
+            <div class="font-bold text-green-900 mb-1">Due Care</div>
+            <div class="text-green-600 text-xs font-semibold mb-2">Chăm sóc liên tục · ONGOING</div>
+            <p class="text-green-800 text-sm">Ongoing responsible action <em>after</em> a decision. Doing the right thing continuously.</p>
+            <div class="mt-2 text-green-600 text-xs">Examples: monitoring AML alert quality monthly after signing vendor; applying security patches regularly; annual DPA reviews; continuous vulnerability scanning.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Governance Frameworks -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Governance Frameworks</h2>
+        <table>
+          <thead><tr><th>Framework</th><th>Focus</th><th>Key Concept</th></tr></thead>
+          <tbody>
+            <tr><td><strong>COBIT</strong></td><td>IT governance &amp; management</td><td>Aligns IT with business goals; 40 governance objectives</td></tr>
+            <tr><td><strong>ITIL</strong></td><td>IT service management</td><td>Best practices for IT service delivery and support</td></tr>
+            <tr><td><strong>NIST CSF</strong></td><td>Cybersecurity risk management</td><td>5 functions: <strong>Identify → Protect → Detect → Respond → Recover</strong></td></tr>
+            <tr><td><strong>ISO 27001</strong></td><td>Information security management system (ISMS)</td><td>Certifiable standard; Plan-Do-Check-Act cycle</td></tr>
+            <tr><td><strong>ISO 27002</strong></td><td>Security controls guidance</td><td>Best practice controls to implement ISO 27001</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Policy</strong></td><td>Chính sách</td><td>High-level mandatory principles set by leadership</td></tr>
+            <tr><td><strong>Standard</strong></td><td>Tiêu chuẩn</td><td>Specific mandatory requirements that implement a policy</td></tr>
+            <tr><td><strong>Guideline</strong></td><td>Hướng dẫn</td><td>Non-mandatory recommendations and best practices</td></tr>
+            <tr><td><strong>Procedure</strong></td><td>Quy trình</td><td>Step-by-step instructions for performing a task</td></tr>
+            <tr><td><strong>Due Care</strong></td><td>Chăm sóc đúng mực</td><td>Ongoing responsible action after a decision is made</td></tr>
+            <tr><td><strong>Due Diligence</strong></td><td>Thẩm định</td><td>Research and verification before making a decision</td></tr>
+            <tr><td><strong>CISO</strong></td><td>Giám đốc An ninh Thông tin</td><td>Executive responsible for security strategy; reports to CEO/Board</td></tr>
+            <tr><td><strong>Governance</strong></td><td>Quản trị</td><td>Framework ensuring security aligns with business objectives</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. Policy hierarchy:</strong> Policy (what) → Standard (mandatory requirement) → Guideline (recommended) → Procedure (how). Guidelines are the ONLY optional level.</li>
+          <li><strong>2. Due Diligence = before decision; Due Care = ongoing action.</strong> The exam often gives scenarios and asks which is being performed. "Before signing a vendor contract, we reviewed their SOC 2 report" = Due Diligence. "We monitor the vendor's SLA monthly" = Due Care.</li>
+          <li><strong>3. NIST CSF 5 functions:</strong> Identify, Protect, Detect, Respond, Recover — in that order. "Govern" was added in CSF 2.0 as a new 6th function.</li>
+          <li><strong>4. CISO reports to CEO or Board,</strong> not the CIO. A CISO reporting to CIO creates a conflict of interest (IT operations vs security oversight).</li>
+          <li><strong>5. Data Owner = business executive</strong> (sets classification level); Data Custodian = IT (implements the controls the Data Owner requires).</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — FinTech Company X</span>
+        <p class="text-sm mb-2"><strong>Due Care / Due Diligence example with AML Vendor (AML vendor):</strong></p>
+        <ul class="text-sm space-y-1 mb-3">
+          <li><strong>Due Diligence (before signing):</strong> Review AML Vendor's SOC 2 Type 2 report; verify AMLC/UNSC/OFAC coverage for PH market; assess data residency compliance with Decree 13/2023; conduct security questionnaire; check PH BSP acceptance.</li>
+          <li><strong>Due Care (after signing):</strong> Monitor AML alert quality monthly via Datadog dashboards; review the DPA annually; re-assess vendor's SOC 2 renewal each year; track false positive/negative rates to ensure service quality.</li>
+        </ul>
+        <p class="text-sm mb-1"><strong>Policy statement for FinTech Company X (Standard level):</strong></p>
+        <div class="p-2 rounded text-xs font-mono" style="background:#1e293b;color:#94a3b8">"All third-party processors handling customer PII must provide a current SOC 2 Type 2 report annually and maintain a signed Data Processing Agreement that includes breach notification within 72 hours."</div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. "All data at rest must be encrypted using AES-256 or stronger" — which level of security documentation is this?</p>
+          <span class="quiz-correct">A) Standard — it is a specific, mandatory technical requirement implementing a broader policy</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> A Policy would say "All sensitive data must be protected." A Standard specifies the exact requirement ("AES-256 or stronger") and is mandatory. A Guideline would say "AES-256-GCM is preferred." A Procedure would say "Step 1: Configure Vault with AES-256-GCM..."</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. Before partnering with eKYC Vendor for eKYC, the engineering team requested and reviewed their latest penetration test report. What concept does this represent?</p>
+          <span class="quiz-correct">A) Due Diligence — researching and verifying a vendor's security posture before making a business decision</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Due Diligence is the practice of investigating and verifying information before a decision. Reviewing a pen test report, SOC 2, or security questionnaire before signing a vendor contract is classic Due Diligence. After the contract is signed and you monitor ongoing compliance, that becomes Due Care.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. After a security incident in Platform C, the team conducts monthly vulnerability scans and reviews access logs weekly. Which concept does this represent?</p>
+          <span class="quiz-correct">A) Due Care — ongoing responsible security actions to maintain protection over time</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Due Care is the continuous, responsible exercise of security practices after a system is operational. Regular scanning, monitoring, and patching are all Due Care activities. They demonstrate that the organization is not negligent in maintaining security controls.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. In a mature security governance model, who should the CISO report to?</p>
+          <span class="quiz-correct">A) CEO or directly to the Board of Directors</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> The CISO should have an independent reporting line to the CEO or Board to avoid conflicts of interest. If the CISO reports to the CIO, security concerns may be subordinated to IT operational priorities. Board-level CISO reporting ensures security gets executive attention without filtering.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. Which NIST CSF function involves monitoring for security events and detecting anomalies in real time?</p>
+          <span class="quiz-correct">A) Detect — the third function, focused on identifying security events as they occur</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> NIST CSF 5 functions in order: Identify (asset inventory, risk), Protect (access control, training, data security), Detect (monitoring, anomaly detection), Respond (incident response), Recover (restore capabilities). Datadog alerting and SIEM rules both fall under the Detect function.</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="d1-lesson-02-cia-triad.html" class="nav-btn nav-prev">← 02 CIA Triad</a>
+        <a href="d1-lesson-04-legal-regulatory.html" class="nav-btn nav-next">04 Legal &amp; Regulatory →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D8 Lesson 02: Secure Coding | CISSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .callout-exam { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-exam .ct { font-weight: 700; color: #b45309; display: block; margin-bottom: .4rem; }
+    .callout-exam .ct::before { content: "⚡ "; }
+    .callout-action { border-left: 4px solid #10b981; background: #ecfdf5; color: #065f46; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-action .ct { font-weight: 700; color: #047857; display: block; margin-bottom: .4rem; }
+    .callout-action .ct::before { content: "🚀 "; }
+    .quiz-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1.25rem; margin: .75rem 0; }
+    .quiz-correct { background: #f0fdf4; border-left: 3px solid #10b981; padding: .3rem .75rem; border-radius: .25rem; font-weight: 600; color: #065f46; display: block; margin: .2rem 0; }
+    .quiz-rationale { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: .85rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+    .section-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .nav-prev { background: #f1f5f9; color: #475569; }
+    .nav-next { background: #be123c; color: white; }
+    code { background: #1e293b; color: #e2e8f0; padding: .1rem .35rem; border-radius: .2rem; font-family: monospace; font-size: .85rem; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 1rem 1.25rem; border-radius: .5rem; font-family: monospace; font-size: .85rem; overflow-x: auto; margin: .75rem 0; line-height: 1.6; }
+    pre .bad { color: #fca5a5; }
+    pre .good { color: #86efac; }
+    pre .comment { color: #94a3b8; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col fixed top-0 left-0 h-screen z-20">
+    <div class="p-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-3 transition-colors">
+        ← Master Index
+      </a>
+      <div class="text-white font-bold text-sm leading-tight">D8: Software Dev Security</div>
+      <div class="text-slate-500 text-xs mt-1">5 Lessons · 11%</div>
+    </div>
+    <nav class="sidebar-nav flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider px-2 py-1">Lessons</div>
+      <a href="d8-lesson-01-sdlc.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">01</span> Secure SDLC
+      </a>
+      <a href="d8-lesson-02-secure-coding.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-rose-700 text-white font-semibold">
+        <span class="text-rose-300 text-xs w-5">02</span> Secure Coding
+      </a>
+      <a href="d8-lesson-03-devsecops.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">03</span> DevSecOps
+      </a>
+      <a href="d8-lesson-04-threat-modeling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">04</span> Threat Modeling
+      </a>
+      <a href="d8-lesson-05-supply-chain-api.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">05</span> Supply Chain &amp; API
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-rose-900 to-pink-700 text-white px-10 py-10">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-3">
+          <a href="domain-8-software-development.html" class="text-rose-300 hover:text-white text-sm transition-colors">Domain 8</a>
+          <span class="text-rose-500">›</span>
+          <span class="text-rose-200 text-sm">Domain 8 · Lesson 2 of 5</span>
+        </div>
+        <h1 class="text-3xl font-extrabold mb-1">Secure Coding Practices &amp; OWASP Mapping</h1>
+        <p class="text-rose-200 text-base">Thực hành Viết Code An toàn</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 px-10 py-8 max-w-4xl w-full">
+
+      <!-- Injection Prevention -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Injection Prevention — OWASP A03</h2>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">SQL injection occurs when user-controlled input is concatenated directly into a query string. The fix is universal: <strong>never concatenate</strong>, always use parameterized queries (prepared statements).</p>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded">VULNERABLE — NEVER</span>
+            </div>
+            <pre><span class="comment">// Go — string concatenation (NEVER)</span>
+<span class="bad">db.Query(
+  "SELECT * FROM users WHERE id = "
+  + userInput,  // ← ATTACK VECTOR
+)</span></pre>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded">SECURE — ALWAYS</span>
+            </div>
+            <pre><span class="comment">// Go — parameterized query (ALWAYS)</span>
+<span class="good">db.Query(
+  "SELECT * FROM users WHERE id = ?",
+  userID,  // ← value never interpolated
+)</span></pre>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded">VULNERABLE — Java Platform A</span>
+            </div>
+            <pre><span class="comment">// Java JDBC — Statement (NEVER with user input)</span>
+<span class="bad">Statement stmt = conn.createStatement();
+stmt.execute("SELECT * FROM loans WHERE id="
+  + loanId);  // ← SQL injection risk</span></pre>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded">SECURE — Java Platform A</span>
+            </div>
+            <pre><span class="comment">// Java JDBC — PreparedStatement (ALWAYS)</span>
+<span class="good">PreparedStatement ps = conn.prepareStatement(
+  "SELECT * FROM loans WHERE id=?");
+ps.setLong(1, loanId);  // ← parameterized
+ps.execute();</span></pre>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Injection Type</th>
+              <th>Target</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>SQL Injection</td><td>Relational databases</td><td>Parameterized queries / ORM</td></tr>
+            <tr><td>Command Injection</td><td>OS shell (exec.Command)</td><td>Avoid user input in shell commands; use allowlists</td></tr>
+            <tr><td>LDAP Injection</td><td>Directory services</td><td>Parameterized LDAP queries; escape special chars</td></tr>
+            <tr><td>NoSQL Injection</td><td>MongoDB, Redis, etc.</td><td>Parameterize all query operators; avoid $where</td></tr>
+            <tr><td>XPath Injection</td><td>XML databases</td><td>Parameterized XPath; use XML schema validation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Input Validation -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Input Validation Principles</h2>
+        <div class="grid grid-cols-2 gap-6 mb-4">
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-3 text-sm">Allowlist vs Blocklist</h3>
+            <div class="space-y-2">
+              <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+                <p class="text-xs font-bold text-green-800 mb-1">ALLOWLIST (Preferred)</p>
+                <p class="text-xs text-green-700">"Accept ONLY known-good input — phone number must match <code>^\+?[0-9]{10,15}$</code>"</p>
+                <p class="text-xs text-green-600 mt-1">Attackers cannot bypass — novel malicious input is not in the allowed set</p>
+              </div>
+              <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                <p class="text-xs font-bold text-red-800 mb-1">BLOCKLIST (Weaker)</p>
+                <p class="text-xs text-red-700">"Block known-bad patterns like &lt;script&gt;, DROP TABLE, etc."</p>
+                <p class="text-xs text-red-600 mt-1">Attackers find novel bypasses — &lt;ScRiPt&gt;, Unicode variants, encoding tricks</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-3 text-sm">Validate ALL Four Dimensions</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">TYPE</span>
+                <span>Is it the right data type? (integer, string, date) — reject if not</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">LENGTH</span>
+                <span>Maximum and minimum length — reject oversized input (buffer overflow prevention)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">FORMAT</span>
+                <span>Does it match expected pattern? (phone: digits only, email: RFC 5321 format)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">RANGE</span>
+                <span>Is the value within acceptable bounds? (loan amount: 1,000 to 50,000,000 VND)</span>
+              </li>
+            </ul>
+            <div class="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
+              <p class="text-xs font-bold text-amber-800">Server-side = Security | Client-side = UX only</p>
+              <p class="text-xs text-amber-700 mt-1">Client-side validation (JavaScript) can be bypassed by any attacker using Burp Suite, curl, or browser DevTools. Server-side validation is the actual security control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Go Vulnerabilities -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Common Vulnerabilities in Go (Platform C Context)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Vulnerability</th>
+              <th>Go-Specific Risk</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">SQL Injection</td>
+              <td>Low risk with <code>database/sql</code> (uses <code>?</code> params) but possible with raw string queries</td>
+              <td>Always use parameterized queries — never concatenate</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Path Traversal</td>
+              <td><code>filepath.Clean()</code> alone is not sufficient for security</td>
+              <td>Validate against an allowlist of permitted directories; use <code>filepath.Abs()</code> + prefix check</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">SSRF</td>
+              <td>Service fetches user-supplied URL (e.g., webhook callback URL)</td>
+              <td>Allowlist permitted external domains; block private IP ranges (10.x, 172.16.x, 192.168.x)</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">TOCTOU Race Condition</td>
+              <td>Goroutines create race windows; time between check and use</td>
+              <td>Use <code>sync</code> primitives; <code>SELECT FOR UPDATE</code> in database transactions</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Unsafe Package</td>
+              <td>Bypasses Go's memory safety guarantees — like writing C code</td>
+              <td>Never use <code>unsafe</code> in production security-sensitive code</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Weak Randomness</td>
+              <td><code>math/rand</code> is deterministic and seeded — predictable by attackers</td>
+              <td>Always use <code>crypto/rand</code> for tokens, OTPs, session IDs, keys</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <pre><span class="comment">// WRONG — predictable OTP generation</span>
+<span class="bad">import "math/rand"
+otp := rand.Intn(999999)  // ← predictable</span>
+
+<span class="comment">// CORRECT — cryptographically secure</span>
+<span class="good">import "crypto/rand"
+import "math/big"
+max := big.NewInt(999999)
+n, _ := rand.Int(rand.Reader, max)
+otp := n.Int64()  // ← unpredictable</span></pre>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-slate-50 rounded-lg p-3">
+              <h4 class="font-semibold text-slate-800 text-sm mb-1">Memory Safety in Go</h4>
+              <p class="text-xs text-slate-600">Go is memory-safe by default — bounds checking, garbage collection, no manual memory management. This prevents buffer overflow, use-after-free, and double-free that are common in C/C++. The <code>unsafe</code> package removes these protections.</p>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+              <h4 class="font-semibold text-red-800 text-sm mb-1">Error Handling — Never Expose Internals</h4>
+              <p class="text-xs text-red-700">Stack traces, SQL error messages, file paths in error responses = information disclosure. Log the full error internally; return only a generic message to API callers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secrets Management -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Secrets Management in Code</h2>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <p class="text-xs font-bold text-red-800 mb-2">NEVER — Hard-coded secrets</p>
+            <pre class="text-xs bg-red-900 text-red-200 rounded p-2 overflow-x-auto">dbPassword := "Prod@2024!"
+apiKey := "sk-abc123xyz"</pre>
+            <p class="text-xs text-red-600 mt-2">Visible in source code, Git history, logs — permanent exposure</p>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <p class="text-xs font-bold text-red-800 mb-2">NEVER — Dockerfile/image ENV</p>
+            <pre class="text-xs bg-red-900 text-red-200 rounded p-2 overflow-x-auto">ENV DB_PASSWORD=Prod@2024!
+# ← baked into image layers</pre>
+            <p class="text-xs text-red-600 mt-2">Visible in any layer inspection of the image — persistent in registry</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+            <p class="text-xs font-bold text-green-800 mb-2">ALWAYS — Vault at runtime</p>
+            <pre class="text-xs bg-green-900 text-green-200 rounded p-2 overflow-x-auto">// Vault Agent injects secrets
+// as files or env at pod start
+secret := os.Getenv("DB_PASS")
+// rotated without redeploy</pre>
+            <p class="text-xs text-green-600 mt-2">Secret never in code, config, or image. Rotatable without redeployment.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Key Terms</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Parameterized Query</span>
+            <p class="text-slate-500 text-xs mt-1">SQL query where user values are passed separately, never interpolated into the query string — prevents SQL injection</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Allowlist</span>
+            <p class="text-slate-500 text-xs mt-1">Accept ONLY known-good values/patterns; superior to blocklist because novel attacks are rejected by default</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">TOCTOU</span>
+            <p class="text-slate-500 text-xs mt-1">Time of Check to Time of Use — race condition where state changes between security check and action; fix with atomic DB transactions</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">SSRF</span>
+            <p class="text-slate-500 text-xs mt-1">Server-Side Request Forgery — server fetches attacker-controlled URL, potentially reaching internal services</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">crypto/rand vs math/rand</span>
+            <p class="text-slate-500 text-xs mt-1">crypto/rand = cryptographically secure, unpredictable. math/rand = seeded, deterministic, NOT for security use</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Memory Safety</span>
+            <p class="text-slate-500 text-xs mt-1">Go prevents buffer overflow via bounds checking; C/C++ do not — buffer overflow was the root cause of many historical CVEs</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Lesson 02</span>
+        <ol class="space-y-2 mt-1 text-sm">
+          <li><strong>1.</strong> Parameterized queries PREVENT SQL injection. Input sanitization ALONE does NOT fully prevent it (encoding bypasses exist). Both are needed but parameterized queries are the non-negotiable control.</li>
+          <li><strong>2.</strong> Client-side validation = UX only. Server-side validation = security. This is the most commonly tested concept — CISSP answer is always "server-side."</li>
+          <li><strong>3.</strong> Allowlist &gt; blocklist. "Allow only known-good" is stronger than "block known-bad" because attackers find novel inputs that bypass blocklists.</li>
+          <li><strong>4.</strong> TOCTOU (Time of Check to Time of Use) is a race condition. Fix: atomic database transactions using <code>SELECT FOR UPDATE</code> or optimistic locking — NOT just re-checking the condition.</li>
+          <li><strong>5.</strong> <code>math/rand</code> is predictable (seeded with a fixed seed). NEVER use for tokens, OTPs, session IDs, or cryptographic keys. Always <code>crypto/rand</code>.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Platform C/FinTech Company X Secure Coding Audit</span>
+        <div class="text-sm space-y-2 leading-relaxed">
+          <p><strong>(1) Grep all Go files for raw SQL string concatenation:</strong><br>
+          <code>grep -rn 'db\.Query.*+\|db\.Exec.*+' --include='*.go' .</code><br>
+          Any match is a Critical finding — replace with parameterized query immediately.</p>
+          <p><strong>(2) Grep for math/rand usage in security-sensitive code:</strong><br>
+          <code>grep -rn 'math/rand' --include='*.go' .</code><br>
+          Review each use — replace with <code>crypto/rand</code> for OTP generation, session tokens, nonces.</p>
+          <p><strong>(3) Check error handling in API middleware:</strong><br>
+          Are stack traces or SQL error details being returned in HTTP responses? Add a recovery middleware that logs the full error and returns only a generic 500 message to callers.</p>
+          <p><strong>(4) Platform A Java 8 audit (higher risk than Go):</strong><br>
+          <code>grep -rn 'createStatement\(\)' --include='*.java' .</code><br>
+          Any <code>Statement</code> using user-controlled input = SQL injection. Priority: Java Platform A audit before Platform C — Go's <code>database/sql</code> API makes parameterized queries the natural choice.</p>
+          <p class="font-semibold">Root cause of PII incident: unencrypted data at rest. Secure coding principle: encryption must be applied at the code layer, not assumed from infrastructure.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q1: What makes <code>db.Query("SELECT * FROM users WHERE id=" + userInput)</code> vulnerable, and what is the correct fix?</p>
+          <span class="quiz-correct">A: Vulnerable because user input is interpolated directly into the SQL string — attacker can inject SQL operators. Fix: use parameterized query: <code>db.Query("SELECT * FROM users WHERE id=?", userID)</code></span>
+          <div class="quiz-rationale">OWASP A03 (Injection) is the most commonly exploited vulnerability class. Parameterized queries ensure the database engine treats user input as DATA, never as SQL SYNTAX — even if the input contains SQL keywords like <code>DROP TABLE</code>, it is safely escaped.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q2: A React form validates that loan amounts must be positive before submitting. Is this a security control?</p>
+          <span class="quiz-correct">A: No. Client-side (JavaScript) validation is a UX convenience only — it can be bypassed by any attacker using Burp Suite, curl, or browser DevTools to send raw HTTP requests directly to the API. The server-side API must independently validate all inputs.</span>
+          <div class="quiz-rationale">This is one of the most commonly tested secure coding concepts. CISSP answer: client-side = UX, server-side = security. Both should exist (client-side for better user experience), but only server-side provides actual security.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q3: A TOCTOU race condition occurs in a credit limit check. What database feature prevents it?</p>
+          <span class="quiz-correct">A: <code>SELECT FOR UPDATE</code> — acquires a row-level lock at read time, preventing concurrent modification between the check and the use. The entire check-and-update must run in a single atomic transaction.</span>
+          <div class="quiz-rationale">TOCTOU (Time of Check to Time of Use) is a classic concurrency vulnerability. In Go + PostgreSQL, the pattern is: <code>BEGIN; SELECT credit_limit FROM loans WHERE id=? FOR UPDATE; UPDATE loans...; COMMIT;</code> — the lock prevents another goroutine from changing the credit limit between the check and the update.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q4: Should <code>math/rand</code> or <code>crypto/rand</code> be used for generating 6-digit OTP tokens sent to customers?</p>
+          <span class="quiz-correct">A: <code>crypto/rand</code> — always. <code>math/rand</code> is seeded with a predictable value and is deterministic. An attacker who knows the seed (or can observe enough OTPs) can predict future values. <code>crypto/rand</code> uses the OS's cryptographically secure random number generator.</span>
+          <div class="quiz-rationale">OTP tokens are security-sensitive randomness. Using <code>math/rand</code> for OTPs is a critical vulnerability — it was the root cause of several authentication bypasses in production systems. The CISSP principle: use cryptographically secure random number generators for all security-sensitive values (tokens, nonces, session IDs, keys).</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q5: What information should NOT be returned to API callers in error responses?</p>
+          <span class="quiz-correct">A: Stack traces, database error messages (including SQL query text), internal file paths, server software versions, internal IP addresses, and any system internals. Return only a generic error code and message. Log the full details server-side.</span>
+          <div class="quiz-rationale">Information disclosure via error messages is OWASP A09 (Security Logging and Monitoring Failures) and also relates to A01 (Broken Access Control). Returning SQL errors tells an attacker exactly how the database query is structured — valuable for SQL injection attacks. Stack traces reveal code structure and technology stack.</div>
+        </div>
+
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-8 pt-6 border-t border-slate-200">
+        <a href="d8-lesson-01-sdlc.html" class="nav-btn nav-prev">← Lesson 01: Secure SDLC</a>
+        <a href="d8-lesson-03-devsecops.html" class="nav-btn nav-next">Lesson 03: DevSecOps →</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

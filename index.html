@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CISSP Wiki — Master Index</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ──────────────────────────────────────────────
+       Base font
+    ────────────────────────────────────────────── */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ──────────────────────────────────────────────
+       Sidebar scrollbar (subtle)
+    ────────────────────────────────────────────── */
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+    /* ──────────────────────────────────────────────
+       Domain card hover
+    ────────────────────────────────────────────── */
+    .domain-card {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .domain-card:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* ──────────────────────────────────────────────
+       Quiz card hover
+    ────────────────────────────────────────────── */
+    .quiz-card {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .quiz-card:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* ──────────────────────────────────────────────
+       Sidebar nav link active/hover
+    ────────────────────────────────────────────── */
+    .nav-link {
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover {
+      background-color: #1e293b;
+      color: #e2e8f0;
+    }
+
+    /* ──────────────────────────────────────────────
+       Hero gradient
+    ────────────────────────────────────────────── */
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e3a5f 100%);
+    }
+
+    /* ──────────────────────────────────────────────
+       Zone 1 gradient (Start Here)
+    ────────────────────────────────────────────── */
+    .zone1-gradient {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #3730a3 100%);
+    }
+
+    /* ──────────────────────────────────────────────
+       Quick reference table
+    ────────────────────────────────────────────── */
+    .ref-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .ref-table tr:hover {
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- ═══════════════════════════════════════════
+       STICKY LEFT SIDEBAR
+  ════════════════════════════════════════════ -->
+  <aside
+    class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden"
+    style="width: 260px; background-color: #0f172a;"
+  >
+    <!-- Logo / Title -->
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <!-- Shield SVG icon -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="w-8 h-8 text-indigo-400 flex-shrink-0"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+
+      <!-- 8 Domains -->
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">8 Domains</p>
+      <ul class="space-y-1">
+        <!-- Domain 1 -->
+        <li>
+          <a href="domain-1-security-risk-management.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <span class="text-sm font-medium leading-tight">Security &amp; Risk Mgmt</span>
+          </a>
+        </li>
+        <!-- Domain 2 -->
+        <li>
+          <a href="domain-2-asset-security.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span class="text-sm font-medium leading-tight">Asset Security</span>
+          </a>
+        </li>
+        <!-- Domain 3 -->
+        <li>
+          <a href="domain-3-security-architecture.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-violet-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <span class="text-sm font-medium leading-tight">Architecture &amp; Eng.</span>
+          </a>
+        </li>
+        <!-- Domain 4 -->
+        <li>
+          <a href="domain-4-network-security.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-sky-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+            <span class="text-sm font-medium leading-tight">Network Security</span>
+          </a>
+        </li>
+        <!-- Domain 5 -->
+        <li>
+          <a href="domain-5-iam.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-teal-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+            <span class="text-sm font-medium leading-tight">IAM</span>
+          </a>
+        </li>
+        <!-- Domain 6 -->
+        <li>
+          <a href="domain-6-security-assessment.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+            <span class="text-sm font-medium leading-tight">Assessment &amp; Testing</span>
+          </a>
+        </li>
+        <!-- Domain 7 -->
+        <li>
+          <a href="domain-7-security-operations.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-orange-600 text-white text-xs font-bold flex items-center justify-center">7</span>
+            <span class="text-sm font-medium leading-tight">Security Operations</span>
+          </a>
+        </li>
+        <!-- Domain 8 -->
+        <li>
+          <a href="domain-8-software-development.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+            <span class="flex-shrink-0 w-6 h-6 rounded-md bg-rose-600 text-white text-xs font-bold flex items-center justify-center">8</span>
+            <span class="text-sm font-medium leading-tight">Software Dev Security</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Divider -->
+      <div class="border-t border-slate-700 my-4"></div>
+
+      <!-- Study Guide -->
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">Study Guide</p>
+      <ul class="space-y-1">
+        <li>
+          <a href="start-here.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="text-base">🚀</span>
+            <span>Start Here</span>
+          </a>
+        </li>
+        <li>
+          <a href="cissp-mindset.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="text-base">🧠</span>
+            <span>ISC2 Mindset</span>
+          </a>
+        </li>
+        <li>
+          <a href="exam-tips.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="text-base">⚡</span>
+            <span>Exam Tips</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Divider -->
+      <div class="border-t border-slate-700 my-4"></div>
+
+      <!-- Practice Quizzes -->
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">Practice Quizzes (100Q)</p>
+      <ul class="space-y-1">
+        <li>
+          <a href="quiz-d1-security-risk.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-indigo-700 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <span>Quiz D1</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d2-asset-security.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-blue-700 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span>Quiz D2</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d3-architecture.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-violet-700 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <span>Quiz D3</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d4-network.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-sky-700 text-white text-xs font-bold flex items-center justify-center">4</span>
+            <span>Quiz D4</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d5-iam.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-teal-700 text-white text-xs font-bold flex items-center justify-center">5</span>
+            <span>Quiz D5</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d6-assessment.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-amber-700 text-white text-xs font-bold flex items-center justify-center">6</span>
+            <span>Quiz D6</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d7-operations.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-orange-700 text-white text-xs font-bold flex items-center justify-center">7</span>
+            <span>Quiz D7</span>
+          </a>
+        </li>
+        <li>
+          <a href="quiz-d8-software.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <span class="flex-shrink-0 w-5 h-5 rounded bg-rose-700 text-white text-xs font-bold flex items-center justify-center">8</span>
+            <span>Quiz D8</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Divider -->
+      <div class="border-t border-slate-700 my-4"></div>
+
+      <!-- Quick Reference anchor -->
+      <ul class="space-y-1">
+        <li>
+          <a href="#quick-reference" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 text-sm">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Quick Reference
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Study Streak -->
+    <div class="px-4 py-4 border-t border-slate-700">
+      <div class="bg-slate-800 rounded-xl px-4 py-3 flex items-center gap-3">
+        <div class="text-2xl">🔥</div>
+        <div>
+          <p class="text-white text-sm font-semibold">Study Streak</p>
+          <p class="text-indigo-400 text-xs font-medium">Day 1 of 365</p>
+        </div>
+        <div class="ml-auto">
+          <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center">
+            <span class="text-white text-xs font-bold">1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT AREA
+  ════════════════════════════════════════════ -->
+  <main class="flex-1 min-h-screen" style="margin-left: 260px;">
+
+    <!-- ── Hero Banner ── -->
+    <header class="hero-gradient text-white px-8 py-14">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-3 mb-4">
+          <!-- Small shield accent -->
+          <div class="bg-indigo-500 bg-opacity-30 rounded-lg p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-indigo-300">
+              <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <span class="text-indigo-300 text-sm font-semibold tracking-wide uppercase">CISSP Exam Prep 2026</span>
+        </div>
+
+        <h1 class="text-4xl font-extrabold tracking-tight mb-3 leading-tight">
+          CISSP Certification Study Wiki
+        </h1>
+        <p class="text-slate-300 text-lg font-medium mb-6">
+          Bilingual (Tiếng Việt / English) &nbsp;·&nbsp; Applied to Fintech Security
+        </p>
+
+        <!-- Stats row -->
+        <div class="flex flex-wrap gap-6 mt-2">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-green-400"></div>
+            <span class="text-slate-300 text-sm">8 Domains</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+            <span class="text-slate-300 text-sm">125–175 Adaptive Questions</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+            <span class="text-slate-300 text-sm">Passing Score: 700/1000</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-purple-400"></div>
+            <span class="text-slate-300 text-sm">Fintech Context</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Main Content Container ── -->
+    <div class="max-w-5xl mx-auto px-8 py-10">
+
+      <!-- ══════════════════════════════════════════════════════
+           ZONE 1: START HERE
+      ═══════════════════════════════════════════════════════ -->
+      <section class="zone1-gradient rounded-2xl p-8 mb-12 shadow-xl">
+        <div class="mb-6">
+          <h2 class="text-2xl font-extrabold text-white tracking-tight mb-1">🚀 Bắt đầu từ đây / Start Here</h2>
+          <p class="text-indigo-300 text-sm font-medium">Đọc mục này trước khi bắt đầu học / Read this section before diving into the domains</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Card 1: Study Methodology -->
+          <a
+            href="start-here.html"
+            class="bg-white bg-opacity-10 hover:bg-opacity-20 border border-white border-opacity-20 rounded-xl p-5 flex flex-col transition-all duration-200 group"
+          >
+            <div class="text-3xl mb-3">📋</div>
+            <h3 class="text-white font-bold text-base mb-2 group-hover:text-indigo-200 transition-colors">Study Methodology &amp; 8-Week Plan</h3>
+            <p class="text-indigo-200 text-xs leading-relaxed flex-1">
+              Lộ trình 8 tuần, phương pháp học, cách dùng 3 cuốn sách chính / 8-week roadmap, study methods, how to use the 3 core books
+            </p>
+            <div class="mt-4 flex items-center gap-1 text-indigo-300 text-xs font-semibold group-hover:text-white transition-colors">
+              Open Guide
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Card 2: ISC2 Managerial Mindset -->
+          <a
+            href="cissp-mindset.html"
+            class="bg-white bg-opacity-10 hover:bg-opacity-20 border border-white border-opacity-20 rounded-xl p-5 flex flex-col transition-all duration-200 group"
+          >
+            <div class="text-3xl mb-3">🧠</div>
+            <h3 class="text-white font-bold text-base mb-2 group-hover:text-indigo-200 transition-colors">ISC2 Managerial Mindset</h3>
+            <p class="text-indigo-200 text-xs leading-relaxed flex-1">
+              Tư duy CISO, 7 quy tắc vàng, 15 câu ví dụ / CISO thinking, 7 golden rules, 15 example questions with analysis
+            </p>
+            <div class="mt-4 flex items-center gap-1 text-indigo-300 text-xs font-semibold group-hover:text-white transition-colors">
+              Open Guide
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Card 3: Exam Tips & Tricks -->
+          <a
+            href="exam-tips.html"
+            class="bg-white bg-opacity-10 hover:bg-opacity-20 border border-white border-opacity-20 rounded-xl p-5 flex flex-col transition-all duration-200 group"
+          >
+            <div class="text-3xl mb-3">⚡</div>
+            <h3 class="text-white font-bold text-base mb-2 group-hover:text-indigo-200 transition-colors">Exam Tips &amp; Tricks</h3>
+            <p class="text-indigo-200 text-xs leading-relaxed flex-1">
+              Chiến thuật làm bài CAT, bẫy thường gặp, chuẩn bị ngày thi / CAT question strategy, common traps, exam day prep
+            </p>
+            <div class="mt-4 flex items-center gap-1 text-indigo-300 text-xs font-semibold group-hover:text-white transition-colors">
+              Open Guide
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════
+           ZONE 2: 8 DOMAINS
+      ═══════════════════════════════════════════════════════ -->
+      <section id="domains" class="mb-14">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">📚 8 Domains — 48 Lessons</h2>
+            <p class="text-slate-500 text-sm mt-1">Click domain để xem danh sách bài học / Click domain to view lesson list</p>
+          </div>
+          <div class="hidden md:flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 shadow-sm">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Total weight: 100%
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+
+          <!-- Domain 1 -->
+          <article
+            id="domain-1"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #6366f1;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-sm">01</span>
+                <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-semibold px-2 py-1 rounded-full">15%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Security and Risk Management</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Bảo mật &amp; Quản lý Rủi ro</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Governance, risk, compliance, ethics, and legal frameworks
+              </p>
+              <a
+                href="domain-1-security-risk-management.html"
+                class="mt-4 inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 2 -->
+          <article
+            id="domain-2"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #3b82f6;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-sm">02</span>
+                <span class="inline-block bg-blue-50 text-blue-700 text-xs font-semibold px-2 py-1 rounded-full">10%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Asset Security</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Bảo mật Tài sản</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Data classification, ownership, privacy, and retention
+              </p>
+              <a
+                href="domain-2-asset-security.html"
+                class="mt-4 inline-flex items-center gap-1 text-blue-600 text-xs font-semibold hover:text-blue-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 3 -->
+          <article
+            id="domain-3"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #8b5cf6;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-violet-100 text-violet-700 font-bold text-sm">03</span>
+                <span class="inline-block bg-violet-50 text-violet-700 text-xs font-semibold px-2 py-1 rounded-full">13%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Security Architecture and Engineering</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Kiến trúc &amp; Kỹ thuật Bảo mật</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Security models, cryptography, and secure design principles
+              </p>
+              <a
+                href="domain-3-security-architecture.html"
+                class="mt-4 inline-flex items-center gap-1 text-violet-600 text-xs font-semibold hover:text-violet-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 4 -->
+          <article
+            id="domain-4"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #0ea5e9;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-100 text-sky-700 font-bold text-sm">04</span>
+                <span class="inline-block bg-sky-50 text-sky-700 text-xs font-semibold px-2 py-1 rounded-full">13%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Communication and Network Security</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Bảo mật Mạng &amp; Truyền thông</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Network protocols, secure topologies, and transmission security
+              </p>
+              <a
+                href="domain-4-network-security.html"
+                class="mt-4 inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 5 -->
+          <article
+            id="domain-5"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #14b8a6;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-100 text-teal-700 font-bold text-sm">05</span>
+                <span class="inline-block bg-teal-50 text-teal-700 text-xs font-semibold px-2 py-1 rounded-full">13%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Identity and Access Management (IAM)</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Quản lý Danh tính &amp; Quyền truy cập</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Authentication, authorization, access control models
+              </p>
+              <a
+                href="domain-5-iam.html"
+                class="mt-4 inline-flex items-center gap-1 text-teal-600 text-xs font-semibold hover:text-teal-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 6 -->
+          <article
+            id="domain-6"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #f59e0b;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold text-sm">06</span>
+                <span class="inline-block bg-amber-50 text-amber-700 text-xs font-semibold px-2 py-1 rounded-full">12%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Security Assessment and Testing</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Đánh giá &amp; Kiểm thử Bảo mật</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Vulnerability assessment, pen testing, audit, and metrics
+              </p>
+              <a
+                href="domain-6-security-assessment.html"
+                class="mt-4 inline-flex items-center gap-1 text-amber-600 text-xs font-semibold hover:text-amber-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 7 -->
+          <article
+            id="domain-7"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #f97316;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-orange-100 text-orange-700 font-bold text-sm">07</span>
+                <span class="inline-block bg-orange-50 text-orange-700 text-xs font-semibold px-2 py-1 rounded-full">13%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Security Operations</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Vận hành Bảo mật</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                Incident response, forensics, monitoring, and continuity
+              </p>
+              <a
+                href="domain-7-security-operations.html"
+                class="mt-4 inline-flex items-center gap-1 text-orange-600 text-xs font-semibold hover:text-orange-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Domain 8 -->
+          <article
+            id="domain-8"
+            class="domain-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+            style="border-top: 4px solid #f43f5e;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-100 text-rose-700 font-bold text-sm">08</span>
+                <span class="inline-block bg-rose-50 text-rose-700 text-xs font-semibold px-2 py-1 rounded-full">11%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">Software Development Security</h3>
+              <p class="text-slate-400 text-xs italic mb-3">Bảo mật Phát triển Phần mềm</p>
+              <p class="text-slate-600 text-xs leading-relaxed flex-1">
+                SDLC, secure coding, DevSecOps, and code review
+              </p>
+              <a
+                href="domain-8-software-development.html"
+                class="mt-4 inline-flex items-center gap-1 text-rose-600 text-xs font-semibold hover:text-rose-800 transition-colors"
+              >
+                View Lessons
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ── Exam Weight Bar ── -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-14">
+        <h3 class="text-base font-semibold text-slate-800 mb-4">Exam Weight Distribution</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D1</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-indigo-500" style="width: 15%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">15%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D2</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-blue-500" style="width: 10%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">10%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D3</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-violet-500" style="width: 13%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">13%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D4</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-sky-500" style="width: 13%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">13%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D5</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-teal-500" style="width: 13%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">13%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D6</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-amber-500" style="width: 12%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">12%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D7</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-orange-500" style="width: 13%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">13%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-slate-500 w-6 text-right">D8</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-2.5">
+              <div class="h-2.5 rounded-full bg-rose-500" style="width: 11%"></div>
+            </div>
+            <span class="text-xs text-slate-600 font-semibold w-8">11%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════
+           ZONE 3: PRACTICE QUIZZES
+      ═══════════════════════════════════════════════════════ -->
+      <section id="practice-quizzes" class="mb-14">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">🎯 Luyện tập / Practice Quizzes</h2>
+          <p class="text-slate-500 text-sm mt-1">100 câu hỏi theo từng domain — 100 questions per domain</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Quiz D1 -->
+          <a
+            href="quiz-d1-security-risk.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-indigo-300 transition-colors"
+            style="border-left: 4px solid #6366f1;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D1</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Security &amp; Risk Management</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-indigo-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0"></span>
+                  Ethics, Risk Formulas (SLE/ALE)
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0"></span>
+                  BCP/BIA, Legal Compliance
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-indigo-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D2 -->
+          <a
+            href="quiz-d2-asset-security.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-blue-300 transition-colors"
+            style="border-left: 4px solid #3b82f6;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D2</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Asset Security</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-blue-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+                  Data Roles, Classification, Privacy Laws
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+                  Data Destruction
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-blue-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D3 -->
+          <a
+            href="quiz-d3-architecture.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-violet-300 transition-colors"
+            style="border-left: 4px solid #8b5cf6;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-violet-100 text-violet-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D3</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Architecture &amp; Engineering</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-violet-50 text-violet-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-violet-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0"></span>
+                  Security Models (BLP/Biba), Cryptography
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0"></span>
+                  PKI, Physical Security
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-violet-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D4 -->
+          <a
+            href="quiz-d4-network.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-sky-300 transition-colors"
+            style="border-left: 4px solid #0ea5e9;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D4</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Network Security</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-sky-50 text-sky-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-sky-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 flex-shrink-0"></span>
+                  OSI Attacks, Firewall Types, IPSec
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 flex-shrink-0"></span>
+                  WPA3, Email Security
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-sky-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D5 -->
+          <a
+            href="quiz-d5-iam.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-teal-300 transition-colors"
+            style="border-left: 4px solid #14b8a6;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-teal-100 text-teal-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D5</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">IAM</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-teal-50 text-teal-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-teal-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+                  MFA Factor Types, Access Control Models
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+                  PAM, JML Process
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-teal-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D6 -->
+          <a
+            href="quiz-d6-assessment.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-amber-300 transition-colors"
+            style="border-left: 4px solid #f59e0b;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D6</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Assessment &amp; Testing</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-amber-50 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-amber-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+                  CVSS Scoring, Pen Test Phases
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+                  OWASP Top 10, SOC 2
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-amber-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D7 -->
+          <a
+            href="quiz-d7-operations.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-orange-300 transition-colors"
+            style="border-left: 4px solid #f97316;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-orange-100 text-orange-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D7</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Security Operations</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-orange-50 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-orange-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0"></span>
+                  NIST IR Phases, Order of Volatility
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0"></span>
+                  BCP/DRP, Fire Suppression
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-orange-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <!-- Quiz D8 -->
+          <a
+            href="quiz-d8-software.html"
+            class="quiz-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:border-rose-300 transition-colors"
+            style="border-left: 4px solid #f43f5e;"
+          >
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <span class="inline-block bg-rose-100 text-rose-800 text-xs font-bold px-2 py-0.5 rounded mb-1">D8</span>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug">Software Dev Security</h3>
+                </div>
+                <span class="flex-shrink-0 inline-block bg-rose-50 text-rose-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-rose-200">100 Questions</span>
+              </div>
+              <ul class="space-y-1 flex-1 mb-4">
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400 flex-shrink-0"></span>
+                  SDLC, STRIDE, DevSecOps
+                </li>
+                <li class="flex items-center gap-2 text-slate-600 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400 flex-shrink-0"></span>
+                  BOLA, Supply Chain
+                </li>
+              </ul>
+              <div class="flex items-center gap-1 text-rose-600 text-xs font-semibold">
+                Start Quiz
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════
+           ZONE 4: QUICK REFERENCE
+      ═══════════════════════════════════════════════════════ -->
+      <section id="quick-reference" class="mb-14">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">⚡ Tham khảo Nhanh / Quick Reference</h2>
+          <p class="text-slate-500 text-sm mt-1">Most-tested CISSP formulas, mnemonics, and rules — know these cold</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <table class="ref-table w-full text-sm">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wide w-64">Formula / Concept</th>
+                <th class="text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wide">Value / Meaning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-indigo-50 text-indigo-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">SLE = AV × EF</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Single Loss Expectancy</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-indigo-50 text-indigo-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">ALE = SLE × ARO</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Annual Loss Expectancy</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-amber-50 text-amber-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">RTO + WRT ≤ MTD</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Recovery time constraint</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-rose-50 text-rose-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">STRIDE</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-violet-50 text-violet-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">BLP = Confidentiality</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">No Read UP, No Write DOWN</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-violet-50 text-violet-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">Biba = Integrity</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">No Read DOWN, No Write UP</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-slate-50 text-slate-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">ISC2 Canon Priority</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Society → Principals → Profession → Self</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-orange-50 text-orange-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">OWASP #1 (2021)</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Broken Access Control <span class="text-slate-400 text-xs">(NOT Injection)</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-red-50 text-red-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">CVSS Critical</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">9.0–10.0 → patch within 24–48 hrs</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-teal-50 text-teal-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">MFA Rule</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Must combine DIFFERENT factor types</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-blue-50 text-blue-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">Data Owner</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">Always a BUSINESS role <span class="text-slate-400 text-xs">(not IT)</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5">
+                  <code class="bg-green-50 text-green-800 font-mono text-xs px-2 py-0.5 rounded font-semibold">Risk Acceptance</code>
+                </td>
+                <td class="px-5 py-3.5 text-slate-700">MANAGEMENT decision <span class="text-slate-400 text-xs">(not IT)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── Footer ── -->
+      <footer class="border-t border-slate-200 pt-8 pb-12 text-center">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-indigo-400">
+            <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+          </svg>
+          <p class="text-slate-500 text-sm">
+            Built for CISSP Exam Prep &nbsp;·&nbsp; <strong class="text-slate-700">Security Manager</strong> &nbsp;·&nbsp; FinTech Company X &nbsp;·&nbsp; 2026
+          </p>
+        </div>
+        <p class="text-slate-400 text-xs">
+          Bilingual (Tiếng Việt / English) &nbsp;·&nbsp; Applied to Fintech Security &nbsp;·&nbsp; All rights reserved.
+        </p>
+      </footer>
+
+    </div>
+  </main>
+
+</body>
+</html>

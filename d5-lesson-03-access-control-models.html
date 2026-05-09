@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D5 L3: Access Control Models | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-5-iam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D5: IAM Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-teal-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D5: IAM · 5 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d5-lesson-01-authentication.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Authentication &amp; MFA</a></li>
+        <li><a href="d5-lesson-02-sso-federation.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 SSO &amp; Federation</a></li>
+        <li><a href="d5-lesson-03-access-control-models.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#0f766e;">03 Access Control Models</a></li>
+        <li><a href="d5-lesson-04-pam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Privileged Access Mgmt</a></li>
+        <li><a href="d5-lesson-05-identity-lifecycle.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Identity Lifecycle</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-teal-600">Home</a>
+        <span>›</span>
+        <a href="domain-5-iam.html" class="hover:text-teal-600">Domain 5: IAM</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 3: Access Control Models</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%);">
+        <p class="text-teal-300 text-sm font-semibold mb-1">Domain 5 · Lesson 3 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">Access Control Models (DAC, MAC, RBAC, ABAC)</h1>
+        <p class="text-teal-200 font-medium">Mô hình Kiểm soát Truy cập</p>
+      </div>
+
+      <!-- 4 Models Comparison -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Four Access Control Models</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Who Controls</th>
+                <th>How</th>
+                <th>Flexibility</th>
+                <th>TS Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-slate-700">DAC</strong><br/><span class="text-xs text-slate-400">Discretionary</span></td>
+                <td>Object owner</td>
+                <td>ACLs; owner grants/revokes permissions</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">High</span></td>
+                <td>Linux file permissions</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">MAC</strong><br/><span class="text-xs text-slate-400">Mandatory</span></td>
+                <td>System enforces labels</td>
+                <td>Classification labels (Top Secret, Secret, Confidential)</td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">Low</span></td>
+                <td>Government classified systems; Bell-LaPadula</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">RBAC</strong><br/><span class="text-xs text-slate-400">Role-Based</span></td>
+                <td>Admin assigns roles</td>
+                <td>Permissions assigned to roles; roles assigned to users</td>
+                <td><span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">Medium</span></td>
+                <td>Platform C admin portal module-scoped permissions</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">ABAC</strong><br/><span class="text-xs text-slate-400">Attribute-Based</span></td>
+                <td>Policy engine</td>
+                <td>Attributes of user + resource + environment</td>
+                <td><span class="bg-teal-100 text-teal-700 text-xs font-semibold px-2 py-0.5 rounded">Very High</span></td>
+                <td>Platform C per-lender: tenant_id of token must match resource tenant_id</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Model deep dives -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="section-card" style="margin-bottom:0;">
+          <h3 class="font-bold text-slate-700 text-sm mb-2">DAC — Discretionary</h3>
+          <p class="text-sm text-slate-600">The <strong>owner</strong> of an object controls access. Flexible but hard to enforce organization-wide policy — one careless owner can expose sensitive data. Classic example: Linux/Windows file ACLs.</p>
+          <p class="text-xs text-amber-700 bg-amber-50 rounded p-2 mt-2">Risk: subject to Trojan horse attacks — malicious program runs as user, inherits their DAC permissions.</p>
+        </div>
+        <div class="section-card" style="margin-bottom:0;">
+          <h3 class="font-bold text-slate-700 text-sm mb-2">MAC — Mandatory</h3>
+          <p class="text-sm text-slate-600">The <strong>system</strong> enforces classification labels. Users cannot override. Most restrictive model. Bell-LaPadula: "no read up, no write down" (confidentiality). Biba: "no write up, no read down" (integrity).</p>
+          <p class="text-xs text-slate-500 bg-slate-50 rounded p-2 mt-2">Used in: government, military, high-security environments requiring strict compartmentalization.</p>
+        </div>
+        <div class="section-card" style="margin-bottom:0;">
+          <h3 class="font-bold text-slate-700 text-sm mb-2">RBAC — Role-Based</h3>
+          <p class="text-sm text-slate-600"><strong>Roles</strong> bundle permissions. Users are assigned roles, not individual permissions. Most common enterprise model. Easier to manage at scale than DAC. Example: loan_officer role can view applications but not approve.</p>
+          <p class="text-xs text-slate-500 bg-slate-50 rounded p-2 mt-2">Risk: privilege creep — users accumulate roles over time without deprovisioning old ones.</p>
+        </div>
+        <div class="section-card" style="margin-bottom:0;">
+          <h3 class="font-bold text-slate-700 text-sm mb-2">ABAC — Attribute-Based</h3>
+          <p class="text-sm text-slate-600"><strong>Policy engine</strong> evaluates attributes of user, resource, and environment. Most flexible — can express rules like: "allow if user.tenant_id == resource.tenant_id AND time_of_day == business_hours AND device.compliant == true."</p>
+          <p class="text-xs text-slate-500 bg-slate-50 rounded p-2 mt-2">Foundation of Zero Trust access control models.</p>
+        </div>
+      </div>
+
+      <!-- Rule-Based Access Control -->
+      <div class="section-card">
+        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Rule-Based Access Control (RuBAC)</h3>
+        <p class="text-slate-700 mb-3">Often confused with RBAC. Key differences:</p>
+        <table>
+          <thead><tr><th>Feature</th><th>RBAC (Role-Based)</th><th>RuBAC (Rule-Based)</th></tr></thead>
+          <tbody>
+            <tr><td>Control mechanism</td><td>User's assigned ROLE determines access</td><td>System-level RULES determine access (ACLs, firewall rules)</td></tr>
+            <tr><td>Who sets it</td><td>Administrator assigns roles to users</td><td>System/administrator defines global rules</td></tr>
+            <tr><td>Dynamic?</td><td>Static (role assignment)</td><td>Can be time-based, location-based</td></tr>
+            <tr><td>Example</td><td>User in "loan_officer" role can view applications</td><td>Firewall ACL: "Block all traffic from 10.0.0.0/8 to port 22"</td></tr>
+            <tr><td>CISSP context</td><td>Enterprise IAM systems</td><td>Firewall rules, router ACLs, content filtering</td></tr>
+          </tbody>
+        </table>
+        <p class="text-slate-600 text-sm mt-3"><strong>Exam trap:</strong> "Rule-Based" and "Role-Based" are DIFFERENT models. Rule-Based uses <em>system-defined rules</em> (like firewall ACLs). Role-Based uses <em>user roles</em>. A firewall that blocks traffic based on IP/port rules is Rule-Based access control, NOT Role-Based.</p>
+      </div>
+
+      <!-- Privilege Creep -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Privilege Creep &amp; Access Recertification</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p class="font-bold text-red-700 text-sm mb-2">Privilege Creep</p>
+            <p class="text-sm text-slate-600">Users accumulate permissions over time — role changes, temporary access, project-based access — without old permissions being removed. Over months/years, a user ends up with far more access than their current role requires.</p>
+            <p class="text-sm text-slate-600 mt-2"><strong>Example:</strong> Engineer moves from Platform C team to Platform A team — still has production DB access to Platform C's database. No one noticed. This is privilege creep.</p>
+          </div>
+          <div>
+            <p class="font-bold text-teal-700 text-sm mb-2">Access Recertification</p>
+            <p class="text-sm text-slate-600">Managers periodically review and confirm their team members still need their current access. Quarterly for privileged access, annually for standard access.</p>
+            <ul class="text-sm text-slate-600 mt-2 space-y-1">
+              <li>• Manager sees list of what each person can access</li>
+              <li>• Manager certifies: "yes still needed" or "revoke"</li>
+              <li>• Uncertified access is auto-revoked</li>
+              <li>• Evidence stored for audit trail</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACL vs Capability -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">ACL vs Capability List</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <p class="font-bold text-slate-700 text-sm mb-2">Access Control List (ACL)</p>
+            <p class="text-sm text-slate-600">Attached to the <strong>object</strong> — lists which subjects can access it and with what permissions.</p>
+            <p class="text-xs text-slate-500 mt-2">Example: File "loan_data.csv" has ACL: [alice: read, bob: read+write, carol: none]</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <p class="font-bold text-slate-700 text-sm mb-2">Capability List</p>
+            <p class="text-sm text-slate-600">Attached to the <strong>subject</strong> — lists which objects the subject can access.</p>
+            <p class="text-xs text-slate-500 mt-2">Example: User alice's capability list: [loan_data.csv: read, reports/: read+write]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">DAC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MAC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">RBAC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">ABAC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">ACL</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Capability List</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Privilege Creep</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Access Recertification</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Content-Dependent</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Context-Dependent</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Bell-LaPadula</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>DAC = OWNER controls access (flexible but hard to enforce at scale — user can accidentally expose data).</li>
+          <li>MAC = SYSTEM enforces classification labels (most restrictive — users cannot override).</li>
+          <li>RBAC = most common enterprise model (roles define permissions — easier to manage than individual ACLs).</li>
+          <li>ABAC = most flexible (attribute policies — can express complex context-aware rules for Zero Trust).</li>
+          <li>Privilege creep = accumulation of excess permissions — detected and remediated via access recertification reviews.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — Platform C Access Control</span>
+        <div class="text-sm space-y-2">
+          <p><strong>RBAC (Admin Portal):</strong> Module-scoped roles — loan_officer: view applications only; credit_analyst: view scores; admin: manage users. No wildcard permissions. Role assignments reviewed quarterly.</p>
+          <p><strong>ABAC (Per-lender isolation):</strong> Partner A service token has tenant_id=mafc. Row-level policy on every DB query: <code class="text-xs bg-green-100 text-green-800 px-1 rounded">WHERE tenant_id = token.tenant_id</code>. Partner A token cannot see Partner D records even if the query is crafted to request them.</p>
+          <p><strong>Access recertification:</strong> Quarterly manager review of all Platform C admin portal roles. Any engineer who left the team gets deprovisioned within 24 hours of manager review — not waiting for the quarterly cycle for leavers.</p>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. In DAC vs MAC — which model allows the resource owner to grant access to other users?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">DAC (Discretionary Access Control) — the object owner decides who gets access and can grant/revoke permissions at their discretion. In MAC, the system enforces labels and owners cannot override policy.</span>
+            <div class="quiz-rationale">DAC is "discretionary" because it's at the owner's discretion. Linux file permissions are a classic example — the file owner can chmod to grant others access. MAC removes this owner control — only the system (based on classification labels) determines access. Government systems use MAC because DAC creates too much risk of accidental over-sharing.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. An engineer moves from the Platform C team to the Platform A team but still retains all Platform C production access 6 months later. What security problem is this, and how is it detected?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Privilege creep — accumulation of excess permissions over time without deprovisioning old access. Detected through access recertification: quarterly manager review where the Platform C manager sees a list of people with access and identifies that this engineer no longer belongs.</span>
+            <div class="quiz-rationale">Privilege creep is a natural consequence of organizational change without a formal offboarding process for role changes (Movers — see Lesson 5). Access recertification is the primary detective control. The Platform C manager reviews their access list quarterly, sees the engineer's name, and removes them since they moved teams. For leavers this must be immediate; for movers, it should happen on the day of role change.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. RBAC vs ABAC — which is more flexible, and which is more commonly used in enterprises?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">ABAC is more flexible (can express complex attribute-based policies including time of day, device compliance, location). RBAC is more commonly used in enterprises (simpler to implement and manage).</span>
+            <div class="quiz-rationale">RBAC is the dominant enterprise model because it maps naturally to org charts (roles = job functions). ABAC is more powerful but requires a policy engine and attribute management infrastructure. Modern Zero Trust implementations combine both: RBAC for coarse-grained access, ABAC for fine-grained context-aware decisions (e.g., "even if you have the role, you can't access from an unmanaged device").</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. Platform C's per-lender token validation (Partner A token cannot see Partner D data) — which access control model is this?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">ABAC (Attribute-Based Access Control) — the policy uses an attribute of the token (tenant_id) matched against an attribute of the resource (tenant_id) to make the access decision.</span>
+            <div class="quiz-rationale">This is a classic ABAC rule: if subject.tenant_id != resource.tenant_id, deny. The decision depends on attributes of both the subject (the JWT token) and the resource (the database row), not just the role. This is also an example of content-dependent access control — what the user can see depends on the data content itself.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. An ACL is attached to a file and a capability list is attached to a user. What does each one contain?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">ACL (attached to the object/file): lists which subjects (users/processes) can access it and with what permissions. Capability list (attached to the subject/user): lists which objects the subject can access and with what permissions.</span>
+            <div class="quiz-rationale">Both describe the same access control matrix from different angles. ACL = object perspective (who can read this file?). Capability = subject perspective (what can this user access?). For answering "who has access to file X?" — check the ACL. For answering "what can user Y access?" — check the capability list. On the exam, know which is attached to what.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d5-lesson-02-sso-federation.html" class="nav-btn nav-prev">← Lesson 2: SSO &amp; Federation</a>
+        <a href="d5-lesson-04-pam.html" class="nav-btn" style="background:#0d9488;color:white;">Lesson 4: Privileged Access →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

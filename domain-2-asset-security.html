@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>D2: Asset Security | CISSP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:'Inter',sans-serif}
+.callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#2563eb;color:white}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+  <div class="px-4 py-4 border-b border-slate-700">
+    <div class="flex items-center gap-2 mb-2">
+      <svg class="w-6 h-6 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V7l8-4z"/></svg>
+      <span class="font-bold text-sm">CISSP Wiki</span>
+    </div>
+    <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+    <a href="domain-1-security-risk-management.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D1 Security &amp; Risk Mgmt <span class="ml-auto text-xs text-slate-500">15%</span></a>
+    <a href="domain-2-asset-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-700 text-white font-semibold">D2 Asset Security <span class="ml-auto text-xs text-blue-300">10%</span></a>
+    <a href="domain-3-security-architecture.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D3 Architecture &amp; Eng <span class="ml-auto text-xs text-slate-500">13%</span></a>
+    <a href="domain-4-network-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D4 Network Security <span class="ml-auto text-xs text-slate-500">13%</span></a>
+    <a href="domain-5-iam.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D5 IAM <span class="ml-auto text-xs text-slate-500">13%</span></a>
+    <a href="domain-6-security-assessment.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D6 Assessment &amp; Testing <span class="ml-auto text-xs text-slate-500">12%</span></a>
+    <a href="domain-7-security-operations.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D7 Security Operations <span class="ml-auto text-xs text-slate-500">13%</span></a>
+    <a href="domain-8-software-development.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">D8 Software Dev Security <span class="ml-auto text-xs text-slate-500">11%</span></a>
+  </nav>
+  <div class="px-4 py-3 border-t border-slate-700 text-xs text-slate-500">CISSP Study Guide · 2025</div>
+</aside>
+
+<!-- MAIN -->
+<main class="min-h-screen p-8" style="margin-left:260px">
+<div class="max-w-3xl">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm text-slate-500 mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> › D2: Asset Security
+  </div>
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-xl p-6 mb-6">
+    <div class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 2 · 10% of Exam</div>
+    <h1 class="text-2xl font-bold mb-1">Asset Security · Bảo mật Tài sản</h1>
+    <p class="text-blue-200 text-sm">Domain 2 covers how to classify, handle, and protect information assets throughout their lifecycle. Critical for understanding data governance and privacy compliance.</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <span class="bg-blue-800 bg-opacity-70 text-blue-200 text-xs rounded-full px-3 py-1">5 Lessons</span>
+      <span class="bg-blue-800 bg-opacity-70 text-blue-200 text-xs rounded-full px-3 py-1">~10–12 Exam Questions</span>
+      <span class="bg-blue-800 bg-opacity-70 text-blue-200 text-xs rounded-full px-3 py-1">Decree 13/2023 · DPA 2012 · PCI-DSS</span>
+    </div>
+  </div>
+
+  <!-- Lesson cards grid -->
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 mb-6">
+
+    <!-- Lesson 1 -->
+    <div class="section-card flex flex-col">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex-shrink-0">01</span>
+        <div>
+          <div class="font-bold text-slate-800 text-sm leading-tight">Data Classification &amp; Asset Inventory</div>
+          <div class="text-xs text-slate-500">Phân loại Dữ liệu &amp; Kiểm kê Tài sản</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1 mb-3">
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Classification levels</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">CMDB</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Govt vs Commercial</span>
+      </div>
+      <a href="d2-lesson-01-classification.html" class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">Start Lesson →</a>
+    </div>
+
+    <!-- Lesson 2 -->
+    <div class="section-card flex flex-col">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex-shrink-0">02</span>
+        <div>
+          <div class="font-bold text-slate-800 text-sm leading-tight">Data Ownership Roles</div>
+          <div class="text-xs text-slate-500">Vai trò Sở hữu Dữ liệu</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1 mb-3">
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Owner vs Custodian</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Data Processor</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">DPA agreement</span>
+      </div>
+      <a href="d2-lesson-02-data-roles.html" class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">Start Lesson →</a>
+    </div>
+
+    <!-- Lesson 3 -->
+    <div class="section-card flex flex-col">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex-shrink-0">03</span>
+        <div>
+          <div class="font-bold text-slate-800 text-sm leading-tight">Data Lifecycle &amp; Data States</div>
+          <div class="text-xs text-slate-500">Vòng đời Dữ liệu &amp; Trạng thái Dữ liệu</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1 mb-3">
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">At Rest / In Transit / In Use</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Data minimization</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Lifecycle stages</span>
+      </div>
+      <a href="d2-lesson-03-data-lifecycle.html" class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">Start Lesson →</a>
+    </div>
+
+    <!-- Lesson 4 -->
+    <div class="section-card flex flex-col">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex-shrink-0">04</span>
+        <div>
+          <div class="font-bold text-slate-800 text-sm leading-tight">Destruction, Retention &amp; Legal Hold</div>
+          <div class="text-xs text-slate-500">Tiêu hủy, Lưu giữ Dữ liệu &amp; Lệnh Bảo quản</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1 mb-3">
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">NIST SP 800-88</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Spoliation</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Cryptographic erasure</span>
+      </div>
+      <a href="d2-lesson-04-destruction-retention.html" class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">Start Lesson →</a>
+    </div>
+
+    <!-- Lesson 5 — full width -->
+    <div class="section-card flex flex-col md:col-span-2">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex-shrink-0">05</span>
+        <div>
+          <div class="font-bold text-slate-800 text-sm leading-tight">Privacy Controls, DLP &amp; Compliance</div>
+          <div class="text-xs text-slate-500">Kiểm soát Quyền riêng tư, DLP &amp; Tuân thủ</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1 mb-3">
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Privacy by Design</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Anonymization vs Pseudonymization</span>
+        <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">DLP / DRM</span>
+      </div>
+      <a href="d2-lesson-05-privacy-controls.html" class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800">Start Lesson →</a>
+    </div>
+
+  </div>
+
+  <!-- Study tip callout -->
+  <div class="callout callout-exam">
+    <span class="ct">Study Tip — Domain 2 Exam Strategy</span>
+    Domain 2 is concept-heavy, not technically complex. Focus on: (1) the <strong>Owner vs Custodian distinction</strong> — the single most-tested concept; (2) <strong>classification drives controls</strong> — every control decision traces back to classification; (3) <strong>SSD destruction</strong> — overwriting unreliable, use cryptographic erasure; (4) <strong>legal hold overrides everything</strong> — you cannot delete data once a hold is issued. For FinTech Company X context: map every concept to Platform C/Platform B/Partner C and your regulatory obligations under Decree 13/2023 and DPA 2012.
+  </div>
+
+  <!-- Navigation -->
+  <div class="lesson-nav">
+    <a href="index.html" class="nav-btn nav-prev">← Master Index</a>
+    <a href="d2-lesson-01-classification.html" class="nav-btn nav-next">Start Lesson 01 →</a>
+  </div>
+
+</div>
+</main>
+</body></html>

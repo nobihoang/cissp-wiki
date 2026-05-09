@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D6 L5: Security Audits, SOC 2 &amp; Compliance | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-6-security-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D6: Assessment Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-amber-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D6: Assessment &amp; Testing · 5 Lessons · 12%</p>
+      <ul class="space-y-1">
+        <li><a href="d6-lesson-01-vulnerability-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Vulnerability Assessment</a></li>
+        <li><a href="d6-lesson-02-penetration-testing.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Penetration Testing</a></li>
+        <li><a href="d6-lesson-03-owasp-top10.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 OWASP Top 10</a></li>
+        <li><a href="d6-lesson-04-security-testing.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 SAST, DAST &amp; SCA</a></li>
+        <li><a href="d6-lesson-05-audit-compliance.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#92400e;">05 Audit &amp; SOC 2</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-amber-600">Home</a>
+        <span>›</span>
+        <a href="domain-6-security-assessment.html" class="hover:text-amber-600">Domain 6</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 5: Audit &amp; SOC 2</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#451a03 0%,#92400e 60%,#b45309 100%);">
+        <p class="text-amber-300 text-sm font-semibold mb-1">Domain 6 · Lesson 5 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">Security Audits, SOC 2 &amp; Compliance Testing</h1>
+        <p class="text-amber-200 font-medium">Kiểm toán Bảo mật &amp; SOC 2</p>
+      </div>
+
+      <!-- Audit Types -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Audit Types</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <p class="font-bold text-slate-700 text-sm mb-2">Internal (First-Party)</p>
+            <p class="text-sm text-slate-600">Self-assessment. Lowest trust level. Useful for preparation and gap identification but cannot satisfy external compliance requirements.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <p class="font-bold text-amber-700 text-sm mb-2">External (Third-Party)</p>
+            <p class="text-sm text-slate-600">Independent auditor. Higher trust. Required for SOC 2, PCI-DSS, ISO 27001 certification. Auditor has no financial relationship with the organization.</p>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <p class="font-bold text-red-700 text-sm mb-2">Regulatory (Government Mandate)</p>
+            <p class="text-sm text-slate-600">Government-required. Not optional. Examples: BSP VAPT (Philippines), SBV inspection (Vietnam), PCI-DSS QSA for card payments. Required before go-live.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOC Reports -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">SOC Reports (AICPA)</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Report</th>
+                <th>Focus</th>
+                <th>Audience</th>
+                <th>Coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-slate-700">SOC 1</strong></td>
+                <td>Financial reporting controls (ICFR)</td>
+                <td>Financial auditors</td>
+                <td>Internal Controls over Financial Reporting</td>
+              </tr>
+              <tr>
+                <td><strong class="text-amber-700">SOC 2 Type 1</strong></td>
+                <td>Security/Availability/Integrity/Confidentiality/Privacy controls — design</td>
+                <td>Customers, prospects</td>
+                <td>Controls are designed appropriately <strong>at a point in time</strong> (snapshot)</td>
+              </tr>
+              <tr>
+                <td><strong class="text-green-700">SOC 2 Type 2 ⭐</strong></td>
+                <td>Same Trust Services Criteria — but OPERATING over time</td>
+                <td>Customers, prospects</td>
+                <td>Controls operated effectively over <strong>6–12 months</strong> — gold standard</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">SOC 3</strong></td>
+                <td>Public summary of SOC 2 findings</td>
+                <td>General public</td>
+                <td>Trust seal only — no detailed testing results; used for marketing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-green-50 border border-green-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-green-700">SOC 2 Type 2 = Gold Standard</p>
+          <p class="text-sm text-green-700 mt-1">Type 1 proves controls were designed correctly at one point in time. Type 2 proves they actually worked in practice over 6–12 months. Enterprise customers and regulators require Type 2. Always ask vendors for Type 2.</p>
+        </div>
+      </div>
+
+      <!-- DR Test Types -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">BCP/DR Test Types — Least to Most Disruptive</h2>
+        <div class="space-y-2">
+          <div class="flex gap-4 items-start p-3 bg-green-50 border border-green-200 rounded-lg">
+            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">1</div>
+            <div>
+              <p class="font-bold text-green-700 text-sm">Checklist Review</p>
+              <p class="text-xs text-slate-600 mt-0.5">Review the DR plan on paper. No systems involved. Confirms plan exists and is complete. Zero disruption.</p>
+            </div>
+            <span class="ml-auto flex-shrink-0 bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full">No disruption</span>
+          </div>
+          <div class="flex gap-4 items-start p-3 bg-green-50 border border-green-200 rounded-lg">
+            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">2</div>
+            <div>
+              <p class="font-bold text-green-700 text-sm">Tabletop Exercise</p>
+              <p class="text-xs text-slate-600 mt-0.5">Discussion-based scenario walkthrough with managers and key staff. No systems activated. Teams discuss what they would do step by step. Cheapest and least disruptive real test.</p>
+            </div>
+            <span class="ml-auto flex-shrink-0 bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full">None</span>
+          </div>
+          <div class="flex gap-4 items-start p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-yellow-600 text-white text-xs font-bold flex items-center justify-center">3</div>
+            <div>
+              <p class="font-bold text-yellow-700 text-sm">Simulation</p>
+              <p class="text-xs text-slate-600 mt-0.5">Formal practice walkthrough — more structured than tabletop but still no actual failover. Teams simulate activating the plan without touching production systems.</p>
+            </div>
+            <span class="ml-auto flex-shrink-0 bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded-full">Low</span>
+          </div>
+          <div class="flex gap-4 items-start p-3 bg-orange-50 border border-orange-200 rounded-lg">
+            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-orange-600 text-white text-xs font-bold flex items-center justify-center">4</div>
+            <div>
+              <p class="font-bold text-orange-700 text-sm">Parallel Test</p>
+              <p class="text-xs text-slate-600 mt-0.5">Recovery systems are activated while production continues running simultaneously. Both operate in parallel. Validates recovery capability without risking production. No user-visible disruption.</p>
+            </div>
+            <span class="ml-auto flex-shrink-0 bg-orange-100 text-orange-700 text-xs font-semibold px-2 py-0.5 rounded-full">Medium</span>
+          </div>
+          <div class="flex gap-4 items-start p-3 bg-red-50 border border-red-200 rounded-lg">
+            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">5</div>
+            <div>
+              <p class="font-bold text-red-700 text-sm">Full Interruption Test</p>
+              <p class="text-xs text-slate-600 mt-0.5">Production is ACTUALLY failed over to recovery systems. Most realistic proof of RTO/RPO. Production goes down for the duration. Requires executive approval and change management. Use rarely and with careful planning.</p>
+            </div>
+            <span class="ml-auto flex-shrink-0 bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded-full">High</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MTTD / MTTR -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Security Metrics — MTTD &amp; MTTR</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <p class="font-bold text-amber-700 text-sm mb-1">MTTD — Mean Time to Detect</p>
+            <p class="text-sm text-slate-600">Time from incident start to when the security team first detects it. Measures quality of monitoring and alerting. <strong>Lower = better visibility.</strong></p>
+            <p class="text-xs text-slate-500 mt-2">If attack starts at 14:00 and alert fires at 14:23 → MTTD = 23 minutes</p>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-lg p-4">
+            <p class="font-bold text-teal-700 text-sm mb-1">MTTR — Mean Time to Recover</p>
+            <p class="text-sm text-slate-600">Time from detection to full system recovery/service restoration. Measures response process and tooling effectiveness. <strong>Lower = better response.</strong></p>
+            <p class="text-xs text-slate-500 mt-2">If detected at 14:23 and recovered at 15:45 → MTTR = 82 minutes</p>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-slate-700 mb-1">Continuous Monitoring (NIST SP 800-137)</p>
+          <p class="text-sm text-slate-600">Ongoing automated assessment of security controls — not just periodic audits. Automated scanning, log analysis, alert thresholds, drift detection. Reduces MTTD by catching issues before an attacker can cause significant damage.</p>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SOC 1</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SOC 2 Type 1</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SOC 2 Type 2</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SOC 3</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Trust Services Criteria</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Tabletop Exercise</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Parallel Test</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Full Interruption Test</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MTTD</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MTTR</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Continuous Monitoring</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">BSP VAPT</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>SOC 2 Type 2 &gt; Type 1 — Type 2 proves controls operated effectively over 6–12 months. Type 1 is a point-in-time design review only.</li>
+          <li>Tabletop exercise = cheapest and least disruptive DR test — discussion only, no systems activated.</li>
+          <li>Full interruption test = most realistic DR test but causes actual production downtime — use with caution and executive approval.</li>
+          <li>MTTD = time from incident START to detection (lower = better monitoring). MTTR = time from detection to recovery (lower = better response).</li>
+          <li>BSP VAPT = regulatory audit — not optional, required before go-live for new financial products in the Philippines.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — FinTech Company X Vendor SOC 2 &amp; Monitoring</span>
+        <div class="text-sm space-y-2">
+          <p><strong>Vendor SOC 2 requirement:</strong> Require SOC 2 Type 2 from all Tier 1 processors annually — eKYC Vendor, AML Vendor, Card Processor, eSign Vendor. SOC 2 Type 1 from a vendor is acceptable for initial onboarding but require Type 2 within 12 months. Vendor without any SOC 2 = higher due diligence required (detailed questionnaire + right-to-audit clause in contract).</p>
+          <p><strong>Platform C SOC 2 target:</strong> SOC 2 Type 2 certification by 2027 — requires 6+ months of evidence gathering from when controls are documented and operating. Start now: document all controls (Vault rotation, ArgoCD SoD, access recertification) so the observation period begins.</p>
+          <p><strong>MTTD targets:</strong> P1 incidents: alert within 15 minutes from event. Configure Datadog: "If auth_failure_rate &gt; 50/min for any endpoint → PagerDuty P1 alert within 60 seconds." Kafka consumer lag &gt; 10,000 messages → P2 alert. Error rate &gt; 5% on any Platform C service → P1 alert.</p>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. A SaaS vendor presents a SOC 2 Type 1 report from 3 months ago. Your CISO asks why you're requesting a SOC 2 Type 2. What is your answer?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">SOC 2 Type 2 proves that controls operated effectively over 6–12 months. Type 1 only proves controls were designed appropriately at a single point in time — it doesn't tell us whether they worked in practice. A vendor can design perfect controls and then fail to enforce them. Type 2 is the evidence that controls actually ran.</span>
+            <div class="quiz-rationale">Type 1 = "Our controls look good on paper as of [date]." Type 2 = "Our controls actually worked for the past year." From a vendor risk perspective, Type 2 is significantly more valuable. It proves consistent operation — not just good design. For Tier 1 vendors (eKYC Vendor, Card Processor) who process our customer data or financial transactions, Type 2 is the minimum acceptable standard. Type 1 is acceptable for low-risk or new vendor relationships while Type 2 is being prepared.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. Which DR test type requires actually failing over production systems, and what risk does this carry?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Full interruption test — production is actually failed over to recovery systems. The risk: if the recovery systems fail or the failover process has issues, real users experience downtime. This is the most realistic DR test but carries the highest disruption risk. It requires executive approval, change management, and is usually done during a maintenance window.</span>
+            <div class="quiz-rationale">The full interruption test is the only way to truly validate RTO (Recovery Time Objective) and RPO (Recovery Point Objective) numbers — because you actually measure how long failover takes and how much data was lost. Parallel test runs recovery alongside production (safer — production keeps running). Full interruption cuts over production — no safety net. Use it only when you have high confidence in your DR plan (after successful parallel tests) or when the business truly needs to prove RTO/RPO compliance to a regulator.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. An incident begins at 10:00 AM. The Datadog alert fires at 10:08. The team restores service at 10:52. What are the MTTD and MTTR?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">MTTD = 8 minutes (10:00 incident start to 10:08 detection). MTTR = 44 minutes (10:08 detection to 10:52 service restored).</span>
+            <div class="quiz-rationale">MTTD = from when the incident actually started (not when we noticed) to when we detected it. 8 minutes is quite good for MTTD — it means Datadog alerting is catching issues quickly. MTTR = from detection (when we knew about it) to full recovery. 44 minutes MTTR for a P1 is acceptable but could be improved. Common MTTR targets: P1 = &lt;30 minutes to service restoration, &lt;2 hours to root cause documented. Common exam trap: MTTR is sometimes called "Mean Time to Repair" or "Mean Time to Resolution" — same metric, different names.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. The Philippines BSP requires VAPT before launching a new lending product via Partner E. Is this a first-party, third-party, or regulatory audit?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Regulatory audit — it is mandated by the Bangko Sentral ng Pilipinas (BSP), the Philippine financial regulator. It is not optional. BSP requires external (third-party) pen testing — an internal VA/pen test does not satisfy the BSP requirement. Failure to complete it before go-live is a regulatory violation.</span>
+            <div class="quiz-rationale">BSP Circular 982 (and subsequent guidance) requires regulated financial institutions and their technology partners to conduct regular VAPT, with external assessment before major new product launches. This is a compliance obligation, not a best practice choice. The penalty for non-compliance includes delays in product approval, fines, and potential regulatory sanctions. BSP also requires closure evidence — the pen test report plus confirmation that findings were remediated.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. During a tabletop exercise for Platform C production failure, the CTO asks: "What are we NOT doing during a tabletop that we'd do in a real incident?" What is the correct answer?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">In a tabletop, NO systems are activated — there is no actual failover, no real traffic switching, no database backup restore, no actual incident communication sent to customers. The team only discusses what they would do. System interactions, actual tool execution, and real-world delays are not tested.</span>
+            <div class="quiz-rationale">Tabletop = verbal walk-through of the plan. It reveals gaps in the plan itself (who is responsible for step X? what happens if person Y is unavailable?) but doesn't test execution capability. A team can perfectly describe the failover process in a tabletop but discover in a parallel test that the actual failover script hasn't been updated in 18 months and fails. The tabletop is the starting point — it validates planning. Parallel and full interruption tests validate execution.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d6-lesson-04-security-testing.html" class="nav-btn nav-prev">← Lesson 4: SAST, DAST &amp; SCA</a>
+        <a href="domain-7-security-operations.html" class="nav-btn" style="background:#ea580c;color:white;">Domain 7: Security Operations →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

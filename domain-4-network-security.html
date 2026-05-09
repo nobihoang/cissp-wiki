@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Domain 4: Communication and Network Security | CISSP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-4xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> › Domain 4: Communication and Network Security
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-8 mb-8">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-2">CISSP · Domain 4</div>
+        <h1 class="text-3xl font-bold mb-2">Communication and Network Security</h1>
+        <p class="text-sky-200 text-base mb-4">Bảo mật Truyền thông &amp; Mạng · 13% of CISSP Exam</p>
+        <div class="flex gap-4 flex-wrap">
+          <span class="bg-sky-800 text-sky-200 text-xs font-semibold px-3 py-1 rounded-full">6 Lessons</span>
+          <span class="bg-cyan-700 text-cyan-100 text-xs font-semibold px-3 py-1 rounded-full">~19–23 Exam Questions</span>
+          <span class="bg-sky-800 text-sky-200 text-xs font-semibold px-3 py-1 rounded-full">High Technical Depth</span>
+        </div>
+      </div>
+
+      <div class="section-card mb-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">About This Domain</h2>
+        <p class="text-slate-600 leading-relaxed mb-3">
+          Domain 4 covers the protocols, architectures, and controls that protect data in transit. Master OSI model attacks, firewall types, VPN modes, and wireless security standards.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          This domain rewards systematic thinking: map every attack to a specific OSI layer, know which control operates at which layer, and understand the trade-offs between inspection depth and performance. Highly technical — expect questions on IPSec modes, TLS versions, and wireless protocol weaknesses.
+        </p>
+      </div>
+
+      <div class="callout-exam mb-6">
+        <span class="ct">Exam Weight</span>
+        Domain 4 accounts for approximately <strong>19–23 questions</strong> on the CISSP exam (13% of 150–175 questions). Firewall types, IPSec AH vs ESP, VPN modes (tunnel vs transport), wireless standards (WPA2 vs WPA3), and network attack mitigations are the highest-frequency topics. Strong technical domain — know the "why" behind every control.
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-800 mb-4">6 Lessons in This Domain</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2 py-1 rounded">01</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">OSI Model &amp; Network Security Fundamentals</div>
+              <div class="text-slate-500 text-xs">Mô hình OSI &amp; Bảo mật Mạng</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Full 7-layer OSI attack surface mapping</li>
+            <li>• ARP poisoning, SYN flood, SSL stripping</li>
+            <li>• WAF at L7, stateful firewall at L4</li>
+          </ul>
+          <a href="d4-lesson-01-osi-model.html" class="inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2 py-1 rounded">02</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Firewalls, IDS/IPS &amp; Network Security Devices</div>
+              <div class="text-slate-500 text-xs">Tường lửa, IDS/IPS &amp; Thiết bị Bảo mật</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Packet filter → Stateful → NGFW → WAF</li>
+            <li>• IDS (passive) vs IPS (active inline)</li>
+            <li>• DMZ architecture, honeypots, NAC/802.1X</li>
+          </ul>
+          <a href="d4-lesson-02-network-devices.html" class="inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2 py-1 rounded">03</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">VPN, TLS &amp; Encrypted Channels</div>
+              <div class="text-slate-500 text-xs">VPN, TLS &amp; Kênh Mã hóa</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• IPSec: AH vs ESP, tunnel vs transport mode</li>
+            <li>• TLS 1.3: mandatory PFS via ECDHE</li>
+            <li>• mTLS, HSTS, split tunneling risks</li>
+          </ul>
+          <a href="d4-lesson-03-vpn-tls.html" class="inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2 py-1 rounded">04</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Wireless Security (WPA3, 802.1X)</div>
+              <div class="text-slate-500 text-xs">Bảo mật Mạng Không dây</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• WEP (broken) → WPA → WPA2 → WPA3</li>
+            <li>• SAE vs PSK: defeat offline dictionary attacks</li>
+            <li>• 802.1X NAC: EAP-TLS vs PEAP</li>
+          </ul>
+          <a href="d4-lesson-04-wireless.html" class="inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2 py-1 rounded">05</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Email Security: SPF, DKIM, DMARC &amp; DNS</div>
+              <div class="text-slate-500 text-xs">Bảo mật Email &amp; DNS</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• SPF + DKIM + DMARC together defeat spoofing</li>
+            <li>• DNSSEC (integrity) vs DoH/DoT (privacy)</li>
+            <li>• S/MIME: encrypt with public, sign with private</li>
+          </ul>
+          <a href="d4-lesson-05-email-dns.html" class="inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2 py-1 rounded">06</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Network Attacks &amp; Mitigations</div>
+              <div class="text-slate-500 text-xs">Tấn công Mạng &amp; Biện pháp Phòng chống</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• SYN flood, ARP poisoning, VLAN hopping</li>
+            <li>• DDoS volumetric vs application layer</li>
+            <li>• BGP hijacking, RPKI, BCP38, Pass the Hash</li>
+          </ul>
+          <a href="d4-lesson-06-network-attacks.html" class="inline-flex items-center gap-1 text-sky-600 text-xs font-semibold hover:text-sky-800">Start Lesson →</a>
+        </div>
+
+      </div>
+
+      <div class="section-card" style="background:#f0f9ff;border-color:#bae6fd">
+        <h2 class="text-lg font-bold text-sky-800 mb-2">Domain 4 Full Quiz</h2>
+        <p class="text-sky-700 text-sm mb-3">Complete all 6 lessons before attempting the full domain quiz. The quiz covers all concepts across all lessons with 20 mixed questions at exam difficulty.</p>
+        <span class="inline-block bg-sky-200 text-sky-700 text-xs font-semibold px-3 py-1 rounded-full">Coming Soon — Complete all lessons first</span>
+      </div>
+
+      <div class="flex justify-between mt-8 pt-4 border-t border-slate-200">
+        <a href="index.html" class="nav-btn nav-prev">← Master Index</a>
+        <a href="d4-lesson-01-osi-model.html" class="nav-btn nav-next">Start Lesson 01: OSI Model →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

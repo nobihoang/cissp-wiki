@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Here — CISSP Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f1f5f9;color:#1e293b;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:#0f172a;overflow-y:auto;z-index:100;padding:1.25rem 0}
+.sidebar-logo{padding:.5rem 1.25rem 1rem;font-size:1rem;font-weight:700;color:white;border-bottom:1px solid #1e293b;margin-bottom:.5rem}
+.sidebar a{display:block;padding:.55rem 1.25rem;color:#94a3b8;font-size:.825rem;font-weight:500;border-radius:0;transition:background .15s,color .15s}
+.sidebar a:hover{background:#1e293b;color:#e2e8f0}
+.sidebar a.active{background:#4338ca;color:white}
+.sidebar-divider{border:none;border-top:1px solid #1e293b;margin:.6rem 0}
+.sidebar-section{padding:.35rem 1.25rem;font-size:.7rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
+.main{margin-left:260px;padding:2rem 2rem 3rem;max-width:calc(260px + 56rem)}
+.main-inner{max-width:56rem}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#312e81 100%);color:white;border-radius:1rem;padding:2.5rem 2rem;margin-bottom:1.75rem}
+.hero h1{font-size:1.6rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+.hero .subtitle{color:#c7d2fe;font-size:.925rem;margin-bottom:1.5rem;line-height:1.6}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.stat{text-align:center}
+.stat-num{font-size:1.5rem;font-weight:700;color:#a5b4fc}
+.stat-label{font-size:.75rem;color:#c7d2fe}
+.hero-key{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:.6rem;padding:1rem 1.25rem;font-size:.875rem;color:#e0e7ff;line-height:1.6}
+.section-title{font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:1rem}
+.card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.week-row{border-left:4px solid;padding:.75rem 1rem;border-radius:0 .5rem .5rem 0;margin:.5rem 0;background:#f8fafc}
+.week-row strong{display:block;font-size:.875rem;font-weight:600;margin-bottom:.2rem}
+.week-row span{font-size:.8rem;color:#475569}
+.tip-box{border-left:4px solid #8b5cf6;background:#f5f3ff;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0;font-size:.875rem;line-height:1.6}
+.warn-box{border-left:4px solid #ef4444;background:#fef2f2;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0;font-size:.875rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.step-list{list-style:none;counter-reset:steps}
+.step-list li{counter-increment:steps;display:flex;gap:1rem;padding:.75rem 0;border-bottom:1px solid #f1f5f9;font-size:.875rem;line-height:1.6}
+.step-list li:last-child{border-bottom:none}
+.step-list li::before{content:counter(steps);min-width:1.75rem;height:1.75rem;background:#4338ca;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+.technique-list{list-style:none;counter-reset:techs}
+.technique-list li{counter-increment:techs;padding:.9rem 0;border-bottom:1px solid #f1f5f9;font-size:.875rem;line-height:1.7;display:flex;gap:1rem}
+.technique-list li:last-child{border-bottom:none}
+.technique-list li::before{content:counter(techs);min-width:1.75rem;height:1.75rem;background:#0f172a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:.15rem}
+.footer-cta{background:linear-gradient(135deg,#4338ca,#7c3aed);color:white;border-radius:.75rem;padding:1.75rem;text-align:center;margin-top:1.5rem}
+.footer-cta p{color:#c7d2fe;margin-bottom:.75rem;font-size:.925rem}
+.footer-cta a{display:inline-block;background:white;color:#4338ca;font-weight:700;padding:.65rem 1.5rem;border-radius:.5rem;font-size:.9rem;transition:opacity .15s}
+.footer-cta a:hover{opacity:.9}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <a href="index.html" class="sidebar-logo" style="text-decoration:none;display:block">CISSP Study Wiki</a>
+  <a href="index.html">🏠 Master Index</a>
+  <a href="start-here.html" class="active">🚀 Start Here</a>
+  <a href="cissp-mindset.html">🧠 ISC2 Mindset</a>
+  <a href="exam-tips.html">⚡ Exam Tips</a>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">8 Domains</div>
+  <a href="domain-1-security-risk-management.html">D1 · Security &amp; Risk Mgmt</a>
+  <a href="domain-2-asset-security.html">D2 · Asset Security</a>
+  <a href="domain-3-security-architecture.html">D3 · Security Architecture</a>
+  <a href="domain-4-network-security.html">D4 · Network Security</a>
+  <a href="domain-5-iam.html">D5 · Identity &amp; Access Mgmt</a>
+  <a href="domain-6-security-assessment.html">D6 · Security Assessment</a>
+  <a href="domain-7-security-operations.html">D7 · Security Operations</a>
+  <a href="domain-8-software-dev-security.html">D8 · Software Dev Security</a>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">Domain Quizzes</div>
+  <a href="quiz-d1-security-risk.html">Quiz · D1 Security &amp; Risk</a>
+  <a href="quiz-d2-asset-security.html">Quiz · D2 Asset Security</a>
+  <a href="quiz-d3-architecture.html">Quiz · D3 Architecture</a>
+  <a href="quiz-d4-network.html">Quiz · D4 Network</a>
+  <a href="quiz-d5-iam.html">Quiz · D5 IAM</a>
+  <a href="quiz-d6-assessment.html">Quiz · D6 Assessment</a>
+  <a href="quiz-d7-operations.html">Quiz · D7 Operations</a>
+  <a href="quiz-d8-software.html">Quiz · D8 Software</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+<div class="main-inner">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🚀 Bắt đầu Hành trình CISSP<br><span style="color:#a5b4fc">Start Your CISSP Journey</span></h1>
+    <p class="subtitle">Hướng dẫn toàn diện để vượt qua kỳ thi CISSP · A complete guide to passing the CISSP exam</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Domains</div></div>
+      <div class="stat"><div class="stat-num">48</div><div class="stat-label">Lessons</div></div>
+      <div class="stat"><div class="stat-num">800+</div><div class="stat-label">Quiz Questions</div></div>
+      <div class="stat"><div class="stat-num">8-Week</div><div class="stat-label">Study Plan</div></div>
+    </div>
+    <div class="hero-key">
+      <strong>Key Message:</strong> CISSP kiểm tra <strong>TƯ DUY QUẢN LÝ</strong>, không phải kiến thức kỹ thuật.<br>
+      CISSP tests <strong>MANAGEMENT JUDGMENT</strong>, not technical knowledge.
+    </div>
+  </div>
+
+  <!-- SECTION 1: Exam Overview -->
+  <div class="card">
+    <div class="section-title">1 · Tổng quan kỳ thi / Exam Overview</div>
+    <table>
+      <tr><th>Thông tin / Item</th><th>Chi tiết / Detail</th></tr>
+      <tr><td>Format</td><td>CAT (Computerized Adaptive Testing)</td></tr>
+      <tr><td>Questions / Câu hỏi</td><td>125–150 questions</td></tr>
+      <tr><td>Time / Thời gian</td><td>3 hours</td></tr>
+      <tr><td>Passing Score / Điểm đậu</td><td>700 / 1000</td></tr>
+      <tr><td>Experience / Kinh nghiệm</td><td>5 years in 2+ domains (or 4 yr + CS degree)</td></tr>
+      <tr><td>Pass Rate / Tỷ lệ đậu</td><td>~20% first attempt</td></tr>
+    </table>
+    <div class="tip-box">
+      <strong>Key Insight:</strong> CISSP không có "đáp án đúng" — chỉ có "đáp án <em>TỐT NHẤT</em>". Câu hỏi thường có 4 đáp án đều đúng về kỹ thuật, nhưng chỉ 1 đúng theo góc nhìn của CISO.<br><br>
+      CISSP has no "correct answer" — only the "<em>BEST</em> answer". Questions often have 4 technically correct options, but only 1 is right from a CISO perspective.
+    </div>
+  </div>
+
+  <!-- SECTION 2: Three Core Books -->
+  <div class="card">
+    <div class="section-title">2 · Ba Cuốn Sách Trọng Tâm / The Three Core Books</div>
+    <table>
+      <tr><th>Sách / Book</th><th>Vai trò / Role</th><th>Cách sử dụng / How to Use</th></tr>
+      <tr>
+        <td><strong>ISC2 Official Study Guide (OSG)</strong><br><span style="color:#64748b;font-size:.8rem">10th Edition 2024</span></td>
+        <td><span style="background:#dcfce7;color:#166534;padding:.2rem .5rem;border-radius:.3rem;font-size:.75rem;font-weight:600">PRIMARY — 90% exam content</span></td>
+        <td>Đọc 1 chương/ngày → quiz → wiki review</td>
+      </tr>
+      <tr>
+        <td><strong>Eleventh Hour CISSP Study Guide</strong></td>
+        <td><span style="background:#dbeafe;color:#1e40af;padding:.2rem .5rem;border-radius:.3rem;font-size:.75rem;font-weight:600">QUICK REVIEW — condensed notes</span></td>
+        <td>Đọc AFTER OSG. Tuần cuối trước thi.</td>
+      </tr>
+      <tr>
+        <td><strong>Official (ISC)2 CISSP CBK Reference</strong></td>
+        <td><span style="background:#f3e8ff;color:#7e22ce;padding:.2rem .5rem;border-radius:.3rem;font-size:.75rem;font-weight:600">AUTHORITATIVE deep dive</span></td>
+        <td>Tham khảo khi OSG chưa đủ rõ. Không đọc toàn bộ.</td>
+      </tr>
+    </table>
+    <div class="warn-box">
+      <strong>Warning:</strong> Đừng chỉ đọc — <strong>LUYỆN ĐỀ là quan trọng nhất</strong>. Mục tiêu: 430–500+ câu thực hành trước khi thi.<br>
+      Don't just read — <strong>PRACTICE QUESTIONS are most important</strong>. Goal: 430–500+ practice questions before exam.
+    </div>
+  </div>
+
+  <!-- SECTION 3: 8-Week Plan -->
+  <div class="card">
+    <div class="section-title">3 · Lộ trình 8 Tuần / 8-Week Study Plan</div>
+
+    <div class="week-row" style="border-color:#4338ca">
+      <strong>Week 1 · D1 Security &amp; Risk Management (15%)</strong>
+      <span>10 lessons + Quiz D1 · Focus: CIA Triad, SLE/ALE formulas, BCP metrics (RTO/RPO/MTD)</span>
+    </div>
+    <div class="week-row" style="border-color:#2563eb">
+      <strong>Week 2 · D2 Asset Security (10%) + D3 Architecture (13%)</strong>
+      <span>11 lessons + Quiz D2 + D3 · Focus: Data roles, AES/RSA/HMAC, BLP/Biba security models</span>
+    </div>
+    <div class="week-row" style="border-color:#7c3aed">
+      <strong>Week 2 (cont.) · D3 Security Architecture &amp; Engineering (13%)</strong>
+      <span>Cryptography deep dive + security models · Focus: Kerckhoffs's principles, PKI, Common Criteria</span>
+    </div>
+    <div class="week-row" style="border-color:#0284c7">
+      <strong>Week 3 · D4 Network Security (13%)</strong>
+      <span>6 lessons + Quiz D4 · Focus: OSI attacks, IPSec transport vs tunnel, TLS 1.3, WPA3</span>
+    </div>
+    <div class="week-row" style="border-color:#0d9488">
+      <strong>Week 4 · D5 Identity &amp; Access Management (13%)</strong>
+      <span>5 lessons + Quiz D5 · Focus: DAC/MAC/RBAC/ABAC, OAuth vs OIDC, biometrics FAR/FRR/CER</span>
+    </div>
+    <div class="week-row" style="border-color:#d97706">
+      <strong>Week 5 · D6 Security Assessment &amp; Testing (12%)</strong>
+      <span>5 lessons + Quiz D6 · Focus: Pen test phases, OWASP Top 10 2021, SOC 2 Type 1 vs Type 2</span>
+    </div>
+    <div class="week-row" style="border-color:#ea580c">
+      <strong>Week 6 · D7 Security Operations (13%)</strong>
+      <span>6 lessons + Quiz D7 · Focus: NIST IR 4 phases, order of volatility, RTO/RPO, BCP vs DRP</span>
+    </div>
+    <div class="week-row" style="border-color:#e11d48">
+      <strong>Week 7 · D8 Software Development Security (11%)</strong>
+      <span>5 lessons + Quiz D8 · Focus: SDLC security gates, STRIDE threat model, DevSecOps pipeline</span>
+    </div>
+    <div class="week-row" style="border-color:#059669">
+      <strong>Week 8 · FINAL REVIEW</strong>
+      <span>Read Eleventh Hour cover-to-cover · Redo all 8 domain quizzes (focus wrong answers) · Read cissp-mindset.html + exam-tips.html · Day 7: REST — no studying</span>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Study Techniques -->
+  <div class="card">
+    <div class="section-title">4 · Phương pháp học / Study Techniques</div>
+    <ul class="technique-list">
+      <li>
+        <div>
+          <strong>Luyện đề trước, lý thuyết sau (Questions First)</strong><br>
+          Đọc lesson → làm quiz ngay → quay lại lý thuyết để fill gaps. Hiệu quả hơn 3× so với đọc lại.<br>
+          Read lesson → do quiz immediately → return to theory to fill gaps. 3× more effective than re-reading.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Active Recall</strong><br>
+          Sau mỗi lesson, đóng trang và viết ra mọi thứ nhớ được. Kiểm tra lại. Không highlight/gạch chân — kém hiệu quả.<br>
+          After each lesson, close the page and write everything you remember. Check back. Don't highlight — it's ineffective.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Spaced Repetition</strong><br>
+          Ôn lại ngày 1 → 3 → 7 → 14 → 30. Dùng quiz pages để spaced review theo lịch.<br>
+          Review on Day 1 → 3 → 7 → 14 → 30. Use quiz pages for scheduled spaced review.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Error Log (Nhật ký Sai)</strong><br>
+          Ghi chép MỌI câu sai và lý do tại sao chọn sai. Patterns sẽ xuất hiện — thường 5–10 loại lỗi lặp lại.<br>
+          Log EVERY wrong answer and why you chose it. Patterns will emerge — usually 5–10 recurring mistake types.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Managerial Mindset First</strong><br>
+          Đọc <a href="cissp-mindset.html" style="color:#4338ca;font-weight:600">cissp-mindset.html</a> TRƯỚC khi bắt đầu luyện đề. CISSP không test "bạn làm gì" mà test "bạn quyết định gì với tư cách manager."<br>
+          Read cissp-mindset.html BEFORE starting practice questions. CISSP doesn't test "what you do" but "what you decide as a manager."
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5: How to Use This Wiki -->
+  <div class="card">
+    <div class="section-title">5 · Cách dùng Wiki này / How to Use This Wiki</div>
+    <p style="font-size:.875rem;color:#475569;margin-bottom:1rem">Daily study flow — quy trình học hàng ngày:</p>
+    <ol class="step-list">
+      <li>Đọc lesson page (1 concept, ~15–20 phút) / Read lesson page (1 concept, ~15–20 min)</li>
+      <li>Làm 5 quiz questions trong lesson (built-in) / Do 5 embedded quiz questions in the lesson</li>
+      <li>Xem Work Application → áp dụng ngay vào dự án thực tế / Apply to real work projects immediately</li>
+      <li>Cuối domain: làm Domain Quiz (100 câu) / End of domain: do Domain Quiz (100 questions)</li>
+      <li>Tuần cuối: đọc Quick Review (Eleventh Hour style) / Final week: read Quick Review pages</li>
+    </ol>
+    <div class="tip-box" style="margin-top:1.25rem">
+      <strong>Pro tip:</strong> Mỗi lesson page có "Work Application" section — kết nối kiến thức CISSP với công việc thực tế tại FinTech Company X. Đây là cách nhớ lâu nhất.<br>
+      Each lesson has a "Work Application" section — connecting CISSP concepts to real work at FinTech Company X. This is the most durable way to remember.
+    </div>
+  </div>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <p>Hành trình 1000 dặm bắt đầu từ bước đầu tiên.<br>A journey of 1000 miles begins with a single step.</p>
+    <a href="domain-1-security-risk-management.html">Bắt đầu với D1: Security &amp; Risk Management →</a>
+  </div>
+
+</div>
+</main>
+
+</body>
+</html>

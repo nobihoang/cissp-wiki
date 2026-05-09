@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D7 L8: Patch &amp; Vulnerability Management | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D7: Security Operations</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 9 Lessons</p>
+      <ul class="space-y-1">
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">06 Physical &amp; Environmental</a></li>
+        <li><a href="d7-lesson-07-malware.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">07 Malware &amp; Threats</a></li>
+        <li><a href="d7-lesson-08-patch-mgmt.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">08 Patch &amp; Vulnerability Mgmt</a></li>
+        <li><a href="d7-lesson-09-personnel-safety.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">09 Personnel Safety</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <a href="domain-7-security-operations.html" class="hover:text-orange-600">Domain 7</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 8: Patch &amp; Vulnerability Management</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 · Lesson 8 of 9</p>
+        <h1 class="text-2xl font-extrabold mb-1">Patch &amp; Vulnerability Management</h1>
+        <p class="text-orange-200 font-medium">Quản lý Bản vá &amp; Lỗ hổng Bảo mật</p>
+      </div>
+
+      <!-- 1A: Patch Management as a Distinct Process -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1A. Patch Management as a Distinct Process</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="font-bold text-amber-700 text-sm mb-2">Change Management</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>Governance and approval process for ALL changes</li>
+              <li>Covers code deployments, config changes, infrastructure updates</li>
+              <li>Focus: risk assessment, approval, scheduling, rollback</li>
+              <li>Operates on business-defined change windows</li>
+            </ul>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="font-bold text-red-700 text-sm mb-2">Patch Management</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>OPERATIONAL security process with its own lifecycle</li>
+              <li>Driven by vulnerability severity and exploit availability</li>
+              <li>Has urgency-based SLAs that can override change windows</li>
+              <li>All patches go through change management, but patch management has stricter timelines</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-slate-700">Key Distinction</p>
+          <p class="text-xs text-slate-600 mt-1">Patch management is SEPARATE from change management. They overlap — all patches must go through change management — but patch management has its own urgency-driven SLAs that can override normal change windows for Critical vulnerabilities.</p>
+        </div>
+      </div>
+
+      <!-- 1B: Patch Management Lifecycle -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1B. Patch Management Lifecycle (7 Steps)</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Inventory</strong></td>
+                <td>Know all software/OS versions across all systems (CMDB, asset scan). You cannot patch what you don't know exists.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Identify</strong></td>
+                <td>Receive vulnerability/patch notifications: vendor bulletins, CVE feeds, Dependabot, govulncheck, Snyk, NVD alerts.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Assess</strong></td>
+                <td>Evaluate risk: CVSS score × internet-facing? × exploitability? × business impact on the specific system.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Prioritize</strong></td>
+                <td>Assign SLA by severity: Critical 24–48h, High 7 days, Medium 30 days, Low 90 days.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Test</strong></td>
+                <td>Apply to dev → staging → production. Test for compatibility and regressions before production rollout.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Deploy</strong></td>
+                <td>Deploy via automated tools: SCCM, Ansible, Puppet, ArgoCD for containers. Automate for consistency and speed.</td>
+              </tr>
+              <tr>
+                <td><strong>7. Verify</strong></td>
+                <td>Re-scan to confirm patch applied; update CMDB; close ticket. Verification is mandatory — do not assume the patch worked.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1C: Patch SLAs by Severity -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1C. Patch SLAs by Severity</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>CVSS Score</th>
+                <th>Severity</th>
+                <th>SLA</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#fef2f2;">
+                <td><strong class="text-red-700">9.0–10.0</strong></td>
+                <td><strong class="text-red-700">Critical</strong></td>
+                <td><strong class="text-red-700">24–48 hours</strong></td>
+                <td>Log4Shell (CVSS 10.0) — patch IMMEDIATELY, override change freeze</td>
+              </tr>
+              <tr>
+                <td><strong class="text-orange-700">7.0–8.9</strong></td>
+                <td><strong class="text-orange-700">High</strong></td>
+                <td><strong class="text-orange-700">7 days</strong></td>
+                <td>Remote code execution vulnerabilities, critical auth bypasses</td>
+              </tr>
+              <tr>
+                <td><strong class="text-amber-700">4.0–6.9</strong></td>
+                <td><strong class="text-amber-700">Medium</strong></td>
+                <td><strong class="text-amber-700">30 days</strong></td>
+                <td>Privilege escalation, information disclosure (requires authentication)</td>
+              </tr>
+              <tr>
+                <td><strong class="text-green-700">0.1–3.9</strong></td>
+                <td><strong class="text-green-700">Low</strong></td>
+                <td><strong class="text-green-700">90 days</strong></td>
+                <td>Minor information leakage, edge-case denial of service</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-red-700">Log4Shell as the Canonical Example</p>
+          <p class="text-xs text-red-700 mt-1">CVE-2021-44228 — CVSS 10.0 (maximum). Remote code execution via JNDI lookup in log messages. Affected virtually every Java application using Log4j 2. Discovered Friday, December 9, 2021 — organizations worldwide patched over the weekend regardless of change windows. This is the model for emergency patch response.</p>
+        </div>
+      </div>
+
+      <!-- 1D: Zero-Day Handling -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1D. Zero-Day Handling</h2>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4">
+          <p class="text-sm font-bold text-slate-700 mb-1">What is a Zero-Day?</p>
+          <p class="text-xs text-slate-600">A zero-day vulnerability is one for which no vendor patch exists yet. The term "zero-day" refers to having zero days to prepare — the exploit is already active in the wild before the vendor can issue a fix.</p>
+        </div>
+        <p class="text-sm font-semibold text-slate-700 mb-2">Compensating Controls When No Patch Exists:</p>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-blue-700 mb-1">1. Virtual Patching</p>
+            <p class="text-xs text-slate-600">Add a WAF (Web Application Firewall) rule that blocks the specific attack vector. Temporary compensating control — does NOT replace the real patch. The WAF blocks exploitation without modifying the vulnerable software.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-amber-700 mb-1">2. Network Isolation</p>
+            <p class="text-xs text-slate-600">Segment the vulnerable system away from the internet and untrusted networks. If attackers cannot reach the system, they cannot exploit the vulnerability. Use firewall rules, network ACLs, or move to isolated VLAN.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-green-700 mb-1">3. Disable Vulnerable Feature</p>
+            <p class="text-xs text-slate-600">If the vulnerable feature/module/service is not business-critical, disable it entirely. For Log4Shell: disable JNDI lookups via system property. Reduces attack surface without patching.</p>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-purple-700 mb-1">4. Enhanced Monitoring</p>
+            <p class="text-xs text-slate-600">Create SIEM rules to alert on exploitation attempts. Monitor for indicators of compromise (IOCs) specific to the known exploit patterns. Detect if compensating controls are bypassed.</p>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-amber-700">Risk Acceptance &amp; Emergency Process</p>
+          <p class="text-xs text-amber-700 mt-1">When no patch exists: document compensating controls + get management sign-off on residual risk (formal risk acceptance). As soon as the vendor releases a patch, apply it immediately via emergency change process — expedited approval, not waiting for the next change window.</p>
+        </div>
+      </div>
+
+      <!-- 1E: Patch Management Metrics -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1E. Patch Management Metrics</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Patch compliance rate</strong></td>
+                <td>&gt;95% of systems patched within SLA for their severity tier</td>
+              </tr>
+              <tr>
+                <td><strong>Mean time to patch (Critical)</strong></td>
+                <td>&lt;48 hours from CVE public disclosure or vendor advisory</td>
+              </tr>
+              <tr>
+                <td><strong>Vulnerability aging</strong></td>
+                <td>0 Critical CVEs older than 7 days; 0 High CVEs older than 14 days</td>
+              </tr>
+              <tr>
+                <td><strong>Unpatched system count</strong></td>
+                <td>0 internet-facing systems with Critical or High CVEs unpatched</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+          <p class="text-xs font-bold text-green-700 mb-1">Tracking &amp; Reporting</p>
+          <p class="text-xs text-slate-600">Patch compliance metrics should be reported monthly to security management. Any deviation from SLA requires documented justification (risk acceptance or exception). A security dashboard showing patch status by severity is essential for program visibility.</p>
+        </div>
+      </div>
+
+      <!-- 1F: Special Cases -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1F. Special Cases</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-red-700 mb-1">EOL/EOS Systems</p>
+            <p class="text-xs text-slate-600">End-of-Life / End-of-Support: vendor no longer issues patches. No patches available = permanent unpatched state. MUST isolate from internet and untrusted networks, or retire and migrate. Running EOL software on internet-facing systems is never acceptable.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-amber-700 mb-1">Production Freeze Exceptions</p>
+            <p class="text-xs text-slate-600">During code freeze periods (e.g., holiday freeze, pre-major-release), emergency security patches for Critical CVEs are still allowed. Change freeze applies to feature code — not security patches. Use expedited emergency change process.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-blue-700 mb-1">Third-Party / Open Source Libraries</p>
+            <p class="text-xs text-slate-600">govulncheck (Go), Snyk, Dependabot (GitHub) — automated scanning. Include in CI/CD pipeline. Critical CVEs in dependencies block PR merge. Weekly or daily scans of all registered dependencies.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-green-700 mb-1">Container Base Images</p>
+            <p class="text-xs text-slate-600">Base image CVEs require rebuild and redeploy of all images using that base. Trivy in CI/CD scans container images. Weekly automated rebuild of all production images picks up OS-level patches in base images even when no application code changes.</p>
+          </div>
+        </div>
+
+        <!-- Key Terms -->
+        <h3 class="text-sm font-bold text-slate-700 mt-2 mb-2">Key Terms</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Patch Management</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Zero-Day</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Virtual Patching</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Compensating Control</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Patch SLA</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Patch Compliance Rate</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">CVSS</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Vulnerability Aging</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Automated Patching</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Dependency Scanning</span>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>Patch management is SEPARATE from change management — patch management has urgency-based SLAs that override normal change windows for Critical vulnerabilities.</li>
+          <li>Zero-day: no patch exists → implement compensating controls (WAF/virtual patching, network isolation, disable vulnerable feature, enhanced monitoring) → obtain management risk acceptance.</li>
+          <li>Critical CVE (CVSS 9.0+) = patch within 24–48 hours — this is non-negotiable, even during a change freeze. Use emergency change process.</li>
+          <li>Virtual patching (WAF rule blocking attack vector) is a temporary compensating control ONLY — it does NOT replace the real patch. Must patch as soon as vendor releases fix.</li>
+          <li>Unpatched systems are the #1 cause of successful breaches — most real-world attacks exploit KNOWN, PATCHED vulnerabilities on systems where the patch was never applied.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Work Application — FinTech Company X Patch Management Program</span>
+        <div class="text-sm space-y-2">
+          <p><strong>(1) Go modules — govulncheck in GitHub Actions CI:</strong> Critical CVEs block PR merge automatically. Engineering team must patch the vulnerable dependency within 48 hours of detection. govulncheck runs on every commit and as a daily scheduled scan of all repositories.</p>
+          <p><strong>(2) Container base images — Trivy in CI:</strong> Trivy scans all Docker images on every build. Weekly automated rebuild of all Platform C Docker images even if no application code changed — this picks up OS-level patches in the base image (ubuntu, debian, alpine) without waiting for code changes.</p>
+          <p><strong>(3) Platform A Java 8:</strong> Subscribe to Oracle/OpenJDK security advisories. Apply security patches within 7 days of release. Maintain Java 8 Extended Support until migration to Java 21 is complete. Track EOL date — plan migration before support ends to avoid running unpatched Java.</p>
+          <p><strong>(4) GCP GKE nodes — Auto-upgrade:</strong> Enable GKE Auto-upgrade for all node pools. GKE automatically applies OS and kernel patches to nodes with zero manual effort. This covers the underlying compute layer without human intervention.</p>
+          <p><strong>(5) Datadog patch compliance dashboard:</strong> Track % of Platform C services running latest approved base image, Go version, and key dependency versions. Alert when any service falls behind by more than 7 days on a Critical CVE. Monthly report to CTO/Security team.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. Log4Shell (CVSS 10.0) is discovered on a Friday. The company has a change freeze until Monday. What should happen?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Emergency patch deployment despite the change freeze. Critical CVEs (CVSS 9.0+) require a 24–48 hour SLA regardless of change windows. Use the emergency change process (expedited approval from security and management) — do not wait for the change window to reopen.</span>
+            <div class="quiz-rationale">Change freezes are designed to prevent business disruption from routine changes — not to prevent emergency security patches. Every mature change management policy includes an emergency change process for critical security vulnerabilities. The risk of waiting (known exploit, CVSS 10.0, likely already being exploited in the wild) far outweighs the risk of an emergency patch. The correct answer is NEVER "wait until Monday." Document the emergency change, get expedited approval, patch immediately, and document as an emergency change in your ITSM tool.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. A company has applied WAF rules to block exploitation of a Critical CVE for which no vendor patch exists yet. What has the company implemented, and what must happen next?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Virtual patching as a compensating control. It is TEMPORARY — the company must apply the real vendor patch as soon as it is available, and must continue monitoring for WAF bypass attempts in the interim.</span>
+            <div class="quiz-rationale">Virtual patching is a legitimate compensating control for zero-days, but it is not a permanent solution. WAF rules can be bypassed with obfuscation techniques, novel attack vectors, or encoding variations. The virtual patch buys time — it reduces risk while waiting for the real fix. Once the vendor releases the patch, the real patch must be applied promptly, and the WAF rule may be retained as defense-in-depth. Key exam point: virtual patching = compensating control, not a replacement for real patching.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. An organization discovers 200 servers with an unpatched Medium severity CVE (CVSS 5.5). The patch team says they are "too busy" to patch within 30 days. What should the security manager do?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Escalate to management. Patch compliance within SLA is a security policy requirement. Document the overdue vulnerability, quantify the risk, and require a formal management decision: either provide resources to patch within SLA, or formally accept the risk with documented justification.</span>
+            <div class="quiz-rationale">"Too busy" is not a security risk acceptance. The security manager's role is to surface risk to decision-makers, not to silently accept policy violations. The correct process is: document the finding (200 servers, CVSS 5.5, overdue), quantify the business risk, present to management, and require a formal decision. If management chooses to delay, they must sign a risk acceptance form. This protects the security manager and creates an audit trail. The security manager cannot unilaterally waive compliance — that decision must be owned by management.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. What is the PRIMARY difference between patch management and change management?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Patch management is a security-driven operational process with urgency-based SLAs. Change management is a governance process ensuring all changes are approved and tested. Patch management decisions feed INTO the change management process but have their own risk-based timelines that can override normal change schedules.</span>
+            <div class="quiz-rationale">This distinction is frequently tested on CISSP. They are NOT the same process — they overlap. All patches go through change management (for approval, testing, scheduling). But patch management has its own lifecycle, urgency tiers, and SLAs that are driven by vulnerability risk — not by business scheduling preferences. A Critical CVE cannot wait two weeks for the next standard change window. Change management provides the governance wrapper; patch management drives the urgency and prioritization.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. A FinTech Company X engineer discovers a Critical CVE in a Go module used by Platform C that processes loan applications. What is the correct sequence of actions?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Assess exploitability in Platform C's specific context → immediately update the Go module to the patched version → run govulncheck + full test suite → deploy to staging → deploy to production within 24–48 hours → re-scan with govulncheck to verify → document in change log and update CMDB.</span>
+            <div class="quiz-rationale">The lifecycle must include: (1) Context assessment — is the vulnerable code path actually called in Platform C? (2) Immediate remediation action — don't wait for weekly patch cycle. (3) Automated verification — govulncheck confirms the CVE is resolved. (4) Testing — ensure the module update doesn't break Platform C functionality. (5) Expedited production deployment within the 24–48h Critical SLA. (6) Verification scan — the patch cycle is not closed until re-scan confirms no Critical CVEs. (7) Documentation — required for audit trail and change management compliance. Never assume the patch worked without re-scanning.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-8">
+        <a href="d7-lesson-07-malware.html" class="nav-btn nav-prev">← Lesson 7: Malware &amp; Threats</a>
+        <a href="d7-lesson-09-personnel-safety.html" class="nav-btn nav-next">Lesson 9: Personnel Safety →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

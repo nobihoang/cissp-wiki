@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain 3: Security Architecture &amp; Engineering | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .lesson-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:box-shadow .2s,transform .2s;text-decoration:none;display:block}
+    .lesson-card:hover{box-shadow:0 4px 12px rgba(124,58,237,.15);transform:translateY(-2px)}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">CISSP Exam Prep · Domain 3</div>
+      <h1 class="text-3xl font-extrabold mb-2">Security Architecture &amp; Engineering</h1>
+      <p class="text-violet-200 text-base max-w-2xl">Domain 3 covers secure design principles, security models, cryptography, PKI, and physical security. Expect heavy crypto math and model questions on the exam.</p>
+      <div class="mt-4 flex gap-4 flex-wrap">
+        <span class="bg-violet-800/60 text-violet-200 px-3 py-1 rounded-full text-xs font-semibold">13% of exam weight</span>
+        <span class="bg-violet-800/60 text-violet-200 px-3 py-1 rounded-full text-xs font-semibold">6 Lessons</span>
+        <span class="bg-violet-800/60 text-violet-200 px-3 py-1 rounded-full text-xs font-semibold">30 Practice Questions</span>
+      </div>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <div class="callout-exam mb-6">
+        <span class="ct">Exam Strategy</span>
+        Domain 3 is heavily tested with scenario-based questions. Cryptography (especially AES modes, key types, and digital signatures) and security models (BLP vs. Biba) are frequent trap areas. Read every question carefully for which property (confidentiality vs. integrity) is being protected.
+      </div>
+
+      <!-- LESSON GRID -->
+      <h2 class="text-xl font-bold text-slate-800 mb-4">Lessons</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+        <a href="d3-lesson-01-design-principles.html" class="lesson-card">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center flex-shrink-0">01</span>
+            <span class="font-semibold text-slate-800 text-sm">Design Principles &amp; Zero Trust</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">8 secure design principles, Kerckhoffs's Principle, Zero Trust Architecture. Anchored to Platform C's defense-in-depth stack and the PII incident.</p>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <span class="bg-violet-50 text-violet-700 px-2 py-0.5 rounded text-xs">Least Privilege</span>
+            <span class="bg-violet-50 text-violet-700 px-2 py-0.5 rounded text-xs">Zero Trust</span>
+            <span class="bg-violet-50 text-violet-700 px-2 py-0.5 rounded text-xs">Fail-Safe Defaults</span>
+          </div>
+        </a>
+
+        <a href="d3-lesson-02-security-models.html" class="lesson-card">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center flex-shrink-0">02</span>
+            <span class="font-semibold text-slate-800 text-sm">Security Models: BLP, Biba &amp; Clark-Wilson</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">Bell-LaPadula (confidentiality), Biba (integrity), Clark-Wilson (commercial integrity), Brewer-Nash (conflict of interest).</p>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">Bell-LaPadula</span>
+            <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">Biba</span>
+            <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">Clark-Wilson</span>
+          </div>
+        </a>
+
+        <a href="d3-lesson-03-cryptography.html" class="lesson-card">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center flex-shrink-0">03</span>
+            <span class="font-semibold text-slate-800 text-sm">Cryptography Fundamentals</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">Symmetric (AES modes), asymmetric (RSA, ECC), hashing (SHA-256, HMAC), hybrid encryption. Quantum threats. Platform C crypto audit.</p>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded text-xs">AES-256-CTR</span>
+            <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded text-xs">RSA</span>
+            <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded text-xs">HMAC</span>
+          </div>
+        </a>
+
+        <a href="d3-lesson-04-pki-keymanagement.html" class="lesson-card">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center flex-shrink-0">04</span>
+            <span class="font-semibold text-slate-800 text-sm">PKI, Certificates &amp; Key Management</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">PKI hierarchy, CRL vs. OCSP, HSM, TPM, Vault key management, key lifecycle, certificate pinning. Platform C JWT key rotation.</p>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded text-xs">PKI</span>
+            <span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded text-xs">OCSP</span>
+            <span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded text-xs">HSM</span>
+          </div>
+        </a>
+
+        <a href="d3-lesson-05-virtualization-cloud.html" class="lesson-card">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center flex-shrink-0">05</span>
+            <span class="font-semibold text-slate-800 text-sm">Virtualization, Cloud &amp; Container Security</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">Hypervisor types, VM escape, shared responsibility model, Kubernetes security (RBAC, NetworkPolicy, PSS). Platform C on GCP.</p>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <span class="bg-sky-50 text-sky-700 px-2 py-0.5 rounded text-xs">Kubernetes</span>
+            <span class="bg-sky-50 text-sky-700 px-2 py-0.5 rounded text-xs">Shared Responsibility</span>
+            <span class="bg-sky-50 text-sky-700 px-2 py-0.5 rounded text-xs">VM Escape</span>
+          </div>
+        </a>
+
+        <a href="d3-lesson-06-physical-security.html" class="lesson-card">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center flex-shrink-0">06</span>
+            <span class="font-semibold text-slate-800 text-sm">Physical Security &amp; Environmental Controls</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed">Physical access layers, CPTED, mantraps, fire suppression systems, temperature/humidity, UPS. Manila data center planning.</p>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <span class="bg-rose-50 text-rose-700 px-2 py-0.5 rounded text-xs">Mantrap</span>
+            <span class="bg-rose-50 text-rose-700 px-2 py-0.5 rounded text-xs">Pre-action</span>
+            <span class="bg-rose-50 text-rose-700 px-2 py-0.5 rounded text-xs">FM-200</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- DOMAIN OVERVIEW -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Domain 3 at a Glance</h2>
+        <table>
+          <thead>
+            <tr><th>Lesson</th><th>Core Topic</th><th>Key Models / Standards</th><th>TS Relevance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Secure Design Principles</td><td>8 Principles, Zero Trust (ZTA)</td><td>PII incident root cause, Platform C arch</td></tr>
+            <tr><td>02</td><td>Security Models</td><td>BLP, Biba, Clark-Wilson, Brewer-Nash</td><td>Credit scoring integrity, loan workflows</td></tr>
+            <tr><td>03</td><td>Cryptography</td><td>AES, RSA, ECC, SHA-256, HMAC</td><td>AES-256-CTR PII, JWT RSA, TLS 1.3</td></tr>
+            <tr><td>04</td><td>PKI &amp; Key Management</td><td>X.509, CRL, OCSP, FIPS 140-2</td><td>Vault, cert-manager, key rotation</td></tr>
+            <tr><td>05</td><td>Virtualization &amp; Cloud</td><td>IaaS/PaaS/SaaS, K8s security</td><td>GKE, NetworkPolicies, Trivy scanning</td></tr>
+            <tr><td>06</td><td>Physical Security</td><td>CPTED, fire suppression, HVAC</td><td>Manila data center (Partner E)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-action">
+        <span class="ct">Study Plan</span>
+        Start with Lesson 01 (design principles) to build mental models, then tackle Lesson 03 (cryptography) which carries the most exam weight. Security models (Lesson 02) are pure memorization — use the BLP/Biba rule table. Return to Lessons 04-06 for applied architecture questions.
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <a href="index.html" class="nav-btn nav-prev">← Master Index</a>
+        <a href="d3-lesson-01-design-principles.html" class="nav-btn nav-next">Start Lesson 01 →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>VoIP Security &amp; SDN | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">7 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+      <a href="d4-lesson-07-voip-sdn.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">07 VoIP &amp; SDN</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        VoIP Security &amp; SDN
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 7 of 7</div>
+        <h1 class="text-2xl font-bold mb-1">VoIP Security &amp; Software-Defined Networking (SDN)</h1>
+        <p class="text-sky-200 text-sm">Bảo mật VoIP &amp; Mạng Định nghĩa bằng Phần mềm</p>
+      </div>
+
+      <!-- 1A: VoIP Protocols -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1A. VoIP (Voice over IP) Security</h2>
+        <p class="text-slate-600 text-sm mb-4">VoIP converges voice telephony over IP networks. Security requires protecting both the <strong>signaling layer</strong> (call setup/teardown) and the <strong>media layer</strong> (actual voice data) — two separate planes with separate security controls.</p>
+
+        <h3 class="text-base font-bold text-slate-700 mb-2">VoIP Protocols</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>Purpose</th>
+                <th>Security Concern</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">SIP<br><span class="text-xs text-slate-500 font-normal">Session Initiation Protocol</span></td>
+                <td>Call setup / teardown / signaling</td>
+                <td>Unauthenticated SIP = call hijacking, caller ID spoofing, unauthorized call setup</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">RTP<br><span class="text-xs text-slate-500 font-normal">Real-time Transport Protocol</span></td>
+                <td>Voice / media transport (the actual audio)</td>
+                <td>Unencrypted by default — packet capture tools can replay RTP streams and reconstruct the conversation</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">SRTP<br><span class="text-xs text-slate-500 font-normal">Secure RTP</span></td>
+                <td>Encrypted voice / video transport</td>
+                <td>Provides encryption + authentication for media streams — replaces plain RTP</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">TLS for SIP</td>
+                <td>Encrypted signaling channel</td>
+                <td>Without TLS, SIP messages are plaintext — prevents call interception and MITM on signaling</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-1 p-3 bg-sky-50 border border-sky-200 rounded-lg text-xs text-sky-800">
+          <strong>Key distinction:</strong> TLS protects SIP signaling (call setup messages). SRTP protects RTP media (the voice payload). You need BOTH for full VoIP security — one without the other leaves a gap.
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-2">VoIP Attacks &amp; Mitigations</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Attack</th>
+                <th>Description</th>
+                <th>Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Eavesdropping</td>
+                <td>Capture RTP packets and replay them to reconstruct the voice conversation — trivial with Wireshark on an unencrypted VoIP stream</td>
+                <td>SRTP — encrypts the RTP media stream payload</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Toll Fraud</td>
+                <td>Compromise PBX system → make unauthorized long-distance or premium-rate calls at the victim organization's expense. <strong>Most common VoIP attack.</strong></td>
+                <td>PBX hardening (change default creds), call rate limits, restrict international dialing, strong auth for VoIP endpoints</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Vishing</td>
+                <td>Voice phishing — attackers use VoIP to make bulk spoofed calls impersonating banks, IRS, tech support, etc.</td>
+                <td>User awareness training, caller ID verification (STIR/SHAKEN), carrier-level reputation filtering</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Call Hijacking</td>
+                <td>Intercept and redirect an in-progress SIP call — attacker positions themselves between caller and callee to eavesdrop or impersonate</td>
+                <td>TLS for SIP signaling, SIP authentication (digest auth or mutual TLS), call session integrity checks</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">DoS on VoIP</td>
+                <td>Flood SIP server with INVITE or REGISTER messages → call processing fails for all users; service becomes unavailable</td>
+                <td>Rate limiting on SIP server, QoS policies (prioritize voice traffic), VLAN separation from data network</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">SPIT<br><span class="text-xs text-slate-500 font-normal">Spam over Internet Telephony</span></td>
+                <td>Automated bulk unwanted calls over VoIP — the voice equivalent of email spam. Low cost per call makes bulk abuse easy.</td>
+                <td>CAPTCHA or puzzle for call setup, reputation-based call filtering, rate limiting per originating endpoint</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-2">VoIP Security Controls</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3 bg-slate-50 rounded-lg text-sm">
+            <div class="font-semibold text-slate-700 text-xs mb-1">Separate VoIP VLAN</div>
+            <p class="text-slate-600 text-xs">Isolate voice traffic from data network — provides both QoS (prioritize voice) and security (attacks on data VLAN cannot directly reach VoIP devices)</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-sm">
+            <div class="font-semibold text-slate-700 text-xs mb-1">SRTP for all media</div>
+            <p class="text-slate-600 text-xs">Encrypt all RTP voice streams with SRTP — prevents eavesdropping even if packets are captured on the network</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-sm">
+            <div class="font-semibold text-slate-700 text-xs mb-1">TLS for SIP signaling</div>
+            <p class="text-slate-600 text-xs">Encrypt SIP call setup/teardown messages — prevents interception of call metadata and MITM on signaling channel</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-sm">
+            <div class="font-semibold text-slate-700 text-xs mb-1">PBX Hardening</div>
+            <p class="text-slate-600 text-xs">Change default credentials, disable unnecessary features, restrict international dialing, require authentication for all SIP registrations</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-sm">
+            <div class="font-semibold text-slate-700 text-xs mb-1">Call Rate Limiting</div>
+            <p class="text-slate-600 text-xs">Limit calls per endpoint per time window — detects and stops toll fraud before large charges accumulate; alerts on after-hours international call spikes</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-sm">
+            <div class="font-semibold text-slate-700 text-xs mb-1">Strong Auth for VoIP Endpoints</div>
+            <p class="text-slate-600 text-xs">SIP digest authentication or mTLS for all IP phones and softphones — prevents unauthorized registration on the PBX</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Converged Protocols -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1B. Converged Protocol Security</h2>
+        <p class="text-slate-600 text-sm mb-4">Converged protocols combine traditionally separate functions onto a single network infrastructure. Convergence creates efficiency but also expands the attack surface — a compromise of the shared network can now impact previously isolated systems.</p>
+
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Converged Protocol</th>
+                <th>What it Converges</th>
+                <th>Security Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">VoIP</td>
+                <td>Voice telephony over IP data network</td>
+                <td>Attack on data network can disrupt voice; eavesdropping possible without SRTP</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">FCoE<br><span class="text-xs text-slate-500 font-normal">Fibre Channel over Ethernet</span></td>
+                <td>SAN (storage area network) traffic over Ethernet</td>
+                <td>Storage data now on same network as general traffic — data center compromise can reach storage frames</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">iSCSI</td>
+                <td>SCSI storage commands over IP network</td>
+                <td>SCSI was never designed for network exposure — unauthenticated iSCSI allows any host to access storage; requires CHAP auth + IP filtering</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">MPLS<br><span class="text-xs text-slate-500 font-normal">Multiprotocol Label Switching</span></td>
+                <td>WAN traffic engineering + routing</td>
+                <td>Label-switched paths bypass traditional ACLs — MPLS network hygiene and label validation required</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
+          <strong>Core risk of convergence:</strong> An attack on one converged system can affect all functions sharing that infrastructure. QoS requirements (voice needs low latency) also constrain what security controls can be applied — you cannot add too much latency to a voice path.
+        </div>
+      </div>
+
+      <!-- 1C: SDN -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1C. SDN (Software-Defined Networking)</h2>
+        <p class="text-slate-600 text-sm mb-4">SDN separates the <strong>control plane</strong> (routing/forwarding decisions) from the <strong>data plane</strong> (actual packet forwarding), centralizing control in a software controller rather than distributing it across every device.</p>
+
+        <h3 class="text-base font-bold text-slate-700 mb-2">Traditional vs SDN Architecture</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <div class="font-semibold text-slate-700 text-sm mb-2">Traditional Networking</div>
+            <ul class="text-slate-600 text-xs space-y-1">
+              <li>• Control plane + data plane combined in each device</li>
+              <li>• Distributed, decentralized control</li>
+              <li>• Configured device by device via CLI</li>
+              <li>• Network visibility is per-device (fragmented)</li>
+              <li>• Policy changes require touching every device</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg border border-sky-200 bg-sky-50">
+            <div class="font-semibold text-sky-800 text-sm mb-2">SDN Architecture</div>
+            <ul class="text-sky-700 text-xs space-y-1">
+              <li>• Control plane: centralized SDN Controller (OpenDaylight, ONOS)</li>
+              <li>• Data plane: forwarding-only devices obeying controller instructions</li>
+              <li>• Northbound API: controller ↔ applications (REST)</li>
+              <li>• Southbound API (OpenFlow): controller ↔ network devices</li>
+              <li>• Entire network state visible from one pane</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-2">SDN Security Benefits</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+          <div class="p-3 bg-green-50 border border-green-200 rounded-lg text-xs">
+            <div class="font-semibold text-green-800 mb-1">Centralized Visibility</div>
+            <p class="text-green-700">Entire network state (including east-west traffic) visible from the controller — traditional perimeters miss lateral movement; SDN can inspect it</p>
+          </div>
+          <div class="p-3 bg-green-50 border border-green-200 rounded-lg text-xs">
+            <div class="font-semibold text-green-800 mb-1">Programmable Security</div>
+            <p class="text-green-700">Firewall rules and micro-segmentation policies pushed programmatically to all devices simultaneously — no manual per-device CLI changes</p>
+          </div>
+          <div class="p-3 bg-green-50 border border-green-200 rounded-lg text-xs">
+            <div class="font-semibold text-green-800 mb-1">Faster Response</div>
+            <p class="text-green-700">Security policies (block this IP, quarantine this segment) pushed to the entire network in milliseconds from one controller command</p>
+          </div>
+          <div class="p-3 bg-green-50 border border-green-200 rounded-lg text-xs">
+            <div class="font-semibold text-green-800 mb-1">Network Virtualization</div>
+            <p class="text-green-700">Logical segmentation (micro-segmentation) without physical hardware changes — software-defined perimeters and virtual network topologies</p>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-2">SDN Security Risks</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Controller as Single Point of Failure</td>
+                <td>Compromise or outage of the SDN controller = attacker controls or disables the entire network's forwarding behavior. Highest-value target in the architecture.</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Northbound API Attacks</td>
+                <td>REST API vulnerabilities in the controller management interface — unauthorized API calls can reprogram network-wide flow tables and routing</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Southbound Channel Attacks</td>
+                <td>MITM between controller and switches on the OpenFlow channel — attacker could inject false flow rules or block legitimate ones. Must secure OpenFlow with TLS.</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Controller DDoS</td>
+                <td>Controller is a centralized, high-value target — a DoS attack on the controller degrades or parallelizes the entire network, not just one device</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">East-West Traffic Visibility Gap</td>
+                <td>SDN CAN expose lateral traffic — but only if configured to; misconfigured SDN may route east-west traffic invisibly within the fabric with no inspection</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-4 mb-2">SDN Security Controls</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3 bg-slate-50 rounded-lg text-xs">
+            <div class="font-semibold text-slate-700 mb-1">Controller Redundancy (HA)</div>
+            <p class="text-slate-600">Deploy controller in active-active or active-standby cluster — eliminates single point of failure at the most critical component</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-xs">
+            <div class="font-semibold text-slate-700 mb-1">TLS for Southbound API</div>
+            <p class="text-slate-600">OpenFlow channel between controller and switches must be encrypted and mutually authenticated via TLS — prevents MITM on flow rule injection</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-xs">
+            <div class="font-semibold text-slate-700 mb-1">RBAC for Northbound API</div>
+            <p class="text-slate-600">Role-based access control on the REST management API — only authorized orchestration systems and administrators can push flow rules</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-xs">
+            <div class="font-semibold text-slate-700 mb-1">Controller Isolation</div>
+            <p class="text-slate-600">Controller not internet-accessible — reach only via dedicated management network or VPN; network-level ACLs restrict which hosts can communicate with the controller</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg text-xs">
+            <div class="font-semibold text-slate-700 mb-1">Audit Logging</div>
+            <p class="text-slate-600">All controller API calls and flow rule changes logged — provides accountability and enables detection of unauthorized network policy modifications</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D: SD-WAN -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1D. SD-WAN (Software-Defined WAN)</h2>
+        <p class="text-slate-600 text-sm mb-3">SD-WAN applies SDN principles to wide-area networking — connecting branch offices, data centers, and cloud resources with centralized management and automated encrypted overlays.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-700 mb-2">Key Capabilities</h3>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex gap-2"><span class="text-sky-600 font-bold mt-0.5">•</span><div><strong>Encrypted overlays:</strong> automatically encrypts all WAN traffic — replaces manual VPN tunnel configuration at each branch</div></li>
+              <li class="flex gap-2"><span class="text-sky-600 font-bold mt-0.5">•</span><div><strong>Centralized management:</strong> configure all branch offices from a single portal — consistent policy across all sites</div></li>
+              <li class="flex gap-2"><span class="text-sky-600 font-bold mt-0.5">•</span><div><strong>Dynamic path selection:</strong> automatically routes traffic over best available path (MPLS, LTE, broadband) based on application performance requirements</div></li>
+              <li class="flex gap-2"><span class="text-sky-600 font-bold mt-0.5">•</span><div><strong>Application-aware routing:</strong> voice traffic prioritized over MPLS; bulk data over broadband — QoS enforced automatically</div></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-700 mb-2">Security Relevance</h3>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex gap-2"><span class="text-green-600 font-bold mt-0.5">✓</span><div><strong>Consistent security posture:</strong> centralized policy means no branch "left behind" with weak security settings</div></li>
+              <li class="flex gap-2"><span class="text-green-600 font-bold mt-0.5">✓</span><div><strong>Encryption by default:</strong> all WAN traffic encrypted without per-site engineer effort</div></li>
+              <li class="flex gap-2"><span class="text-green-600 font-bold mt-0.5">✓</span><div><strong>Zero Trust integrations:</strong> modern SD-WAN integrates with ZTNA — user/device identity verified before WAN access granted</div></li>
+              <li class="flex gap-2"><span class="text-red-500 font-bold mt-0.5">!</span><div><strong>Controller risk inherited:</strong> SD-WAN controller is still a centralized target — same HA and access control requirements as SDN controller</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">VoIP</span><p class="text-slate-600 text-xs mt-1">Voice over IP — transmitting voice communications over IP networks. Converges telephony and data infrastructure.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SIP</span><p class="text-slate-600 text-xs mt-1">Session Initiation Protocol — handles call setup, modification, and teardown. The signaling layer of VoIP. Secure with TLS.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">RTP</span><p class="text-slate-600 text-xs mt-1">Real-time Transport Protocol — carries the actual voice/audio payload. Unencrypted by default — must use SRTP for security.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SRTP</span><p class="text-slate-600 text-xs mt-1">Secure RTP — encrypts and authenticates voice/video media streams. Required to prevent VoIP eavesdropping.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">PBX</span><p class="text-slate-600 text-xs mt-1">Private Branch Exchange — enterprise telephony switch. Primary target for toll fraud — must harden credentials and restrict dialing.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Toll Fraud</span><p class="text-slate-600 text-xs mt-1">Most common VoIP attack — compromise PBX to make unauthorized long-distance/premium calls at victim's expense. PBX hardening + call limits mitigate.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SPIT</span><p class="text-slate-600 text-xs mt-1">Spam over Internet Telephony — automated bulk unwanted VoIP calls. The voice equivalent of email spam.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SDN</span><p class="text-slate-600 text-xs mt-1">Software-Defined Networking — separates control plane (decisions) from data plane (forwarding) and centralizes control in a software controller.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">OpenFlow</span><p class="text-slate-600 text-xs mt-1">The primary southbound API protocol between SDN controller and network devices — defines how controller installs flow table entries in switches.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Control Plane</span><p class="text-slate-600 text-xs mt-1">The "brain" — makes routing and forwarding decisions. Centralized in SDN controller; distributed in traditional networking.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Data Plane</span><p class="text-slate-600 text-xs mt-1">The "muscle" — actually forwards packets according to flow table rules. In SDN, devices only forward; they don't decide.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Northbound API</span><p class="text-slate-600 text-xs mt-1">Interface between SDN controller and applications/orchestration systems. Typically REST APIs. Must be secured with RBAC.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Southbound API</span><p class="text-slate-600 text-xs mt-1">Interface between SDN controller and network devices (OpenFlow). Must be secured with TLS to prevent MITM flow rule injection.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SD-WAN</span><p class="text-slate-600 text-xs mt-1">Software-Defined WAN — applies SDN principles to WAN. Provides encrypted overlays, centralized management, and dynamic path selection.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">FCoE</span><p class="text-slate-600 text-xs mt-1">Fibre Channel over Ethernet — converges SAN (storage) and LAN onto a single Ethernet fabric. Expands storage attack surface to network.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">iSCSI</span><p class="text-slate-600 text-xs mt-1">SCSI storage commands over IP — converges storage and IP networking. SCSI was never designed for network exposure; requires CHAP auth + IP allowlisting.</p></div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — VoIP Security &amp; SDN</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>RTP (voice payload) is unencrypted by default</strong> — SRTP is required to encrypt the media stream. TLS on SIP only protects signaling (call setup), not the audio.</li>
+          <li><strong>SIP (signaling) needs TLS</strong> — without TLS, call setup can be intercepted. Attacker can see who is calling whom, inject SIP redirects, or hijack sessions.</li>
+          <li><strong>Toll fraud is the most common VoIP attack</strong> — attacker compromises a PBX and makes unauthorized international/premium calls. Mitigate with PBX hardening + call rate limits + international call restrictions.</li>
+          <li><strong>SDN controller = single point of failure AND highest-value attack target</strong> — compromise the controller and you control the entire network's traffic forwarding. Always deploy in HA cluster.</li>
+          <li><strong>SDN benefit: programmable micro-segmentation</strong> — push security policies (firewall rules, VLAN isolation, quarantine) to all devices simultaneously from the controller. Far faster than manual CLI changes.</li>
+          <li><strong>VoIP must be on a SEPARATE VLAN from data</strong> — achieves both QoS (voice prioritization) and security isolation (data network attacks cannot directly reach VoIP infrastructure).</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X VoIP and SDN Context</span>
+        <div class="text-sm space-y-3">
+          <div>
+            <strong>VoIP:</strong> FinTech Company X uses Slack/Zoom/Google Meet for internal voice (SaaS VoIP — provider secures the infrastructure). Key concern is customer-facing AI voice calls in Platform A/Platform C.
+            <ul class="mt-1 pl-4 space-y-1 text-xs list-disc">
+              <li>Verify: AI voice platform (e.g., Twilio, Google CCAI) uses SRTP for all voice streams — confirm in platform security documentation</li>
+              <li>Verify: SIP authentication requires credentials (not open SIP registration) — unauthenticated SIP registration = anyone can make calls billed to TS</li>
+              <li>Configure: international call restrictions on any PBX or SIP trunk — toll fraud protection; alert on unusual call volumes or off-hours international calls</li>
+              <li>Vishing risk: AI voice outbound calling can be spoofed/abused — ensure outbound caller ID is locked to registered numbers; monitor for unexpected call volume spikes</li>
+            </ul>
+          </div>
+          <div>
+            <strong>SDN:</strong> Platform C runs on GCP GKE which uses Google's SDN fabric (Andromeda). Kubernetes NetworkPolicies are implemented via SDN at the VPC level.
+            <ul class="mt-1 pl-4 space-y-1 text-xs list-disc">
+              <li>GCP VPC Flow Logs: enable on all VPCs — this is the SDN visibility benefit in practice. Flow logs reveal lateral movement, unexpected east-west connections, and data exfiltration patterns</li>
+              <li>Kubernetes NetworkPolicies (default-deny posture) are the SDN-equivalent micro-segmentation controls — each namespace/workload only allows explicitly permitted traffic flows</li>
+              <li>SDN controller (GCP control plane) not accessible to TS — Google manages this security tier. TS responsibility is the workload and NetworkPolicy layer above it</li>
+              <li>GCP Firewall Rules = northbound API equivalent — changes should be reviewed via Terraform/IaC PRs, not manual console edits, to maintain audit trail and prevent unauthorized network policy changes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — VoIP Security &amp; SDN</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. A VoIP call is being intercepted and the attacker can hear both sides of the conversation. The call uses SIP with TLS for signaling. What is MOST LIKELY the vulnerability?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. TLS on SIP is misconfigured — the attacker compromised the signaling channel</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. The attacker performed a BGP hijack to reroute call packets</div>
+            <span class="quiz-correct">C. RTP media streams are unencrypted — SRTP is not in use ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. The VoIP VLAN is not separated from the data network</div>
+          </div>
+          <div class="quiz-rationale">TLS protects SIP signaling (call setup messages), but the audio itself travels over RTP — which is unencrypted by default. Since TLS is already in use for SIP, the signaling is protected. The attacker is capturing and replaying the RTP packets carrying the voice payload. SRTP (Secure RTP) is the correct control to encrypt the media stream — it works independently from TLS on SIP.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. A company's PBX system has been compromised and thousands of dollars in international calls were made overnight. What type of VoIP attack is this?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. SPIT (Spam over Internet Telephony)</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Vishing campaign targeting company employees</div>
+            <span class="quiz-correct">C. Toll fraud — unauthorized calls made via compromised PBX ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. VoIP DoS attack targeting the SIP server</div>
+          </div>
+          <div class="quiz-rationale">Toll fraud is the most common VoIP attack — attackers compromise a PBX (often via default credentials or unauthenticated SIP registration) and use it to make large volumes of international or premium-rate calls at the victim organization's expense. The key indicators are: (1) compromised PBX, (2) unauthorized call charges, (3) typically after hours when no one notices. Mitigations: change default PBX credentials, require authentication for all SIP registrations, set call rate limits, restrict international dialing to authorized users only.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. An SDN deployment centralizes all routing decisions in a software controller. What is the PRIMARY new security risk introduced?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. SDN increases east-west traffic that cannot be inspected by traditional firewalls</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. OpenFlow protocol has no encryption support, leaving all traffic exposed</div>
+            <span class="quiz-correct">C. The SDN controller is a single point of failure — compromise gives network-wide control ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. SDN cannot enforce consistent policy across different hardware vendors</div>
+          </div>
+          <div class="quiz-rationale">By centralizing all routing decisions, SDN creates a single point of failure AND the highest-value attack target in the network. Compromise of the SDN controller gives the attacker the ability to reprogram every network device's flow tables simultaneously — redirecting, dropping, or inspecting any traffic flow in the entire network. Traditional distributed networking spreads this control across many devices; SDN concentrates it. Mitigate with HA clustering for the controller, TLS for southbound API, RBAC for northbound API, and strict network-level access controls to the controller.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. A company wants to ensure all branch office WAN traffic is encrypted without manually configuring VPN tunnels at each site. Which technology addresses this?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. MPLS — provides dedicated, label-switched WAN paths that are inherently private</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. iSCSI — converges storage and network traffic to simplify WAN management</div>
+            <span class="quiz-correct">C. SD-WAN — provides automatic encrypted overlays with centralized management ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. SDN — centralizes routing decisions in a software controller at headquarters</div>
+          </div>
+          <div class="quiz-rationale">SD-WAN (Software-Defined WAN) automatically creates encrypted overlay tunnels between all branch sites and data centers — no manual per-site VPN configuration required. The centralized SD-WAN controller pushes encryption policies to all edge devices, ensuring consistent WAN encryption. MPLS provides dedicated private paths but is not encrypted by default and still requires per-site configuration. SDN is the broader category; SD-WAN is the specific WAN application. iSCSI is a storage convergence protocol unrelated to WAN encryption.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. Which protocol should be used to encrypt VoIP media streams (voice data) and which should be used for signaling?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. TLS for both media streams and signaling — it handles all VoIP encryption needs</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. IPSec for media streams; SIP for signaling</div>
+            <span class="quiz-correct">C. SRTP for media/voice streams; TLS for SIP signaling ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. SRTP for signaling; TLS for RTP media streams</div>
+          </div>
+          <div class="quiz-rationale">VoIP security requires two separate controls for two separate planes: SRTP (Secure RTP) encrypts the actual voice/audio payload carried by the RTP protocol — this is the media plane. TLS (Transport Layer Security) encrypts the SIP signaling messages that set up and control the call — this is the signaling plane. TLS cannot be used for RTP media because RTP requires real-time streaming semantics that TLS's connection model doesn't support well. SRTP is purpose-built for low-latency encrypted media transport. Both are required for complete VoIP security.</div>
+        </div>
+      </div>
+
+      <!-- Domain Complete Banner -->
+      <div class="section-card" style="background:linear-gradient(135deg,#0c4a6e,#0e7490);border-color:#0284c7">
+        <div class="text-center text-white">
+          <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-2">Domain 4 Complete</div>
+          <h2 class="text-xl font-bold mb-2">You've Finished Domain 4: Network Security</h2>
+          <p class="text-sky-200 text-sm mb-4">7 lessons covering OSI layers, firewalls, VPN/TLS, wireless, email/DNS security, network attacks, and VoIP/SDN. Review the key themes: match every attack to an OSI layer, every control to its layer, and separate signaling from media in VoIP. Then move on to Domain 5: Identity &amp; Access Management.</p>
+          <a href="domain-5-iam.html" class="inline-flex items-center gap-2 bg-white text-sky-800 font-bold text-sm px-5 py-2 rounded-lg hover:bg-sky-50">Continue to Domain 5: IAM →</a>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="d4-lesson-06-network-attacks.html" class="nav-btn nav-prev">← Lesson 06: Network Attacks</a>
+        <a href="domain-5-iam.html" class="nav-btn nav-next">Domain 5: IAM →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

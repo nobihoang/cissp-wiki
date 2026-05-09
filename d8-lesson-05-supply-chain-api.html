@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D8 Lesson 05: Supply Chain &amp; API Security | CISSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .callout-exam { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-exam .ct { font-weight: 700; color: #b45309; display: block; margin-bottom: .4rem; }
+    .callout-exam .ct::before { content: "⚡ "; }
+    .callout-action { border-left: 4px solid #10b981; background: #ecfdf5; color: #065f46; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-action .ct { font-weight: 700; color: #047857; display: block; margin-bottom: .4rem; }
+    .callout-action .ct::before { content: "🚀 "; }
+    .quiz-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1.25rem; margin: .75rem 0; }
+    .quiz-correct { background: #f0fdf4; border-left: 3px solid #10b981; padding: .3rem .75rem; border-radius: .25rem; font-weight: 600; color: #065f46; display: block; margin: .2rem 0; }
+    .quiz-rationale { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: .85rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+    .section-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .nav-prev { background: #f1f5f9; color: #475569; }
+    .nav-next { background: #be123c; color: white; }
+    code { background: #1e293b; color: #e2e8f0; padding: .1rem .35rem; border-radius: .2rem; font-family: monospace; font-size: .85rem; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col fixed top-0 left-0 h-screen z-20">
+    <div class="p-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-3 transition-colors">
+        ← Master Index
+      </a>
+      <div class="text-white font-bold text-sm leading-tight">D8: Software Dev Security</div>
+      <div class="text-slate-500 text-xs mt-1">5 Lessons · 11%</div>
+    </div>
+    <nav class="sidebar-nav flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider px-2 py-1">Lessons</div>
+      <a href="d8-lesson-01-sdlc.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">01</span> Secure SDLC
+      </a>
+      <a href="d8-lesson-02-secure-coding.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">02</span> Secure Coding
+      </a>
+      <a href="d8-lesson-03-devsecops.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">03</span> DevSecOps
+      </a>
+      <a href="d8-lesson-04-threat-modeling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">04</span> Threat Modeling
+      </a>
+      <a href="d8-lesson-05-supply-chain-api.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-rose-700 text-white font-semibold">
+        <span class="text-rose-300 text-xs w-5">05</span> Supply Chain &amp; API
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-rose-900 to-pink-700 text-white px-10 py-10">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-3">
+          <a href="domain-8-software-development.html" class="text-rose-300 hover:text-white text-sm transition-colors">Domain 8</a>
+          <span class="text-rose-500">›</span>
+          <span class="text-rose-200 text-sm">Domain 8 · Lesson 5 of 5</span>
+        </div>
+        <h1 class="text-3xl font-extrabold mb-1">Supply Chain Security, API &amp; Database Security</h1>
+        <p class="text-rose-200 text-base">Bảo mật Chuỗi cung ứng, API &amp; Cơ sở dữ liệu</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 px-10 py-8 max-w-4xl w-full">
+
+      <!-- Supply Chain Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Software Supply Chain Security</h2>
+        <div class="grid grid-cols-2 gap-6 mb-4">
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 text-sm">SBOM — Software Bill of Materials</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">Complete inventory of ALL software components: first-party code + all direct and transitive dependencies. The security value: when a new CVE is announced, SBOM enables instant impact assessment — "Are we affected?"</p>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-3 mb-2">
+              <p class="text-xs font-bold text-green-800">Go SBOM generation</p>
+              <code class="text-xs block mt-1">go list -m all &gt; sbom.txt</code>
+              <p class="text-xs text-green-600 mt-1">Generates all Go module versions. Cross-reference with govulncheck for CVE status.</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+              <p class="text-xs font-bold text-blue-800">US Executive Order 14028 (2021)</p>
+              <p class="text-xs text-blue-700 mt-1">Requires SBOM for all software sold to US federal government. BSP/SBV may adopt similar requirements for Philippine/Vietnamese fintech.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 text-sm">Dependency Security Controls</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">PIN</span>
+                <span>Pin exact versions — Go <code>go.sum</code> contains SHA-256 hash of each module. Modification = build fails with checksum mismatch.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">SCAN</span>
+                <span>govulncheck checks reachable vulnerabilities in Go module graph — not just "does the package have a CVE" but "is the vulnerable function called?"</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">SIGN</span>
+                <span>Container images signed with cosign after CI build — verifies image provenance before ArgoCD deploys to production.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="bg-rose-100 text-rose-700 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5">SLSA</span>
+                <span>Supply chain Levels for Software Artifacts — maturity framework (Levels 0–4) for build provenance, hermetic builds, and auditable pipelines.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 mb-3 text-sm">Real-World Supply Chain Attacks</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Attack</th>
+              <th>Year</th>
+              <th>Method</th>
+              <th>Lesson</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">SolarWinds</td>
+              <td>2020</td>
+              <td>Attacker compromised software BUILD PIPELINE — malicious update shipped to 18,000+ customers via legitimate signed update</td>
+              <td>Secure the build pipeline itself, not just the code</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Log4Shell (Log4j)</td>
+              <td>2021</td>
+              <td>Critical RCE in widely-used Java logging library (CVE-2021-44228) — JNDI lookup in log messages</td>
+              <td>SBOM enables "are we affected?" in minutes, not days</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">XZ Utils Backdoor</td>
+              <td>2024</td>
+              <td>Attacker gained maintainer trust over years, then planted backdoor in compression library used by OpenSSH</td>
+              <td>Even trusted maintainers can be compromised; pin by digest</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Dependency Confusion</td>
+              <td>2021+</td>
+              <td>Attacker publishes public npm/PyPI package with same name as company's internal private package — package manager fetches public version</td>
+              <td>Namespace private packages; configure package manager to prefer internal registry</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- OWASP API Top 10 -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">OWASP API Top 10 — Most Relevant for FinTech Company X</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Platform C / FinTech Company X Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-rose-700">API1</td>
+              <td class="font-semibold">BOLA<br><span class="text-xs font-normal text-slate-500">Broken Object Level Auth</span></td>
+              <td>Access another user's resource by changing object ID in the request</td>
+              <td>Customer A accesses Customer B's loan by changing <code>loan_id=456</code> to <code>loan_id=789</code> in API call</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-orange-700">API2</td>
+              <td class="font-semibold">Broken Authentication</td>
+              <td>Weak authentication — missing token validation, exposed credentials, broken token refresh</td>
+              <td>Unprotected internal API endpoint accessible without auth token</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-yellow-700">API3</td>
+              <td class="font-semibold">Broken Object Property Level Auth</td>
+              <td>API returns excess data fields that the caller shouldn't see — over-exposure</td>
+              <td>Returning full credit score object (including internal scoring factors) when caller only needs approve/reject decision</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-green-700">API4</td>
+              <td class="font-semibold">Unrestricted Resource Consumption</td>
+              <td>No rate limiting → DoS via exhausting API quota or compute resources</td>
+              <td>OTP endpoint without 5/hour limit — attacker enumerates all phone numbers, floods SMS gateway</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-blue-700">API5</td>
+              <td class="font-semibold">BFLA<br><span class="text-xs font-normal text-slate-500">Broken Function Level Auth</span></td>
+              <td>Regular user accesses admin-level function by calling privileged API endpoint</td>
+              <td>Customer calling <code>GET /admin/loans</code> — endpoint not protected by role check, returns all customers' loans</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-purple-700">API6</td>
+              <td class="font-semibold">Unrestricted Access to Sensitive Business Flows</td>
+              <td>Business logic abuse — attacking valid API flows at scale</td>
+              <td>Requesting unlimited OTPs to enumerate valid phone numbers in Platform C's customer database</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-4 grid grid-cols-2 gap-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <p class="text-sm font-bold text-red-900 mb-2">BOLA Prevention (Most Critical)</p>
+            <p class="text-xs text-red-700 mb-2">Every loan query must include both tenant AND user ownership checks:</p>
+            <code class="text-xs block bg-red-900 text-red-200 p-2 rounded">
+              WHERE tenant_id = $tenantID<br>
+              AND applicant_id = $currentUserID<br>
+              -- NEVER trust user-provided loan_id alone
+            </code>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <p class="text-sm font-bold text-blue-900 mb-2">BOLA vs BFLA — Key Distinction</p>
+            <p class="text-xs text-blue-700 mb-1"><strong>BOLA (API1):</strong> Access another user's DATA — horizontal privilege escalation at the object level. "I can read your loan."</p>
+            <p class="text-xs text-blue-700"><strong>BFLA (API5):</strong> Access a privileged FUNCTION — vertical privilege escalation. "I can call the admin loan approval function."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Database Security: Aggregation, Inference &amp; Polyinstantiation</h2>
+        <div class="grid grid-cols-3 gap-4 mb-4">
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h3 class="font-semibold text-slate-800 text-sm mb-2">Aggregation Attack</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Combining individually non-sensitive data points to infer sensitive information.</p>
+            <div class="mt-2 bg-white border border-slate-200 rounded p-2">
+              <p class="text-xs text-slate-500">Non-sensitive alone:</p>
+              <p class="text-xs text-slate-700">Name + Company + DOB + City</p>
+              <p class="text-xs text-rose-600 font-semibold mt-1">Combined = PII sufficient to steal identity — even without SSN or ID number</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h3 class="font-semibold text-slate-800 text-sm mb-2">Inference Attack</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Inferring sensitive data from authorized query results.</p>
+            <div class="mt-2 bg-white border border-slate-200 rounded p-2">
+              <p class="text-xs text-slate-500">Example:</p>
+              <p class="text-xs text-slate-700">"No results returned" for a credit query leaks that the person EXISTS but has poor credit — actionable intelligence even without seeing the actual score</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h3 class="font-semibold text-slate-800 text-sm mb-2">Polyinstantiation</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Same primary key exists at multiple classification levels with different values — prevents inference attacks in classified systems.</p>
+            <div class="mt-2 bg-white border border-slate-200 rounded p-2">
+              <p class="text-xs text-slate-500">Example:</p>
+              <p class="text-xs text-slate-700">employee_id=42 shows "Analyst" to SECRET users; shows "Engineer" to TOP SECRET users — leaking the existence of different data would itself be a security violation</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 mb-3 text-sm">Database Security Controls</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Purpose</th>
+              <th>Platform C Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Database Views</td>
+              <td>Virtual table that restricts visible columns/rows — different users see different data from the same underlying table</td>
+              <td>Partner D partner API sees only Partner D tenant's loans via a view — no direct table access</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Row-Level Security (RLS)</td>
+              <td>PostgreSQL automatically filters rows based on current user context — transparent to application</td>
+              <td><code>FORCE ROW LEVEL SECURITY</code> on all customer-data tables — multi-tenant isolation enforced at DB layer</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Database Triggers</td>
+              <td>Automatic action on INSERT/UPDATE/DELETE — can enforce business rules and generate audit records</td>
+              <td>Audit trigger: every UPDATE to loan_status writes to immutable audit_log table with user, timestamp, old/new value</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Encryption at Rest</td>
+              <td>Encrypted data files — compromise of disk or backup doesn't expose plaintext PII</td>
+              <td>Root cause of TS production incident: missing encryption at rest. Now: AES-256 applied at application layer before write.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Key Terms</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">SBOM</span>
+            <p class="text-slate-500 text-xs mt-1">Software Bill of Materials — complete component inventory enabling rapid CVE impact assessment</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">SLSA</span>
+            <p class="text-slate-500 text-xs mt-1">Supply chain Levels for Software Artifacts — maturity framework (0–4) for build and artifact provenance</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Dependency Confusion</span>
+            <p class="text-slate-500 text-xs mt-1">Attacker publishes public package with same name as internal private package — mitigation: namespace private packages</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">BOLA (API1)</span>
+            <p class="text-slate-500 text-xs mt-1">Broken Object Level Authorization — horizontal privilege escalation by changing object ID in API request</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">BFLA (API5)</span>
+            <p class="text-slate-500 text-xs mt-1">Broken Function Level Authorization — vertical privilege escalation by calling admin API functions as regular user</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Polyinstantiation</span>
+            <p class="text-slate-500 text-xs mt-1">Same primary key at multiple classification levels with different values — prevents inference attacks in classified databases</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Aggregation Attack</span>
+            <p class="text-slate-500 text-xs mt-1">Combining non-sensitive fields to infer sensitive data — mitigation: data minimization, query result limiting</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Row-Level Security</span>
+            <p class="text-slate-500 text-xs mt-1">PostgreSQL RLS automatically filters rows based on current user — enforces multi-tenant isolation at DB layer</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Inference Attack</span>
+            <p class="text-slate-500 text-xs mt-1">Inferring sensitive data from patterns in authorized query results (e.g., empty result set reveals information)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Lesson 05</span>
+        <ol class="space-y-2 mt-1 text-sm">
+          <li><strong>1.</strong> BOLA (API1) = Broken Object Level Authorization = horizontal privilege escalation at the object level. It is the most common API vulnerability. "Customer accesses another customer's data" = BOLA.</li>
+          <li><strong>2.</strong> SBOM enables rapid CVE impact assessment — "are we affected by Log4Shell?" answered in minutes with SBOM, days without it. US EO 14028 makes SBOM mandatory for federal software.</li>
+          <li><strong>3.</strong> Dependency confusion: attacker publishes to public registry with same name as your private package. Mitigation: namespace your packages (e.g., <code>@trustingsocial/pkg-name</code>) and configure package managers to prefer internal registry.</li>
+          <li><strong>4.</strong> Polyinstantiation prevents INFERENCE attacks in databases — the same primary key has different values at different classification levels. CISSP may present this as a MAC (Mandatory Access Control) database concept.</li>
+          <li><strong>5.</strong> BOLA vs BFLA: BOLA = accessing another user's OBJECT (data row) — horizontal. BFLA = accessing a privileged FUNCTION (admin endpoint) — vertical. Both are authorization failures, but at different levels.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Platform C/FinTech Company X Supply Chain &amp; API Security</span>
+        <div class="text-sm space-y-2 leading-relaxed">
+          <p><strong>(1) Generate SBOM for all Platform C services:</strong><br>
+          <code>go list -m all &gt; sbom.txt</code> — commit to repo root. Update automatically via CI on every dependency change. When next CVE is announced, cross-reference SBOM instead of manually checking each service.</p>
+          <p><strong>(2) BOLA prevention — server-side ownership enforcement:</strong><br>
+          Every loan query must include: <code>WHERE tenant_id = $tenantID AND applicant_id = $currentUserID</code>. Never trust the <code>loan_id</code> from the request URL to scope the query — always re-validate ownership server-side.</p>
+          <p><strong>(3) Partner D B2B API BOLA check:</strong><br>
+          Partner D partner API can only query Partner D's own loans. Validate <code>partner_id = 'Partner D'</code> on every Partner D API call — a B2B partner should never be able to query another partner's loan data by guessing loan IDs.</p>
+          <p><strong>(4) Rate limiting audit:</strong><br>
+          Verify ALL public Platform C endpoints have rate limiting at Kubernetes-level (nginx-ingress rate limit) or CloudFlare WAF level. Not just the OTP endpoint — all endpoints including KYC initiation, loan application, and partner callbacks.</p>
+          <p><strong>(5) PostgreSQL RLS verification:</strong><br>
+          Verify Row-Level Security policies are enabled with <code>FORCE ROW LEVEL SECURITY</code> on all customer-data tables. This prevents a service with elevated DB role from bypassing tenant isolation accidentally.</p>
+          <p class="font-semibold">Root cause reminder: the TS production PII incident was unencrypted data at rest — a code-level failure. RLS + encryption at rest are the two database security controls to verify in every new Platform C service.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q1: A customer accesses another customer's loan data by changing <code>loan_id=456</code> to <code>loan_id=789</code> in the API URL. Which OWASP API category is this?</p>
+          <span class="quiz-correct">A: BOLA (API1 — Broken Object Level Authorization). This is horizontal privilege escalation — the attacker stays at the same privilege level (customer) but accesses another user's object (loan). Mitigation: server-side ownership validation on every query.</span>
+          <div class="quiz-rationale">BOLA is the #1 most common API vulnerability. The key indicator: an ID in the request is changed to access a different user's resource. BOLA = horizontal (same privilege level, different object). BFLA = vertical (higher privilege function). This distinction is critical for CISSP exam and for API security design.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q2: When Log4Shell (Log4j CVE-2021-44228) was announced, how does an SBOM help compared to not having one?</p>
+          <span class="quiz-correct">A: With SBOM: query the inventory — "Do any of our services depend on log4j-core?" — answered in minutes. Without SBOM: manually inspect every service's dependency tree, check each config file, and interview each team — takes days, during which the vulnerability may be actively exploited.</span>
+          <div class="quiz-rationale">Log4Shell was a critical RCE (Remote Code Execution) in a library used by millions of Java applications. Organizations with SBOM responded in hours (patch or workaround applied). Those without SBOM spent days just determining their exposure. SBOM is now required by US Executive Order 14028 for software sold to the US government.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q3: Explain a dependency confusion attack and how private package namespacing prevents it.</p>
+          <span class="quiz-correct">A: Attacker discovers a company uses an internal package named "aula-utils" (no namespace). Attacker publishes a malicious package named "aula-utils" to the public npm/PyPI registry. Package managers that check public registries first install the attacker's version. Fix: namespace private packages as "@trustingsocial/aula-utils" — public registries don't accept namespaced packages from non-owners.</span>
+          <div class="quiz-rationale">Dependency confusion (also called namespace confusion) exploits how package managers resolve package names. The mitigation has two parts: (1) namespace private packages with a company-specific prefix, and (2) configure package manager (npm, pip, go) to prefer the internal registry for your namespace. This was first demonstrated at scale by security researcher Alex Birsan in 2021, affecting Microsoft, Apple, Tesla, and others.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q4: Give an example of an aggregation attack where no individual field is sensitive but combined they are?</p>
+          <span class="quiz-correct">A: In Platform C's database: customer name (public), employer name (from eKYC, semi-public), date of birth (semi-public), home city (from address on file), and loan amount (internal). Each field alone is not highly sensitive. Combined, they uniquely identify a person and reveal their financial status — sufficient for identity theft or targeted fraud without needing their ID number.</span>
+          <div class="quiz-rationale">Aggregation attacks exploit the principle of data minimization. The countermeasure: apply access controls not just at the field level but at the combination level — enforce need-to-know for combinations of fields. Database views can restrict what fields are queryable together. This is especially relevant for Platform C's B2B API where partners (Partner D) should only see the minimum fields needed for their integration.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q5: What Platform C security requirement does PostgreSQL Row-Level Security enforce, and what does <code>FORCE ROW LEVEL SECURITY</code> add?</p>
+          <span class="quiz-correct">A: RLS enforces multi-tenant data isolation — a query run by service A automatically only returns rows belonging to service A's tenant, without the application needing to add <code>WHERE tenant_id=...</code> to every query. <code>FORCE ROW LEVEL SECURITY</code> ensures that even a database superuser role (used by the application with elevated permissions) cannot bypass the policy — tenant isolation holds at ALL privilege levels.</span>
+          <div class="quiz-rationale">Without <code>FORCE ROW LEVEL SECURITY</code>, a PostgreSQL table owner or superuser bypasses RLS policies by default — a service using a high-privilege role could inadvertently query cross-tenant data. This is a defense-in-depth measure: even if application-level tenant_id filtering has a bug, the database layer still enforces isolation. This maps to the security principle of defense in depth and least privilege.</div>
+        </div>
+
+      </div>
+
+      <!-- Domain 8 Complete Banner -->
+      <div class="section-card bg-gradient-to-r from-rose-50 to-pink-50 border-rose-200">
+        <div class="text-center py-4">
+          <div class="text-3xl mb-2">✓</div>
+          <h2 class="text-xl font-extrabold text-rose-900 mb-2">Domain 8 Complete</h2>
+          <p class="text-rose-700 text-sm max-w-xl mx-auto leading-relaxed">You have covered all 5 lessons of Domain 8: Software Development Security — the domain that maps most directly to your daily work as EM at FinTech Company X. SDLC security gates, secure coding in Go/Java, DevSecOps pipelines, STRIDE threat modeling, and supply chain security are all live concerns for Platform C and Platform A.</p>
+          <div class="mt-4 flex gap-3 justify-center">
+            <a href="domain-8-software-development.html" class="nav-btn nav-prev">← D8 Overview</a>
+            <a href="index.html" class="nav-btn nav-next">Back to Master Index →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-6 pt-6 border-t border-slate-200">
+        <a href="d8-lesson-04-threat-modeling.html" class="nav-btn nav-prev">← Lesson 04: Threat Modeling</a>
+        <a href="index.html" class="nav-btn nav-next">Back to Master Index →</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

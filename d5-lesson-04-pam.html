@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D5 L4: Privileged Access Management | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-5-iam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D5: IAM Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-teal-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D5: IAM · 5 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d5-lesson-01-authentication.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Authentication &amp; MFA</a></li>
+        <li><a href="d5-lesson-02-sso-federation.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 SSO &amp; Federation</a></li>
+        <li><a href="d5-lesson-03-access-control-models.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Access Control Models</a></li>
+        <li><a href="d5-lesson-04-pam.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#0f766e;">04 Privileged Access Mgmt</a></li>
+        <li><a href="d5-lesson-05-identity-lifecycle.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Identity Lifecycle</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-teal-600">Home</a>
+        <span>›</span>
+        <a href="domain-5-iam.html" class="hover:text-teal-600">Domain 5: IAM</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 4: Privileged Access Management</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%);">
+        <p class="text-teal-300 text-sm font-semibold mb-1">Domain 5 · Lesson 4 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">Privileged Access Management</h1>
+        <p class="text-teal-200 font-medium">Quản lý Truy cập Đặc quyền</p>
+      </div>
+
+      <!-- Privileged Account Types -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Privileged Account Types &amp; Controls</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Risk Level</th>
+                <th>Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-slate-700">Local Admin</strong></td>
+                <td><span class="bg-orange-100 text-orange-700 text-xs font-semibold px-2 py-0.5 rounded">High</span></td>
+                <td>Disable default admin accounts; vault-rotate; use named accounts</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">Domain Admin</strong></td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">Critical</span></td>
+                <td>Use only via PAW; session recording; minimal use; never for email/web browsing</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">Service Accounts</strong></td>
+                <td><span class="bg-orange-100 text-orange-700 text-xs font-semibold px-2 py-0.5 rounded">High</span></td>
+                <td>Vault auto-rotation; least privilege; never interactive login; no shared credentials</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">Emergency (Break-Glass)</strong></td>
+                <td><span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">Necessary Risk</span></td>
+                <td>Sealed in Vault; use triggers immediate alert; dual control required; every use reviewed</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">Shared Accounts</strong></td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">Unacceptable</span></td>
+                <td>Eliminate — assign individual named accounts; shared = no individual accountability = audit failure</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAM Controls -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">PAM Controls</h2>
+        <div class="space-y-4">
+          <div class="flex gap-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-teal-600 text-white text-xs font-bold flex items-center justify-center">JIT</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Just-In-Time (JIT) Access</p>
+              <p class="text-sm text-slate-600">Request → approval → temporary credential granted → auto-revoke after task completes. Limits the exposure window — credential only exists when needed.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-teal-600 text-white text-xs font-bold flex items-center justify-center">PAW</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Privileged Access Workstation (PAW)</p>
+              <p class="text-sm text-slate-600">Dedicated hardened workstation used only for admin tasks. No email, no web browsing, no regular user activity allowed. Prevents lateral movement from a compromised admin session.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-teal-600 text-white text-xs font-bold flex items-center justify-center">REC</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Session Recording</p>
+              <p class="text-sm text-slate-600">All privileged sessions are recorded (keystrokes, screen, commands). Prevents abuse by creating accountability and detects anomalous actions after the fact.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-teal-600 text-white text-xs font-bold flex items-center justify-center">VLT</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Vault-Managed Credentials</p>
+              <p class="text-sm text-slate-600">HashiCorp Vault auto-rotates service account passwords on a schedule. Engineers never see plaintext credentials — they request a short-lived lease. Rotation happens automatically regardless of staff changes.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-red-600 text-white text-xs font-bold flex items-center justify-center">BG</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Break-Glass Accounts</p>
+              <p class="text-sm text-slate-600">Emergency admin access for disaster scenarios. Sealed in Vault. Any use triggers an <strong>immediate security alert</strong>. Dual control required (two-person authorization). Every use is reviewed within 24 hours afterward.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SoD -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Separation of Duties in Privileged Access</h2>
+        <p class="text-sm text-slate-600 mb-3">Developer ≠ Deployer ≠ DB Admin — different people own different phases of the deployment pipeline to prevent any single person from having end-to-end control.</p>
+        <div class="flex flex-wrap gap-3">
+          <div class="bg-slate-100 rounded-lg px-4 py-3 text-center text-sm">
+            <p class="font-bold text-slate-700">Developer</p>
+            <p class="text-xs text-slate-500 mt-1">Writes code; no prod access</p>
+          </div>
+          <div class="flex items-center text-slate-400">→</div>
+          <div class="bg-teal-50 border border-teal-200 rounded-lg px-4 py-3 text-center text-sm">
+            <p class="font-bold text-teal-700">ArgoCD (automated)</p>
+            <p class="text-xs text-slate-500 mt-1">Deploys from approved Git SHA</p>
+          </div>
+          <div class="flex items-center text-slate-400">→</div>
+          <div class="bg-slate-100 rounded-lg px-4 py-3 text-center text-sm">
+            <p class="font-bold text-slate-700">DB Admin</p>
+            <p class="text-xs text-slate-500 mt-1">Schema changes only; no app logic</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 mt-3">Vault policies enforce further SoD — who can access what secrets is separate from who can deploy, and separate from who can run DB migrations.</p>
+      </div>
+
+      <!-- Kerberoasting -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Kerberoasting Attack</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <p class="font-bold text-red-700 text-sm mb-2">The Attack</p>
+            <ol class="text-sm text-slate-600 space-y-1 list-decimal list-inside">
+              <li>Attacker gains any domain user account</li>
+              <li>Requests Kerberos service tickets for service accounts (any domain user can do this)</li>
+              <li>Takes encrypted tickets offline for password cracking</li>
+              <li>Cracks weak service account passwords offline</li>
+              <li>Uses credentials for lateral movement</li>
+            </ol>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-lg p-4">
+            <p class="font-bold text-teal-700 text-sm mb-2">Defense</p>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li>• Long, complex, randomly generated service account passwords</li>
+              <li>• Automated rotation via Vault (password changes frequently)</li>
+              <li>• Minimize service accounts with Kerberos SPNs</li>
+              <li>• Monitor for unusual Kerberos ticket requests</li>
+              <li>• Prefer Managed Service Accounts (MSA) in Windows environments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">PAM</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">JIT Access</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">PAW</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Session Recording</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Break-Glass Account</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Service Account</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Vault</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Kerberoasting</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Least Privilege</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Separation of Duties</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>Shared accounts = no individual accountability = audit failure — always eliminate them and assign named individual accounts.</li>
+          <li>JIT access: provision only when needed, auto-revoke after — limits the exposure window vs permanent standing privileges.</li>
+          <li>Break-glass accounts: any use triggers an immediate alert — must be reviewed after every single use.</li>
+          <li>Vault auto-rotation: service accounts never have long-lived static passwords — engineers request short-lived leases.</li>
+          <li>PAW: dedicated admin workstation — no regular user activity (no email, no browsing) — prevents admin session compromise via phishing.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — FinTech Company X PAM</span>
+        <ol class="text-sm space-y-2 list-decimal list-inside">
+          <li><strong>Vault secrets:</strong> All service-to-service secrets (DB credentials, API keys, TLS certs) in Vault with auto-rotation. No static API keys in environment variables or .env files.</li>
+          <li><strong>ArgoCD deploy SoD:</strong> Engineers do NOT have kubectl exec access to production pods. All production changes go through ArgoCD from an approved Git SHA.</li>
+          <li><strong>Database access:</strong> No individual engineer has direct production DB access. All queries go through the application layer or an approved admin tool with session recording.</li>
+          <li><strong>Emergency DB access:</strong> Break-glass Vault policy — requires 2-person approval, session fully recorded, reviewed within 24 hours.</li>
+          <li><strong>Shared accounts audit:</strong> Remove all shared team accounts from admin portals (Bank A admin, eKYC Vendor dashboard, AML Vendor portal) — assign individual named accounts to each person.</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. A shared "admin" account is used by 5 engineers to access the production database. What security property does this violate?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Accountability — there is no individual audit trail. If data is modified or exfiltrated, you cannot determine which of the 5 engineers did it. Shared accounts eliminate non-repudiation.</span>
+            <div class="quiz-rationale">The 4th A (Accountability) requires that actions be traced to an individual identity. Shared accounts make this impossible — any of the 5 users could deny responsibility and you have no way to prove otherwise. This is an automatic audit failure for SOC 2, PCI-DSS, and BSP regulatory reviews. Solution: individual named accounts with individual session recording.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. JIT access vs permanent standing privileges — what is the key security advantage of JIT?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">JIT limits the credential exposure window. Permanent standing privileges exist 24/7 — if credentials are compromised, an attacker has indefinite access. JIT credentials only exist for the duration of the specific task, then are auto-revoked.</span>
+            <div class="quiz-rationale">Standing privileges are the norm but represent continuous risk. If an engineer's laptop is compromised, the attacker gains whatever standing privileges that engineer had — potentially for weeks until it's detected. JIT limits blast radius: even if credentials leak, they expire in hours or minutes. This is the core principle of Just-In-Time / Zero Standing Privilege.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. An engineer uses the break-glass account at 2am to restore a production database. What MUST happen next?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">The use should have triggered an immediate security alert at the time of use. After the incident: (1) the session recording must be reviewed, (2) the use must be formally documented with justification, (3) reviewed by security/management within 24 hours to confirm it was legitimate.</span>
+            <div class="quiz-rationale">Break-glass accounts are a necessary risk for disaster recovery, but they must not become a routine bypass. Every use triggers automatic alerts and must be formally reviewed afterward. The review asks: Was this a genuine emergency? Was the minimum necessary access used? Were any anomalous actions taken? If the use was unauthorized, this is a security incident. The password should also be rotated after every use.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. What makes service accounts vulnerable to Kerberoasting, and how does Vault auto-rotation mitigate this?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Kerberoasting is effective when service accounts have weak, static passwords — the attacker takes an encrypted Kerberos ticket offline and cracks it. Vault auto-rotation ensures service account passwords are strong (randomly generated) and change frequently — even if a ticket is captured, the cracked password may already be rotated before it can be used.</span>
+            <div class="quiz-rationale">Kerberoasting doesn't require special privileges — any domain user can request service tickets. The attack is offline (no network detection). Long, random passwords make cracking computationally infeasible. Frequent rotation (e.g., every 24 hours via Vault) means even if a ticket is cracked weeks later, the password is no longer valid. Vault also removes the human factor — no one knows the plaintext password, so it can't be phished or leaked.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. What is the purpose of a Privileged Access Workstation (PAW), and why can't an admin use their regular laptop for admin tasks?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">A PAW is a dedicated hardened workstation used only for admin tasks — no email, no web browsing, no general user activity. A regular laptop used for both email and admin work creates risk: a phishing email or malicious website could compromise the session, granting attackers access to admin credentials and the systems being administered.</span>
+            <div class="quiz-rationale">The threat model: admins are high-value targets. If an admin browses the web and gets a browser exploit, the attacker has their admin credentials. A PAW mitigates this by complete separation — admin tasks only happen on a machine with no attack surface from email/web. The PAW typically has no internet access except to admin-specific systems, no email client, no user-mode software installations. It's expensive in usability but appropriate for domain admins and equivalent privileges.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d5-lesson-03-access-control-models.html" class="nav-btn nav-prev">← Lesson 3: Access Control Models</a>
+        <a href="d5-lesson-05-identity-lifecycle.html" class="nav-btn" style="background:#0d9488;color:white;">Lesson 5: Identity Lifecycle →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

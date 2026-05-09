@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain 7: Security Operations | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+    .lesson-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:box-shadow .2s,transform .2s;text-decoration:none;display:block}
+    .lesson-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.1);transform:translateY(-2px)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 6 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="domain-7-security-operations.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">D7 Overview</a></li>
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">06 Physical &amp; Environmental</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Domain 7: Security Operations</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-8 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-2">CISSP Domain 7 · 13% of Exam Weight</p>
+        <h1 class="text-3xl font-extrabold mb-2">Security Operations</h1>
+        <p class="text-orange-200 font-medium text-lg mb-4">Vận hành Bảo mật</p>
+        <p class="text-orange-100 text-sm leading-relaxed max-w-2xl">Domain 7 covers the day-to-day security operations: incident response, digital forensics, monitoring, change management, and business continuity. This is where all the other domains get tested against reality.</p>
+        <div class="flex gap-4 mt-5">
+          <div class="bg-white bg-opacity-10 rounded-lg px-4 py-2 text-center">
+            <p class="text-xl font-extrabold text-white">6</p>
+            <p class="text-orange-200 text-xs">Lessons</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-lg px-4 py-2 text-center">
+            <p class="text-xl font-extrabold text-white">13%</p>
+            <p class="text-orange-200 text-xs">Exam Weight</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-lg px-4 py-2 text-center">
+            <p class="text-xl font-extrabold text-white">NIST</p>
+            <p class="text-orange-200 text-xs">800-61 / 800-34</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain overview -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">What This Domain Covers</h2>
+        <p class="text-sm text-slate-600 mb-4">Security Operations (Domain 7) is the largest domain by exam weight (13%). It tests your ability to handle real-world security events — detecting breaches, preserving evidence, maintaining monitoring, managing changes safely, and recovering from disasters.</p>
+        <div class="grid grid-cols-3 gap-3 text-sm">
+          <div class="bg-orange-50 border border-orange-200 rounded-lg p-3">
+            <p class="font-bold text-orange-800 mb-1">Incident Response</p>
+            <p class="text-orange-700 text-xs">NIST 800-61 lifecycle, CIRT, breach notification timelines</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="font-bold text-amber-800 mb-1">Digital Forensics</p>
+            <p class="text-amber-700 text-xs">Order of volatility, chain of custody, forensic imaging</p>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+            <p class="font-bold text-yellow-800 mb-1">Monitoring &amp; SIEM</p>
+            <p class="text-yellow-700 text-xs">SOC tiers, MTTD/MTTR, threat hunting, MITRE ATT&amp;CK</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="font-bold text-green-800 mb-1">Change Management</p>
+            <p class="text-green-700 text-xs">CAB, GitOps, patch management, configuration drift</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="font-bold text-blue-800 mb-1">BCP &amp; DRP</p>
+            <p class="text-blue-700 text-xs">RTO, RPO, MTD, hot/warm/cold sites, backup strategies</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="font-bold text-slate-800 mb-1">Physical &amp; Environmental</p>
+            <p class="text-slate-700 text-xs">CCTV, fire suppression, UPS, media sanitization</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson grid -->
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Lessons — Domain 7</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+        <a href="d7-lesson-01-incident-response.html" class="lesson-card">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="background:#c2410c;">01</div>
+            <div>
+              <p class="font-bold text-slate-800 mb-1">Incident Response Lifecycle</p>
+              <p class="text-xs text-slate-500 mb-2">NIST SP 800-61 Rev 2 — 6-phase IR process, severity levels, breach notification (GDPR / PH DPA)</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-orange-100 text-orange-700 text-xs font-medium px-2 py-0.5 rounded-full">CIRT</span>
+                <span class="bg-orange-100 text-orange-700 text-xs font-medium px-2 py-0.5 rounded-full">Containment</span>
+                <span class="bg-orange-100 text-orange-700 text-xs font-medium px-2 py-0.5 rounded-full">P1-P4</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="d7-lesson-02-digital-forensics.html" class="lesson-card">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="background:#b45309;">02</div>
+            <div>
+              <p class="font-bold text-slate-800 mb-1">Digital Forensics &amp; Investigations</p>
+              <p class="text-xs text-slate-500 mb-2">Order of volatility, chain of custody, forensic imaging, anti-forensics, cloud forensics</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-amber-100 text-amber-700 text-xs font-medium px-2 py-0.5 rounded-full">Volatility</span>
+                <span class="bg-amber-100 text-amber-700 text-xs font-medium px-2 py-0.5 rounded-full">Chain of Custody</span>
+                <span class="bg-amber-100 text-amber-700 text-xs font-medium px-2 py-0.5 rounded-full">Legal Hold</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="d7-lesson-03-monitoring-siem.html" class="lesson-card">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="background:#a16207;">03</div>
+            <div>
+              <p class="font-bold text-slate-800 mb-1">Monitoring, SIEM &amp; Threat Hunting</p>
+              <p class="text-xs text-slate-500 mb-2">SOC tiers, MTTD/MTTR, alert fatigue, MITRE ATT&amp;CK, IOC vs IOA, threat intelligence types</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded-full">SIEM</span>
+                <span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded-full">MTTD</span>
+                <span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded-full">Threat Hunting</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="d7-lesson-04-change-management.html" class="lesson-card">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="background:#065f46;">04</div>
+            <div>
+              <p class="font-bold text-slate-800 mb-1">Change, Patch &amp; Configuration Mgmt</p>
+              <p class="text-xs text-slate-500 mb-2">CAB, standard/normal/emergency changes, GitOps, CMDB, patch SLAs, virtual patching</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">CAB</span>
+                <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">GitOps</span>
+                <span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">CVSS SLA</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="d7-lesson-05-bcp-drp.html" class="lesson-card">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="background:#1e40af;">05</div>
+            <div>
+              <p class="font-bold text-slate-800 mb-1">Business Continuity &amp; Disaster Recovery</p>
+              <p class="text-xs text-slate-500 mb-2">BCP vs DRP, RTO/RPO/MTD, hot/warm/cold sites, BCP testing types, 3-2-1 backup</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full">RTO</span>
+                <span class="bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full">RPO</span>
+                <span class="bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full">Hot Site</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="d7-lesson-06-physical-ops.html" class="lesson-card">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="background:#374151;">06</div>
+            <div>
+              <p class="font-bold text-slate-800 mb-1">Physical Security &amp; Environmental</p>
+              <p class="text-xs text-slate-500 mb-2">CCTV, visitor management, fire suppression (CO2!), UPS/generator, media sanitization</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-0.5 rounded-full">CCTV</span>
+                <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-0.5 rounded-full">UPS</span>
+                <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-0.5 rounded-full">Destruction Cert</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Key exam themes -->
+      <div class="callout-exam">
+        <span class="ct">Key Exam Themes for Domain 7</span>
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li>IR phase order: Preparation → Detection → <strong>Containment</strong> → Eradication → Recovery → Lessons Learned</li>
+          <li>Evidence collection: order of volatility (RAM before disk); chain of custody is mandatory</li>
+          <li>SIEM correlates; SOC responds; threat hunting is proactive (not reactive)</li>
+          <li>Emergency changes still require expedited approval — not "no approval"</li>
+          <li>RTO must be ≤ MTD — the business sets MTD, IT must meet it</li>
+          <li>CO2 fire suppression: evacuate personnel BEFORE activation</li>
+        </ul>
+      </div>
+
+      <!-- Work application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Context — Domain 7 Relevance</span>
+        <div class="text-sm space-y-2">
+          <p><strong>PII incident:</strong> Production shutdown = Containment phase. InfoSec sign-off before redeployment = formal Recovery gate. This is textbook NIST 800-61 in practice.</p>
+          <p><strong>Datadog monitoring:</strong> Error rate, latency, and Kafka lag alerts = SIEM-equivalent for Platform C. MTTD target for P1 incidents should be &lt;15 minutes.</p>
+          <p><strong>ArgoCD GitOps:</strong> Every deployment via Git commit = auditable change management satisfying CAB requirements for standard changes.</p>
+          <p><strong>Bank A/Partner A SLAs:</strong> High availability commitments → RTO and RPO targets. Lending downtime = direct revenue and regulatory exposure.</p>
+          <p><strong>HashiCorp Vault:</strong> Audit logs for all secret access → forensic evidence trail if credentials are compromised.</p>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="domain-6-security-assessment.html" class="nav-btn nav-prev">← Domain 6: Assessment</a>
+        <a href="d7-lesson-01-incident-response.html" class="nav-btn nav-next">Start: Lesson 1 →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

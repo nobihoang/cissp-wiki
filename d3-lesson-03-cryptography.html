@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L03: Cryptography Fundamentals | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+    .status-broken{background:#fee2e2;color:#991b1b;padding:.1rem .4rem;border-radius:.25rem;font-size:.7rem;font-weight:700}
+    .status-ok{background:#dcfce7;color:#166534;padding:.1rem .4rem;border-radius:.25rem;font-size:.7rem;font-weight:700}
+    .status-depr{background:#fef9c3;color:#854d0e;padding:.1rem .4rem;border-radius:.25rem;font-size:.7rem;font-weight:700}
+    .crypto-flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+    .crypto-box{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:.5rem;padding:.4rem .75rem;font-size:.8rem;font-weight:600;color:#334155}
+    .crypto-arrow{color:#94a3b8;font-weight:bold}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 3 of 6</div>
+      <h1 class="text-3xl font-extrabold mb-1">Cryptography Fundamentals</h1>
+      <p class="text-violet-200 text-sm">Mật mã học Cơ bản</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">Symmetric Encryption</span>
+          <span class="term-badge">AES</span>
+          <span class="term-badge">ECB</span>
+          <span class="term-badge">CTR</span>
+          <span class="term-badge">GCM</span>
+          <span class="term-badge">Asymmetric Encryption</span>
+          <span class="term-badge">RSA</span>
+          <span class="term-badge">ECC</span>
+          <span class="term-badge">Diffie-Hellman</span>
+          <span class="term-badge">HMAC</span>
+          <span class="term-badge">SHA-256</span>
+          <span class="term-badge">Salt</span>
+          <span class="term-badge">Birthday Attack</span>
+          <span class="term-badge">Rainbow Table</span>
+          <span class="term-badge">Hybrid Cryptography</span>
+          <span class="term-badge">Shor's Algorithm</span>
+        </div>
+      </div>
+
+      <!-- THE #1 EXAM TRAP -->
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-5">
+        <p class="font-bold text-red-800 text-sm mb-2">Most Common Exam Trap — Memorize This</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-white rounded-lg p-3 border border-red-100">
+            <div class="font-bold text-slate-800 mb-1">Asymmetric Encryption Direction</div>
+            <div class="text-slate-700"><strong class="text-blue-700">PUBLIC key</strong> encrypts (anyone can send encrypted data)</div>
+            <div class="text-slate-700"><strong class="text-emerald-700">PRIVATE key</strong> decrypts (only owner can read it)</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-red-100">
+            <div class="font-bold text-slate-800 mb-1">Digital Signature Direction</div>
+            <div class="text-slate-700"><strong class="text-emerald-700">PRIVATE key</strong> signs (signer proves identity)</div>
+            <div class="text-slate-700"><strong class="text-blue-700">PUBLIC key</strong> verifies (anyone can verify the signature)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYMMETRIC -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Symmetric Encryption</h2>
+        <p class="text-slate-600 text-sm mb-4">Same key is used for both encryption and decryption. Fast for large data — but how do you securely share the key? This is the key distribution problem solved by asymmetric cryptography.</p>
+
+        <table>
+          <thead>
+            <tr><th>Algorithm</th><th>Key Size</th><th>Status</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">AES</td>
+              <td>128 / 192 / 256-bit</td>
+              <td><span class="status-ok">CURRENT STANDARD</span></td>
+              <td>Platform C uses AES-256-CTR for PII field encryption. NIST-approved since 2001.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">DES</td>
+              <td>56-bit</td>
+              <td><span class="status-broken">BROKEN (1998)</span></td>
+              <td>Cracked in 22 hours by EFF. Never use. Too short a key.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">3DES</td>
+              <td>112 / 168-bit</td>
+              <td><span class="status-depr">DEPRECATED 2024</span></td>
+              <td>Three rounds of DES. Legacy systems only. NIST retired it.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">RC4</td>
+              <td>Variable</td>
+              <td><span class="status-broken">BROKEN</span></td>
+              <td>Stream cipher. Multiple biases. Prohibited in TLS since RFC 7465.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-5 mb-3">AES Modes of Operation</h3>
+        <table>
+          <thead>
+            <tr><th>Mode</th><th>How It Works</th><th>Security</th><th>Best For</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-red-700">ECB</td>
+              <td>Each block encrypted independently with same key</td>
+              <td><span class="status-broken">INSECURE</span> — identical plaintext blocks produce identical ciphertext (pattern visible)</td>
+              <td>Never use for sensitive data. Demo only.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">CBC</td>
+              <td>Each block XOR'd with previous ciphertext block before encryption</td>
+              <td>Better than ECB — no patterns. Requires padding. Sequential only.</td>
+              <td>File encryption. Not streaming.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-violet-700">CTR</td>
+              <td>Encrypts a counter + nonce to produce keystream; XOR with plaintext</td>
+              <td>Good. Parallelizable. <strong>Nonce must be unique per encryption or security breaks.</strong></td>
+              <td>Platform C PII field encryption. Streaming data.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-emerald-700">GCM</td>
+              <td>CTR mode + GHASH authentication tag</td>
+              <td>Best — provides BOTH confidentiality AND authenticity (AEAD). Detects tampering.</td>
+              <td>TLS 1.3, APIs, authenticated encryption.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3 text-sm text-red-900">
+          <strong>AES-CTR Nonce Rule:</strong> The nonce (number used once) MUST be unique for every single encryption operation using the same key. If the same nonce is reused with the same key, an attacker can XOR two ciphertexts to recover the plaintext. In Platform C, nonces are generated with <code class="bg-red-100 px-1 rounded font-mono">crypto/rand</code> — never sequential integers or timestamps.
+        </div>
+      </div>
+
+      <!-- ASYMMETRIC -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Asymmetric Encryption</h2>
+        <p class="text-slate-600 text-sm mb-4">Different keys for encryption and decryption — a mathematically related public/private key pair. Solves the key distribution problem. Slower than symmetric — used for key exchange, not bulk data.</p>
+
+        <table>
+          <thead>
+            <tr><th>Algorithm</th><th>Mathematical Basis</th><th>Typical Key Size</th><th>Primary Use</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">RSA</td>
+              <td>Integer factorization of large primes</td>
+              <td>2048+ bit (minimum)</td>
+              <td>JWT signing (Platform C), TLS key exchange, digital signatures</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">ECC (ECDH / ECDSA)</td>
+              <td>Elliptic curve discrete logarithm</td>
+              <td>256-bit ≈ RSA-3072 strength</td>
+              <td>TLS 1.3 key exchange (ECDHE), certificate signing, mobile devices</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Diffie-Hellman (DH)</td>
+              <td>Discrete logarithm over finite fields</td>
+              <td>2048+ bit</td>
+              <td>Key AGREEMENT only — enables two parties to derive shared secret without transmitting it</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3 text-sm text-amber-900">
+          <strong>Important:</strong> Diffie-Hellman is a key AGREEMENT protocol — it does NOT encrypt data. It allows two parties to agree on a shared secret over an insecure channel. That shared secret is then used as a symmetric key. ECDHE (Ephemeral DH with ECC) provides Perfect Forward Secrecy (PFS) in TLS 1.3.
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-5 mb-3">Hybrid Cryptography — How TLS Actually Works</h3>
+        <div class="crypto-flow">
+          <div class="crypto-box">Client generates session key</div>
+          <div class="crypto-arrow">→</div>
+          <div class="crypto-box">Encrypt session key with server's PUBLIC key (RSA/ECDH)</div>
+          <div class="crypto-arrow">→</div>
+          <div class="crypto-box">Server decrypts with PRIVATE key</div>
+          <div class="crypto-arrow">→</div>
+          <div class="crypto-box">Both use symmetric AES-GCM for all data</div>
+        </div>
+        <p class="text-slate-500 text-xs mt-1">Hybrid = asymmetric for key exchange (slow, secure) → symmetric for bulk data (fast). Best of both worlds.</p>
+      </div>
+
+      <!-- HASHING -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Hashing &amp; Message Integrity</h2>
+        <p class="text-slate-600 text-sm mb-4">Hash functions are one-way — they produce a fixed-size output (digest) from any input. No key. No decryption. Used for integrity verification, password storage, and digital signatures.</p>
+
+        <table>
+          <thead>
+            <tr><th>Algorithm</th><th>Output Size</th><th>Status</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">MD5</td>
+              <td>128-bit</td>
+              <td><span class="status-broken">BROKEN</span></td>
+              <td>Collision attacks demonstrated 1996. Never use for security. Legacy checksums only.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">SHA-1</td>
+              <td>160-bit</td>
+              <td><span class="status-broken">DEPRECATED</span></td>
+              <td>Collision demonstrated 2017 (SHAttered attack). Prohibited for digital signatures.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-emerald-700">SHA-256</td>
+              <td>256-bit</td>
+              <td><span class="status-ok">CURRENT STANDARD</span></td>
+              <td>SHA-2 family. Used in TLS certificates, JWT, code signing. Platform C standard.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">SHA-3</td>
+              <td>Variable (224-512)</td>
+              <td><span class="status-ok">CURRENT</span></td>
+              <td>Different algorithm family than SHA-2. Alternative if SHA-2 weaknesses found.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+            <div class="font-semibold text-slate-800 text-sm mb-2">HMAC (Keyed Hash)</div>
+            <p class="text-slate-600 text-xs mb-2">HMAC = hash(key + message). Requires a shared secret key. Provides:</p>
+            <ul class="text-xs text-slate-600 list-disc list-inside space-y-1">
+              <li><strong>Integrity</strong> — message was not altered</li>
+              <li><strong>Authenticity</strong> — sender has the shared key</li>
+              <li>NOT confidentiality — message is readable</li>
+              <li>NOT non-repudiation — shared key means either party could have created it</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+            <div class="font-semibold text-slate-800 text-sm mb-2">Password Hashing &amp; Salts</div>
+            <p class="text-slate-600 text-xs mb-2">Passwords must NEVER be stored as plain hashes. A salt (random value unique per user) is added before hashing:</p>
+            <ul class="text-xs text-slate-600 list-disc list-inside space-y-1">
+              <li>Salt defeats rainbow tables (precomputed hash tables)</li>
+              <li>Each user's salt must be unique</li>
+              <li>Use bcrypt, Argon2, or scrypt — NOT SHA-256 alone</li>
+              <li>bcrypt includes salt automatically; work factor is adjustable</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-violet-50 border border-violet-200 rounded-lg p-3 mt-4 text-sm text-violet-900">
+          <strong>Birthday Attack:</strong> Finds two inputs that produce the same hash output (collision). The probability of a collision is much higher than intuition suggests — with a 160-bit hash, you only need ~2^80 attempts to find a collision (not 2^160). This is why SHA-1 (160-bit) was broken — 2^80 is feasible with modern computing. SHA-256 requires ~2^128 — infeasible today.
+        </div>
+      </div>
+
+      <!-- QUANTUM -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Quantum Computing Threat</h2>
+        <table>
+          <thead>
+            <tr><th>Algorithm</th><th>Effect on Cryptography</th><th>Impact</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Shor's Algorithm</td>
+              <td>Factors large integers and solves discrete logarithm exponentially faster</td>
+              <td class="text-red-700 font-semibold">Breaks RSA, ECC, Diffie-Hellman</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Grover's Algorithm</td>
+              <td>Speeds up brute-force search of symmetric key space by square root</td>
+              <td class="text-amber-700 font-semibold">AES-256 effective strength reduced to 128-bit (still secure)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-slate-500 text-xs mt-2">NIST Post-Quantum Cryptography (PQC) standards (2024): CRYSTALS-Kyber (key exchange), CRYSTALS-Dilithium (signatures). These are quantum-resistant replacements for RSA/ECC.</p>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Cryptography</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>PRIVATE key signs; PUBLIC key verifies</strong> — the most common exam trap. Don't swap them.</li>
+          <li><strong>PUBLIC key encrypts; PRIVATE key decrypts</strong> — for encryption (not signatures).</li>
+          <li><strong>AES-ECB is insecure:</strong> same plaintext block → same ciphertext block. Pattern is visible. Never use ECB for sensitive data.</li>
+          <li><strong>SHA-1 and MD5 are BROKEN</strong> for digital signatures — use SHA-256 or higher.</li>
+          <li><strong>HMAC provides integrity + authenticity</strong> (NOT confidentiality — the message is not encrypted).</li>
+          <li><strong>DH = key AGREEMENT only</strong> — not encryption. It creates a shared secret; you then use that for symmetric encryption.</li>
+          <li><strong>Salting defeats rainbow tables</strong>; each user needs a unique salt. Bcrypt and Argon2 handle this automatically.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Work Application — Platform C Cryptography Audit</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>AES-256-CTR nonces:</strong> Confirm nonces are generated with <code>crypto/rand</code> per encryption — not sequential integers or timestamps. A nonce sequence collision destroys all security guarantees of CTR mode.</li>
+          <li><strong>JWT signing algorithm:</strong> Confirm JWT signing uses RSA-2048 private key from Vault, NOT HMAC-SHA256 with a shared secret. A shared HMAC key means any service that verifies JWTs could also forge them — eliminating non-repudiation. RSA asymmetric signing ensures only the private key holder (auth service) can sign.</li>
+          <li><strong>TLS version:</strong> Confirm TLS 1.3 is enforced on all public endpoints. TLS 1.3 mandates ECDHE for key exchange (Perfect Forward Secrecy) and removes broken ciphers (RC4, CBC-based suites). TLS 1.0/1.1 must be explicitly disabled.</li>
+          <li><strong>Password hashing:</strong> Confirm customer passwords are hashed with bcrypt (cost factor ≥ 12) or Argon2id — never MD5, SHA-1, or raw SHA-256. bcrypt's work factor can be increased as hardware improves.</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A system encrypts database fields using AES-256-CTR. A developer reuses the same nonce value for multiple encryption operations because they increment a counter starting from 0 each time the service restarts. What is the security consequence?</p>
+          <span class="quiz-correct">A. Nonce reuse in CTR mode allows an attacker to XOR two ciphertexts to recover plaintext — the keystream is effectively revealed</span>
+          <div class="quiz-rationale">In CTR mode, the keystream is generated by encrypting nonce+counter. If the same nonce is reused with the same key, the same keystream is generated for different plaintexts. An attacker who captures two ciphertexts encrypted with the same keystream can XOR them together, revealing the XOR of the plaintexts — often enough to recover both. The fix: use crypto/rand for every nonce, or use GCM which detects nonce reuse.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. Platform C signs JWTs using RSA. A relying party wants to verify that the token was signed by the Platform C authentication service. Which key does the relying party use?</p>
+          <span class="quiz-correct">A. The PUBLIC key — public key verifies a digital signature created by the private key</span>
+          <div class="quiz-rationale">In digital signatures: the PRIVATE key creates the signature (signs), and the PUBLIC key verifies the signature. The auth service holds the private key (secret) and signs JWTs. Relying parties receive the public key (from the JWKS endpoint) and verify the signature. This allows anyone to verify authenticity without being able to forge tokens (only the private key holder can sign).</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. A legacy system uses AES-128-ECB to encrypt customer credit card numbers. A security auditor flags this as a critical vulnerability. What is the specific weakness of ECB mode?</p>
+          <span class="quiz-correct">A. AES-ECB produces identical ciphertext blocks for identical plaintext blocks — patterns in the data remain visible in the encrypted output</span>
+          <div class="quiz-rationale">ECB (Electronic Codebook) encrypts each 128-bit block independently. Two identical plaintext blocks always produce the same ciphertext. This means patterns in data (such as repeated fields, headers, or structured records) are preserved in the ciphertext. The famous example is the "ECB penguin" — an encrypted bitmap image where shapes are still visible. The fix is any mode that introduces chaining or randomness: CBC, CTR, or GCM.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. Platform C uses HMAC-SHA256 to verify the integrity of webhook payloads from lending partners. What security properties does HMAC provide?</p>
+          <span class="quiz-correct">A. Integrity (payload was not altered) and Authenticity (sender has the shared HMAC key) — but NOT confidentiality or non-repudiation</span>
+          <div class="quiz-rationale">HMAC provides integrity (any modification to the payload invalidates the HMAC) and authenticity (only someone with the shared secret key can produce a valid HMAC). It does NOT provide confidentiality — the payload is readable. It does NOT provide non-repudiation — since both parties share the key, either could have created the HMAC, so you cannot prove to a third party which party generated it.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A CISSP candidate reads that SHA-1 is no longer approved for digital signatures. Why was SHA-1 deprecated?</p>
+          <span class="quiz-correct">A. A practical collision attack was demonstrated (SHAttered, 2017) — two different inputs producing the same SHA-1 hash — violating the collision-resistance property required for digital signatures</span>
+          <div class="quiz-rationale">SHA-1's 160-bit output is vulnerable to birthday attacks requiring ~2^80 operations. In 2017, Google's SHAttered research produced the first practical SHA-1 collision with ~2^63 operations. A collision in a signature hash means an attacker could substitute a fraudulent document with the same hash as a legitimate signed document. SHA-256 (256-bit output, ~2^128 collision resistance) is the minimum for new applications.</div>
+        </div>
+
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="d3-lesson-02-security-models.html" class="nav-btn nav-prev">← Lesson 02: Security Models</a>
+        <a href="d3-lesson-04-pki-keymanagement.html" class="nav-btn nav-next">Lesson 04: PKI &amp; Key Mgmt →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D8 Lesson 01: Secure SDLC | CISSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .callout-exam { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-exam .ct { font-weight: 700; color: #b45309; display: block; margin-bottom: .4rem; }
+    .callout-exam .ct::before { content: "⚡ "; }
+    .callout-action { border-left: 4px solid #10b981; background: #ecfdf5; color: #065f46; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-action .ct { font-weight: 700; color: #047857; display: block; margin-bottom: .4rem; }
+    .callout-action .ct::before { content: "🚀 "; }
+    .quiz-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1.25rem; margin: .75rem 0; }
+    .quiz-correct { background: #f0fdf4; border-left: 3px solid #10b981; padding: .3rem .75rem; border-radius: .25rem; font-weight: 600; color: #065f46; display: block; margin: .2rem 0; }
+    .quiz-rationale { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: .85rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+    .section-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .nav-prev { background: #f1f5f9; color: #475569; }
+    .nav-next { background: #be123c; color: white; }
+    code { background: #1e293b; color: #e2e8f0; padding: .1rem .35rem; border-radius: .2rem; font-family: monospace; font-size: .85rem; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col fixed top-0 left-0 h-screen z-20">
+    <div class="p-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-3 transition-colors">
+        ← Master Index
+      </a>
+      <div class="text-white font-bold text-sm leading-tight">D8: Software Dev Security</div>
+      <div class="text-slate-500 text-xs mt-1">5 Lessons · 11%</div>
+    </div>
+    <nav class="sidebar-nav flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider px-2 py-1">Lessons</div>
+      <a href="d8-lesson-01-sdlc.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-rose-700 text-white font-semibold">
+        <span class="text-rose-300 text-xs w-5">01</span> Secure SDLC
+      </a>
+      <a href="d8-lesson-02-secure-coding.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">02</span> Secure Coding
+      </a>
+      <a href="d8-lesson-03-devsecops.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">03</span> DevSecOps
+      </a>
+      <a href="d8-lesson-04-threat-modeling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">04</span> Threat Modeling
+      </a>
+      <a href="d8-lesson-05-supply-chain-api.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">05</span> Supply Chain &amp; API
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-rose-900 to-pink-700 text-white px-10 py-10">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-3">
+          <a href="domain-8-software-development.html" class="text-rose-300 hover:text-white text-sm transition-colors">Domain 8</a>
+          <span class="text-rose-500">›</span>
+          <span class="text-rose-200 text-sm">Domain 8 · Lesson 1 of 5</span>
+        </div>
+        <h1 class="text-3xl font-extrabold mb-1">Secure Software Development Lifecycle</h1>
+        <p class="text-rose-200 text-base">Vòng đời Phát triển Phần mềm An toàn</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 px-10 py-8 max-w-4xl w-full">
+
+      <!-- Theory: SDLC Security Activities -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Security Activities at Each SDLC Phase</h2>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Security is not a phase — it is a continuous concern across every stage of the SDLC. The earlier a vulnerability is discovered, the cheaper it is to fix. This is the foundation of <strong>shift-left security</strong>.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Security Activities</th>
+              <th>Cost to Fix if Found Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-slate-900">Requirements</td>
+              <td>Security requirements, privacy requirements, compliance requirements (BSP/SBV/PCI-DSS), threat modeling kick-off</td>
+              <td><span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded">Cheapest ($1)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Design</td>
+              <td>Architecture risk analysis, secure design principles, data flow diagrams, attack surface analysis, threat modeling</td>
+              <td><span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded">Low ($10)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Implementation</td>
+              <td>Secure coding standards, peer code review, SAST in IDE (real-time), avoid dangerous functions</td>
+              <td><span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded">Medium ($100)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Testing</td>
+              <td>DAST, IAST, SCA, fuzz testing, security test cases, misuse case testing</td>
+              <td><span class="bg-orange-100 text-orange-800 text-xs font-bold px-2 py-0.5 rounded">High ($1,000)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Deployment</td>
+              <td>SAST gate in CI/CD, secrets scanning, container image scanning, DAST against staging</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">Very High ($10,000)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Maintenance</td>
+              <td>Patch management, SCA for new CVEs, periodic penetration testing</td>
+              <td><span class="bg-red-200 text-red-900 text-xs font-bold px-2 py-0.5 rounded">Highest ($100,000+)</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+          <p class="text-sm text-amber-900"><strong>The 1-10-100 Rule:</strong> Fixing a defect in Requirements costs $1 (relative). In Design: $10. In Testing: $100 (CISSP exam often uses this simplified ratio). In production: $10,000+. Shift-left to minimize cost and risk.</p>
+        </div>
+      </div>
+
+      <!-- Development Methodologies -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Development Methodologies &amp; Security Implications</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Methodology</th>
+              <th>How Security Fits</th>
+              <th>Security Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-slate-900">Waterfall</td>
+              <td>Sequential phases; security review typically at end of cycle</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">HIGH — late discovery</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Agile / Scrum</td>
+              <td>Security user stories in backlog; security checklist in Definition of Done; security sprints</td>
+              <td><span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded">MEDIUM — needs discipline</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">DevOps</td>
+              <td>Continuous delivery; security must be automated in pipeline (→ DevSecOps)</td>
+              <td><span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded">MEDIUM — speed pressure</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-slate-900">Spiral</td>
+              <td>Risk-driven; iterates through planning → risk analysis → engineering → evaluation; security naturally embedded</td>
+              <td><span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded">LOW — risk analysis built-in</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mt-4 grid grid-cols-2 gap-4">
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h4 class="font-semibold text-slate-800 text-sm mb-2">Agile Security Checklist (Definition of Done)</h4>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Security acceptance criteria met</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>SAST scan passed (no new High/Critical)</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>No new CVEs in added dependencies</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Peer security review for security-sensitive code</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h4 class="font-semibold text-slate-800 text-sm mb-2">Key SDLC Security Documents</h4>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Security Requirements Specification</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Threat Model (STRIDE / PASTA)</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Security Architecture Document</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Code Review Report + VAPT Report</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Misuse Cases & Acquisition -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Misuse Cases &amp; Software Acquisition Security</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2">Misuse Cases</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">A misuse case defines how a system should <em>NOT</em> be used — documenting attacker scenarios. For each use case, developers should define the corresponding misuse case and ensure test cases cover it.</p>
+            <div class="bg-slate-50 rounded-lg p-3 text-sm">
+              <p class="font-medium text-slate-700 mb-1">Use Case vs Misuse Case</p>
+              <p class="text-slate-500"><strong>Use Case:</strong> "Customer submits loan application"</p>
+              <p class="text-slate-500 mt-1"><strong>Misuse Case:</strong> "Attacker submits loan application with another customer's ID to commit fraud"</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2">Software Acquisition &amp; Outsourcing</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-2">When buying software or outsourcing development, security cannot be assumed — it must be contractually defined.</p>
+            <ul class="text-sm text-slate-600 space-y-1.5">
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Security requirements in contract/SLA</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Right to audit third-party code</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>SLA for critical security patches</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>SBOM requirement for delivered software</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Source code escrow for critical systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Key Terms</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">SDLC</span>
+            <p class="text-slate-500 text-xs mt-1">Software Development Life Cycle — structured process for planning, creating, testing, and deploying software</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Shift-Left</span>
+            <p class="text-slate-500 text-xs mt-1">Move security testing and review to earlier phases — requirements and design — rather than testing phase</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">1-10-100 Rule</span>
+            <p class="text-slate-500 text-xs mt-1">Relative cost to fix: $1 in requirements, $10 in design, $100 in testing, $10,000+ in production</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Misuse Case</span>
+            <p class="text-slate-500 text-xs mt-1">Documents how an attacker might abuse the system — inverse of a use case; drives security test cases</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Spiral Model</span>
+            <p class="text-slate-500 text-xs mt-1">Risk-driven iterative methodology: Planning → Risk Analysis → Engineering → Evaluation; security naturally embedded</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">DAST / SAST / IAST</span>
+            <p class="text-slate-500 text-xs mt-1">Dynamic / Static / Interactive Application Security Testing — different phases, complementary coverage</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Lesson 01</span>
+        <ol class="space-y-2 mt-1 text-sm">
+          <li><strong>1.</strong> Shift-left = catch security issues EARLY (requirements/design) — 100× cheaper than fixing in production. This is a core CISSP principle.</li>
+          <li><strong>2.</strong> Waterfall security risk: security review only at the end = high cost if issues found late. CISSP often presents Waterfall as the "risky" choice for security.</li>
+          <li><strong>3.</strong> Agile: add security acceptance criteria to user stories — "As a user, I want my data encrypted at rest" is a valid security requirement in a backlog.</li>
+          <li><strong>4.</strong> Misuse cases: define how system should NOT be used, then derive security test cases from them. This is how QA tests security.</li>
+          <li><strong>5.</strong> Software acquisition: security requirements must be in the CONTRACT — you cannot audit code you have no right to see.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Platform C/FinTech Company X Application</span>
+        <div class="text-sm space-y-2 leading-relaxed">
+          <p><strong>(1) Requirements phase:</strong> All new Platform C features require a "Security Impact" field in Jira — what data is collected/processed? What regulatory obligation applies (BSP, SBV, PCI-DSS)?</p>
+          <p><strong>(2) Design phase:</strong> STRIDE threat model required for any new external integration (new partner APIs, telco integrations for Partner C, Partner E payment redirect).</p>
+          <p><strong>(3) Implementation:</strong> Security checklist in PR template — parameterized queries? input validation? no secrets in code? encryption used?</p>
+          <p><strong>(4) Testing:</strong> <code>govulncheck</code> + <code>gosec</code> run before every merge to main. Java Platform A: SpotBugs + Checkmarx SAST.</p>
+          <p><strong>(5) Deployment:</strong> Trivy image scan + ArgoCD approval required before any production deploy.</p>
+          <p><strong>(6) Maintenance:</strong> Dependabot weekly dependency scans; Partner A penetration test annually.</p>
+          <p class="font-semibold">Action: Add security acceptance criteria to the next 3 Platform C sprints. Example: "Acceptance: loan data encrypted at rest (AES-256), loan_id not guessable from URL."</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q1: Why does fixing a vulnerability in the requirements phase cost far less than in production?</p>
+          <span class="quiz-correct">A: In requirements, only the specification document changes. In production, the fix requires code change, testing, re-deployment, potentially notifying regulators, and possibly incident response — all multiplying the cost.</span>
+          <div class="quiz-rationale">The 1-10-100 rule captures this: requirements ($1) → design ($10) → testing ($100) → production ($10,000+). This is the core justification for shift-left security. CISSP exam may ask "why is shift-left preferred?" — answer is cost and risk reduction.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q2: Which SDLC methodology carries the highest risk of late security discovery, and why?</p>
+          <span class="quiz-correct">A: Waterfall — because security review is typically performed only at the end of the sequential process. All phases must complete before testing begins, meaning vulnerabilities introduced in requirements or design are not found until very late.</span>
+          <div class="quiz-rationale">CISSP positions Waterfall as risky for security because it is sequential and does not allow for iteration. Agile and Spiral are preferred for security because they incorporate security review in every cycle/sprint.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q3: What is a misuse case, and how does it differ from a use case?</p>
+          <span class="quiz-correct">A: A use case describes legitimate intended usage ("Customer submits loan application"). A misuse case describes how an attacker would abuse the system ("Attacker submits loan application with another customer's ID"). Misuse cases drive security test cases.</span>
+          <div class="quiz-rationale">Misuse cases are an important CISSP concept — they are the security equivalent of use cases and should be defined during the requirements/design phase. Each misuse case should have a corresponding security test case in the testing phase.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q4: At which SDLC phase should the initial threat model be created?</p>
+          <span class="quiz-correct">A: Design phase — before any code is written. A threat model created in requirements/design costs $10 to act on. The same model created after production deployment costs $10,000+.</span>
+          <div class="quiz-rationale">Threat modeling during design enables architects to change data flows, trust boundaries, and authentication approaches before code exists. CISSP exam tip: "when should threat modeling occur?" → Design phase (sometimes also started at Requirements — both are acceptable answers, but Design is the primary CISSP answer).</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q5: When acquiring third-party software, what security element must be contractually defined?</p>
+          <span class="quiz-correct">A: Security requirements, SLA for critical security patches, right-to-audit provisions, and SBOM delivery. You cannot enforce what is not in the contract.</span>
+          <div class="quiz-rationale">Software acquisition security is a CISSP Domain 8 topic. Key principle: security obligations must be in the contract. Vendor promises without contractual enforcement are not controls. This applies to eKYC Vendor (eKYC), eSign Vendor (eSign), AML Vendor (AML), and Card Processor (card issuing) at FinTech Company X.</div>
+        </div>
+
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-8 pt-6 border-t border-slate-200">
+        <a href="domain-8-software-development.html" class="nav-btn nav-prev">← D8 Overview</a>
+        <a href="d8-lesson-02-secure-coding.html" class="nav-btn nav-next">Lesson 02: Secure Coding →</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

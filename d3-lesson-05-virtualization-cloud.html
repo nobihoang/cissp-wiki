@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L05: Virtualization, Cloud &amp; Container Security | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+    .resp-provider{background:#dbeafe;color:#1e40af;padding:.2rem .5rem;border-radius:.25rem;font-size:.75rem;font-weight:600}
+    .resp-customer{background:#dcfce7;color:#166534;padding:.2rem .5rem;border-radius:.25rem;font-size:.75rem;font-weight:600}
+    .checklist-item{display:flex;align-items:flex-start;gap:.75rem;padding:.6rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.4rem;margin-bottom:.35rem}
+    .check-icon{width:1.25rem;height:1.25rem;background:#7c3aed;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:.1rem}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 5 of 6</div>
+      <h1 class="text-3xl font-extrabold mb-1">Virtualization, Cloud &amp; Container Security</h1>
+      <p class="text-violet-200 text-sm">Ảo hóa, Đám mây &amp; Bảo mật Container</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">Hypervisor Type 1/2</span>
+          <span class="term-badge">VM Escape</span>
+          <span class="term-badge">VM Sprawl</span>
+          <span class="term-badge">Shared Responsibility</span>
+          <span class="term-badge">IaaS</span>
+          <span class="term-badge">PaaS</span>
+          <span class="term-badge">SaaS</span>
+          <span class="term-badge">Container</span>
+          <span class="term-badge">Docker</span>
+          <span class="term-badge">Kubernetes</span>
+          <span class="term-badge">Namespace</span>
+          <span class="term-badge">cgroup</span>
+          <span class="term-badge">Pod Security Standards</span>
+          <span class="term-badge">NetworkPolicy</span>
+          <span class="term-badge">Image Scanning</span>
+          <span class="term-badge">Registry</span>
+        </div>
+      </div>
+
+      <!-- HYPERVISORS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Hypervisor Types</h2>
+        <p class="text-slate-600 text-sm mb-4">A hypervisor (VMM — Virtual Machine Monitor) creates and manages virtual machines. The type determines the attack surface.</p>
+
+        <table>
+          <thead>
+            <tr><th>Type</th><th>How It Runs</th><th>Examples</th><th>Attack Surface</th><th>Use Case</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-emerald-700">Type 1<br><span class="text-xs font-normal text-slate-500">Bare-metal</span></td>
+              <td>Runs DIRECTLY on hardware — IS the operating system</td>
+              <td>VMware ESXi, Microsoft Hyper-V, KVM (Linux kernel)</td>
+              <td class="text-emerald-700 font-semibold">SMALLER — no host OS layer to compromise</td>
+              <td>Data centers, cloud providers (GCP, AWS use Type 1)</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-amber-700">Type 2<br><span class="text-xs font-normal text-slate-500">Hosted</span></td>
+              <td>Runs on TOP of a host OS — OS + hypervisor both must be trusted</td>
+              <td>VirtualBox, VMware Workstation, Parallels</td>
+              <td class="text-amber-700 font-semibold">LARGER — host OS vulnerabilities add to attack surface</td>
+              <td>Developer workstations, testing environments</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-5 mb-3">Key VM Threats</h3>
+        <table>
+          <thead>
+            <tr><th>Threat</th><th>Description</th><th>Severity</th><th>Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-red-700">VM Escape</td>
+              <td>Guest VM breaks out of virtualization boundary to access the host hypervisor or other VMs</td>
+              <td class="text-red-700 font-semibold">CRITICAL — most severe VM vulnerability</td>
+              <td>Patch hypervisor promptly; minimize guest tools; use Type 1; separate sensitive VMs</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-amber-700">VM Sprawl</td>
+              <td>Uncontrolled proliferation of VMs — forgotten, unpatched, unmanaged VMs increase attack surface</td>
+              <td class="text-amber-700 font-semibold">HIGH — unpatched VMs are easy targets</td>
+              <td>VM lifecycle management; automated decommissioning; inventory tracking</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-amber-700">Snapshot Risk</td>
+              <td>Reverting to a snapshot undoes all patches, configuration changes, and security fixes applied since the snapshot</td>
+              <td class="text-amber-700 font-semibold">HIGH — can regress to vulnerable state</td>
+              <td>Snapshot management policy; prohibit production snapshot reversion without security review</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CLOUD SHARED RESPONSIBILITY -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Cloud Shared Responsibility Model</h2>
+        <p class="text-slate-600 text-sm mb-4">The cloud provider and customer share security responsibility — but the division depends on the service model. <strong>The customer ALWAYS owns their data</strong> regardless of service model.</p>
+
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>IaaS Example: GCE</th>
+                <th>PaaS Example: GKE</th>
+                <th>SaaS Example: Gmail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Physical / Hardware</td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Network Infrastructure</td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Hypervisor</td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Operating System</td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-provider">Provider</span> (node OS)</td>
+                <td><span class="resp-provider">Provider</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Runtime / Middleware</td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Application Code</td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-provider">Provider</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Data</td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-customer">Customer</span></td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Access Configuration / IAM</td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-customer">Customer</span></td>
+                <td><span class="resp-customer">Customer</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-violet-50 border border-violet-200 rounded-lg p-4 mt-4 text-sm text-violet-900">
+          <strong>Platform C on GCP:</strong> Platform C runs on GKE (PaaS) + GCE (IaaS). GCP is responsible for hardware, network, hypervisor, and GKE node OS patches. FinTech Company X is responsible for: container security configuration (Pod Security Standards, RBAC, NetworkPolicies), application code security, data encryption (AES-256-CTR), secret management (Vault), image scanning, and access control configuration (GCP IAM).
+        </div>
+      </div>
+
+      <!-- CONTAINER SECURITY -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Container Security (Docker / Kubernetes)</h2>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-3">Container Isolation Mechanism</h3>
+        <table>
+          <thead>
+            <tr><th>Mechanism</th><th>What It Isolates</th><th>Kernel Feature</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Namespaces</td>
+              <td>PID (processes), Network, Mount (filesystem), UTS (hostname), IPC (inter-process communication), User</td>
+              <td>Linux kernel namespaces — each container has its own view</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">cgroups</td>
+              <td>CPU, memory, disk I/O, network bandwidth resource limits</td>
+              <td>Linux cgroups v2 — prevents resource exhaustion (DoS) by noisy neighbors</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3 mb-4 text-sm text-amber-900">
+          <strong>Critical distinction:</strong> Containers share the host kernel — they do NOT have full OS isolation like VMs. A kernel vulnerability affects ALL containers on the host simultaneously. VMs have separate kernels per VM (full isolation) but consume more resources. Container isolation is shallower than VM isolation.
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-3">Kubernetes Security Controls</h3>
+        <table>
+          <thead>
+            <tr><th>Control</th><th>What It Does</th><th>Platform C Configuration</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">RBAC</td>
+              <td>Role-based access control for Kubernetes API — who can do what in which namespace</td>
+              <td>Least privilege roles: developers get read-only on production namespace</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">NetworkPolicy</td>
+              <td>Layer 3/4 firewall for pod-to-pod traffic — default-deny + explicit allow rules</td>
+              <td>Default-deny ingress AND egress on all namespaces; explicit allow for service mesh traffic</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Pod Security Standards</td>
+              <td>Admission control: Privileged (no restrictions), Baseline (prevents known escapes), Restricted (hardened)</td>
+              <td>Production namespace: Restricted (no root, no privileged containers, read-only root filesystem)</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">OPA / Gatekeeper</td>
+              <td>Policy-as-code admission controller — enforce custom rules at admission time</td>
+              <td>Block deployments without resource limits, block images from unregistered registries</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Image Signing (cosign)</td>
+              <td>Cryptographically signs container images — verify provenance before admission</td>
+              <td>CI/CD pipeline signs images; Gatekeeper rejects unsigned images in production</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-5 mb-3">Container Registry Security</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 text-sm">
+            <div class="font-semibold text-slate-800 mb-1">Image Scanning</div>
+            <p class="text-slate-600 text-xs">Scan images for known CVEs before deploying. Tools: Trivy (Platform C uses in GitHub Actions), Snyk, Grype. Pipeline exits with code 1 on Critical severity findings — blocks deployment.</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 text-sm">
+            <div class="font-semibold text-slate-800 mb-1">Digest Pinning vs. Tags</div>
+            <p class="text-slate-600 text-xs">Tags are MUTABLE — <code class="bg-slate-200 px-1 rounded text-xs">:latest</code> or <code class="bg-slate-200 px-1 rounded text-xs">:v1.2</code> can be overwritten. Digests are immutable SHA-256 hashes. Always pin to digest in production (<code class="bg-slate-200 px-1 rounded text-xs">image@sha256:abc...</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Virtualization &amp; Cloud</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>Type 1 hypervisor (bare-metal) has SMALLER attack surface</strong> than Type 2 — no host OS layer to compromise. Cloud providers (AWS, GCP, Azure) use Type 1.</li>
+          <li><strong>VM escape = most severe VM vulnerability</strong> — guest breaks out to host hypervisor or other VMs. Patch hypervisors immediately when escape vulnerabilities are disclosed.</li>
+          <li><strong>Customer ALWAYS owns their data in cloud</strong> — even in SaaS, the provider never takes responsibility for the customer's data content. Data classification and access control = customer responsibility.</li>
+          <li><strong>Containers share the kernel — not as isolated as VMs</strong>. A kernel exploit can escape all containers on the node simultaneously. VMs provide stronger isolation but use more resources.</li>
+          <li><strong>Snapshot reversion bypasses security patches</strong> — reverting to a snapshot from 3 months ago re-applies all vulnerabilities patched since then. Treat snapshot reversion as a security event requiring re-patching.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Work Application — Platform C Kubernetes Security Checklist</span>
+        <div class="space-y-2 mt-1">
+          <div class="checklist-item">
+            <div class="check-icon">1</div>
+            <div class="text-sm"><strong>NetworkPolicy default-deny:</strong> All production namespaces have a default-deny NetworkPolicy for BOTH ingress AND egress. Services must explicitly open the ports they need. Verify with <code class="bg-emerald-100 text-emerald-800 px-1 rounded text-xs">kubectl get networkpolicy -A</code>.</div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-icon">2</div>
+            <div class="text-sm"><strong>Pod Security Standards:</strong> Production namespace enforces <code class="bg-emerald-100 text-emerald-800 px-1 rounded text-xs">Restricted</code> profile — no root containers (<code class="bg-emerald-100 text-emerald-800 px-1 rounded text-xs">runAsNonRoot: true</code>), read-only root filesystem, dropped all capabilities.</div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-icon">3</div>
+            <div class="text-sm"><strong>Trivy image scanning:</strong> GitHub Actions pipeline runs Trivy on every image build. Pipeline fails (exit code 1) on any Critical severity CVE. Results uploaded to GitHub Security tab.</div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-icon">4</div>
+            <div class="text-sm"><strong>No containers running as root:</strong> Audit all Deployment YAMLs for <code class="bg-emerald-100 text-emerald-800 px-1 rounded text-xs">securityContext.runAsUser: 0</code> or missing <code class="bg-emerald-100 text-emerald-800 px-1 rounded text-xs">runAsNonRoot</code>. Use OPA Gatekeeper to block root containers at admission.</div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-icon">5</div>
+            <div class="text-sm"><strong>Vault Agent for secrets:</strong> All secrets injected via Vault Agent Injector sidecar — never stored as Kubernetes Secrets (base64 is not encryption) or environment variables visible in pod spec.</div>
+          </div>
+          <div class="checklist-item">
+            <div class="check-icon">6</div>
+            <div class="text-sm"><strong>GKE node hardening:</strong> Node pools use Container-Optimized OS (COS — Google-hardened minimal OS). Shielded GKE nodes enabled (vTPM + Secure Boot). Auto-upgrade enabled for node security patches.</div>
+          </div>
+        </div>
+        <p class="text-sm mt-3"><strong>Shared responsibility reminder:</strong> Platform C on GCP (GKE = PaaS) — Google patches the GKE control plane and node OS. FinTech Company X is responsible for items 1-6 above. The PII incident was a customer responsibility failure (data encryption), not a GCP failure.</p>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A cloud data center uses VMware ESXi to run thousands of VMs directly on physical servers without any host OS. A developer's workstation uses VirtualBox to run test VMs on top of Windows. Which has a smaller attack surface and why?</p>
+          <span class="quiz-correct">A. VMware ESXi (Type 1) — it runs directly on hardware with no host OS layer, so an attacker cannot compromise a host OS to reach the hypervisor</span>
+          <div class="quiz-rationale">Type 1 hypervisors run directly on bare metal and are the only software layer between hardware and VMs. Type 2 hypervisors (VirtualBox on Windows) require the attacker to compromise either the hypervisor directly OR the host OS, which then provides another path to the hypervisor and other VMs. Data centers always use Type 1 (ESXi, Hyper-V, KVM) for this reason. Type 2 is acceptable for developer workstations where the reduced attack surface is less critical.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A malicious actor running code in a guest VM is able to execute code on the hypervisor host and access other VMs on the same physical server. What type of attack is this?</p>
+          <span class="quiz-correct">A. VM Escape — a guest VM breaks out of the virtualization boundary to access the hypervisor or other guest VMs</span>
+          <div class="quiz-rationale">VM Escape is the most severe virtual machine vulnerability. VMs are supposed to be isolated from each other and the host. A VM escape exploits a vulnerability in the hypervisor or VM tools to break out of the isolation boundary. This can give an attacker access to the host hypervisor (with full control over all VMs) or the ability to read memory from other VMs on the same host. Critical hypervisor patches (e.g., VMware CVEs) should be applied immediately for this reason.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. Platform C runs on GKE (Google Kubernetes Engine). A customer's PII was exposed due to a missing encryption configuration in the application's ORM layer. GCP claims no responsibility for the exposure. Who is correct?</p>
+          <span class="quiz-correct">A. GCP is correct — data encryption at the application level is the customer's responsibility in the PaaS shared responsibility model</span>
+          <div class="quiz-rationale">In PaaS (GKE), GCP is responsible for hardware, network, hypervisor, and node OS. The customer (FinTech Company X) is responsible for the application code, data classification, and data encryption. GCP provides infrastructure-level encryption (disk encryption at rest) but application-level encryption of sensitive fields (PII) is explicitly the customer's responsibility. This is the exact root cause of the Platform C PII incident — a customer responsibility failure, not a provider failure.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. A security engineer compares Docker container isolation to VM isolation. Which statement is accurate?</p>
+          <span class="quiz-correct">A. Containers share the host kernel — a kernel vulnerability can compromise all containers on the host; VMs have separate kernels and provide stronger isolation</span>
+          <div class="quiz-rationale">Docker containers use Linux namespaces and cgroups for isolation, but they share the host kernel. If a kernel exploit is discovered, all containers on that node are potentially vulnerable. VMs run separate OS kernels — a kernel vulnerability in one VM does not affect other VMs on the same host. This is why high-security workloads often use VMs (or kata containers which run containers in lightweight VMs) rather than standard containers. The trade-off: containers are faster and lighter, VMs are more isolated.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A production Kubernetes cluster runs a critical financial application. During an emergency fix, an operations engineer reverts a VM snapshot taken before the last security patch cycle (2 months ago). What is the security risk?</p>
+          <span class="quiz-correct">A. Snapshot reversion undoes all security patches applied since the snapshot — the reverted system is now vulnerable to any CVEs that were patched in the last 2 months</span>
+          <div class="quiz-rationale">VM snapshots capture the entire state of the system at a point in time. Reverting a snapshot rolls back all changes — including OS patches, security updates, configuration hardening, and application updates. A 2-month-old snapshot will be missing potentially dozens of security patches. After snapshot reversion, the system must be immediately re-patched before being exposed to the network. Snapshot reversion to production should require a security review and immediate patch remediation plan.</div>
+        </div>
+
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="d3-lesson-04-pki-keymanagement.html" class="nav-btn nav-prev">← Lesson 04: PKI &amp; Key Mgmt</a>
+        <a href="d3-lesson-06-physical-security.html" class="nav-btn nav-next">Lesson 06: Physical Security →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

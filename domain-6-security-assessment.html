@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain 6: Security Assessment &amp; Testing | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">← Master Index</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-amber-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D6: Assessment &amp; Testing · 5 Lessons · 12%</p>
+      <ul class="space-y-1">
+        <li><a href="domain-6-security-assessment.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#92400e;">Domain 6 Overview</a></li>
+        <li><a href="d6-lesson-01-vulnerability-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Vulnerability Assessment</a></li>
+        <li><a href="d6-lesson-02-penetration-testing.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Penetration Testing</a></li>
+        <li><a href="d6-lesson-03-owasp-top10.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 OWASP Top 10</a></li>
+        <li><a href="d6-lesson-04-security-testing.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 SAST, DAST &amp; SCA</a></li>
+        <li><a href="d6-lesson-05-audit-compliance.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Audit &amp; SOC 2</a></li>
+      </ul>
+      <div class="border-t border-slate-700 mt-4 mb-3"></div>
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-2">Other Domains</p>
+      <ul class="space-y-1">
+        <li><a href="domain-5-iam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">D5: IAM</a></li>
+        <li><a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">D7: Security Operations</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-6">
+        <a href="index.html" class="hover:text-amber-600 font-medium">Home</a>
+        <span class="text-slate-300">›</span>
+        <span class="text-slate-700 font-semibold">Domain 6: Security Assessment &amp; Testing</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-8 mb-8 text-white" style="background:linear-gradient(135deg,#451a03 0%,#92400e 60%,#b45309 100%);">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="bg-white bg-opacity-20 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wider uppercase">Domain 6 · 12%</span>
+            </div>
+            <h1 class="text-3xl font-extrabold leading-tight mb-2">Security Assessment &amp; Testing</h1>
+            <p class="text-amber-200 text-lg font-medium">Đánh giá &amp; Kiểm thử Bảo mật</p>
+            <p class="text-amber-300 text-sm mt-3 max-w-2xl">Domain 6 covers security testing methodologies, OWASP vulnerabilities, audit frameworks, and security metrics. Critical for understanding how to measure and verify security controls.</p>
+          </div>
+          <div class="bg-white bg-opacity-15 rounded-xl p-3 text-center min-w-[100px]">
+            <p class="text-2xl font-black">12%</p>
+            <p class="text-amber-200 text-xs font-medium">Exam Weight</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="section-card mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <p class="font-semibold text-slate-700">Domain Progress</p>
+          <p class="text-xs text-slate-500">0 / 5 lessons complete</p>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2">
+          <div class="h-2 rounded-full" style="width:0%;background:#d97706;"></div>
+        </div>
+      </div>
+
+      <!-- Lesson cards -->
+      <h2 class="text-xl font-bold text-slate-800 mb-4">5 Lessons</h2>
+      <div class="space-y-4">
+
+        <a href="d6-lesson-01-vulnerability-assessment.html" class="section-card flex items-start gap-5 hover:border-amber-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#d97706;">1</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Vulnerability Assessment &amp; CVSS Scoring</p>
+            <p class="text-slate-500 text-xs mt-0.5">Đánh giá Lỗ hổng &amp; Chấm điểm CVSS</p>
+            <p class="text-slate-600 text-sm mt-2">VA process (Nessus, Qualys, OpenVAS), CVSS severity bands and remediation SLAs, VA vs Pen Test distinction, CVE identifiers, and false positive triage.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">CVSS</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">CVE</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Nessus</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Remediation SLA</span>
+            </div>
+          </div>
+          <span class="text-amber-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d6-lesson-02-penetration-testing.html" class="section-card flex items-start gap-5 hover:border-amber-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#d97706;">2</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Penetration Testing Methodology</p>
+            <p class="text-slate-500 text-xs mt-0.5">Kiểm thử Xâm nhập</p>
+            <p class="text-slate-600 text-sm mt-2">Black/gray/white box testing, 7 pen test phases, Rules of Engagement, red/blue/purple teams. BSP VAPT requirements for Partner E go-live.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Black/Gray/White Box</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Rules of Engagement</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Red Team</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">OSINT</span>
+            </div>
+          </div>
+          <span class="text-amber-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d6-lesson-03-owasp-top10.html" class="section-card flex items-start gap-5 hover:border-amber-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#d97706;">3</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">OWASP Top 10 (2021)</p>
+            <p class="text-slate-500 text-xs mt-0.5">OWASP Top 10 Lỗ hổng Bảo mật Web</p>
+            <p class="text-slate-600 text-sm mt-2">All 10 categories with TS-specific risk mapping. A01 Broken Access Control is now #1 (not Injection). SSRF, SQL injection, vulnerable components mapped to Platform C architecture.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">A01 Broken Access Control</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">SSRF</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">SQL Injection</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Log4Shell</span>
+            </div>
+          </div>
+          <span class="text-amber-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d6-lesson-04-security-testing.html" class="section-card flex items-start gap-5 hover:border-amber-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#d97706;">4</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">SAST, DAST, SCA &amp; Fuzzing</p>
+            <p class="text-slate-500 text-xs mt-0.5">Kiểm thử Bảo mật Ứng dụng</p>
+            <p class="text-slate-600 text-sm mt-2">Application security testing tool types, DevSecOps pipeline sequence, security gates, and the Platform C GitHub Actions security gate stack (gosec, Semgrep, govulncheck, Trivy, TruffleHog).</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">SAST</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">DAST</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">SCA</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Fuzzing</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">DevSecOps</span>
+            </div>
+          </div>
+          <span class="text-amber-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d6-lesson-05-audit-compliance.html" class="section-card flex items-start gap-5 hover:border-amber-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#d97706;">5</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Audit &amp; SOC 2</p>
+            <p class="text-slate-500 text-xs mt-0.5">Kiểm toán Bảo mật &amp; SOC 2</p>
+            <p class="text-slate-600 text-sm mt-2">Audit types, SOC 1/2/3 reports (Type 1 vs Type 2), BCP/DR test types from tabletop to full interruption, MTTD/MTTR metrics, continuous monitoring.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">SOC 2 Type 2</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Tabletop Exercise</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">MTTD</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">MTTR</span>
+              <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-medium">BSP VAPT</span>
+            </div>
+          </div>
+          <span class="text-amber-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+      </div>
+
+      <!-- Key themes -->
+      <div class="section-card mt-6">
+        <h3 class="font-bold text-slate-800 mb-3">Key Domain 6 Exam Themes</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
+          <div class="flex gap-2 items-start"><span class="text-amber-500 font-bold flex-shrink-0">•</span><span><strong>Written authorization</strong> required before any pen test — verbal is not sufficient.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-amber-500 font-bold flex-shrink-0">•</span><span><strong>OWASP A01 (2021)</strong> is Broken Access Control, not Injection (#3).</span></div>
+          <div class="flex gap-2 items-start"><span class="text-amber-500 font-bold flex-shrink-0">•</span><span><strong>CVSS Critical (9.0-10.0)</strong> must be remediated within 24-48 hours.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-amber-500 font-bold flex-shrink-0">•</span><span><strong>SOC 2 Type 2</strong> proves controls worked over time (6-12 months) — more valuable than Type 1.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-amber-500 font-bold flex-shrink-0">•</span><span><strong>SAST = source code</strong>; DAST = live app; SCA = third-party libraries.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-amber-500 font-bold flex-shrink-0">•</span><span><strong>Tabletop</strong> = least disruptive DR test; full interruption = most realistic.</span></div>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-8">
+        <a href="d5-lesson-05-identity-lifecycle.html" class="nav-btn nav-prev">← D5 Lesson 5: Identity Lifecycle</a>
+        <a href="d6-lesson-01-vulnerability-assessment.html" class="nav-btn" style="background:#d97706;color:white;">Start Lesson 1 →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

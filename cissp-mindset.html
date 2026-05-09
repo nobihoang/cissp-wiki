@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISC2 Managerial Mindset – CISSP Wiki</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#f1f5f9;color:#334155;min-height:100vh}
+
+    /* Sidebar */
+    .sidebar{position:fixed;top:0;left:0;height:100vh;width:260px;background:#1e293b;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+    .sidebar-header{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid #334155}
+    .sidebar-header h2{color:white;font-size:1rem;font-weight:700;line-height:1.4}
+    .sidebar-header p{color:#94a3b8;font-size:.75rem;margin-top:.25rem}
+    .nav-section{padding:.75rem 1rem .25rem;color:#64748b;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .nav-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;color:#cbd5e1;font-size:.825rem;font-weight:500;text-decoration:none;border-radius:.375rem;margin:0 .5rem .1rem;transition:background .15s,color .15s}
+    .nav-item:hover{background:#334155;color:white}
+    .nav-item.active{background:#7c3aed;color:white;font-weight:600}
+    .nav-item .icon{width:1.1rem;text-align:center;font-size:.9rem;flex-shrink:0}
+    .sidebar-footer{margin-top:auto;padding:1rem;border-top:1px solid #334155;color:#475569;font-size:.72rem;text-align:center}
+
+    /* Main */
+    .main{margin-left:260px;padding:2rem;max-width:calc(260px + 64rem);min-height:100vh}
+    .content{max-width:64rem}
+
+    /* Hero */
+    .hero{background:linear-gradient(135deg,#4c1d95 0%,#3730a3 100%);border-radius:1rem;padding:2.5rem 2rem;margin-bottom:1.5rem;color:white;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;background:rgba(255,255,255,.05);border-radius:50%}
+    .hero::after{content:'';position:absolute;bottom:-60px;left:30%;width:300px;height:300px;background:rgba(255,255,255,.03);border-radius:50%}
+    .hero h1{font-size:1.9rem;font-weight:800;line-height:1.25;margin-bottom:.75rem;position:relative;z-index:1}
+    .hero p{font-size:1rem;color:rgba(255,255,255,.85);line-height:1.6;position:relative;z-index:1;max-width:42rem}
+
+    /* Cards */
+    .card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .card h2{font-size:1.2rem;font-weight:700;color:#1e293b;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+    .card h3{font-size:1rem;font-weight:700;color:#1e293b;margin:.75rem 0 .4rem}
+    .card p{color:#475569;line-height:1.7;font-size:.9rem;margin-bottom:.6rem}
+
+    /* Callouts */
+    .mindset-rule{border-left:4px solid #7c3aed;background:#f5f3ff;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+    .mindset-rule .label{font-weight:700;color:#6d28d9;display:block;margin-bottom:.3rem;font-size:.9rem}
+    .mindset-rule p{color:#4c1d95;font-size:.875rem;margin-bottom:.25rem}
+    .do-box{border-left:4px solid #10b981;background:#ecfdf5;border-radius:.5rem;padding:1rem 1.25rem;margin:.5rem 0}
+    .dont-box{border-left:4px solid #ef4444;background:#fef2f2;border-radius:.5rem;padding:1rem 1.25rem;margin:.5rem 0}
+    .info-box{border-left:4px solid #3b82f6;background:#eff6ff;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+    .info-box p{color:#1e40af;font-size:.875rem;margin-bottom:.25rem}
+
+    /* Priority chain */
+    .priority-chain{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+    .p-step{background:#4f46e5;color:white;padding:.4rem .9rem;border-radius:9999px;font-size:.85rem;font-weight:600}
+    .p-step.p-orange{background:#d97706}
+    .p-step.p-green{background:#059669}
+    .p-step.p-blue{background:#0284c7}
+    .p-step.p-slate{background:#475569}
+    .p-arrow{color:#94a3b8;font-size:1.2rem}
+
+    /* Example questions */
+    .example-q{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.25rem;margin:.75rem 0}
+    .q-number{display:inline-block;background:#7c3aed;color:white;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:9999px;margin-bottom:.6rem}
+    .example-q .q-text{font-weight:600;color:#1e293b;margin-bottom:.75rem;line-height:1.55;font-size:.925rem}
+    .q-options{margin:.5rem 0 .75rem}
+    .q-options li{list-style:none;padding:.3rem 0;font-size:.875rem;color:#475569}
+    .q-options li span{font-weight:600;color:#1e293b;margin-right:.3rem}
+    .correct-thinking{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:.5rem;padding:.75rem 1rem;margin-top:.5rem}
+    .correct-thinking .ct-label{font-weight:700;color:#15803d;font-size:.8rem;display:block;margin-bottom:.3rem}
+    .correct-thinking p{color:#14532d;font-size:.85rem;margin-bottom:.25rem}
+    .wrong-thinking{background:#fef2f2;border:1px solid #fecaca;border-radius:.5rem;padding:.75rem 1rem;margin:.25rem 0}
+    .wrong-thinking .wt-label{font-weight:700;color:#dc2626;font-size:.8rem;display:block;margin-bottom:.3rem}
+    .wrong-thinking p{color:#7f1d1d;font-size:.85rem;margin-bottom:.25rem}
+    .answer-badge{display:inline-block;background:#15803d;color:white;font-size:.8rem;font-weight:700;padding:.2rem .7rem;border-radius:9999px;margin-top:.5rem}
+
+    /* Table */
+    table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.875rem}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem;font-weight:600}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    tr:nth-child(even) td{background:#f8fafc}
+    .td-wrong{color:#dc2626;font-weight:500}
+    .td-right{color:#15803d;font-weight:500}
+
+    /* Section badge */
+    .section-badge{display:inline-block;background:#ede9fe;color:#6d28d9;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:9999px;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em}
+
+    /* Divider */
+    .q-divider{border:none;border-top:1px dashed #e2e8f0;margin:1rem 0}
+
+    /* Responsive */
+    @media(max-width:768px){.sidebar{transform:translateX(-260px)}.main{margin-left:0}.hero h1{font-size:1.4rem}}
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<nav class="sidebar">
+  <a href="index.html" class="sidebar-header" style="text-decoration:none;display:block">
+    <h2>📚 CISSP Wiki</h2>
+    <p>Interactive Study Guide</p>
+  </a>
+
+  <div class="nav-section">Start Here</div>
+  <a class="nav-item" href="start-here.html"><span class="icon">🏠</span> Start Here</a>
+  <a class="nav-item active" href="cissp-mindset.html"><span class="icon">🧠</span> ISC2 Mindset</a>
+
+  <div class="nav-section">Core Domains</div>
+  <a class="nav-item" href="domain-1-security-risk-management.html"><span class="icon">1️⃣</span> Security &amp; Risk</a>
+  <a class="nav-item" href="domain-2-asset-security.html"><span class="icon">2️⃣</span> Asset Security</a>
+  <a class="nav-item" href="domain-3-security-architecture.html"><span class="icon">3️⃣</span> Security Architecture</a>
+  <a class="nav-item" href="domain-4-network-security.html"><span class="icon">4️⃣</span> Network Security</a>
+  <a class="nav-item" href="domain-5-iam.html"><span class="icon">5️⃣</span> IAM</a>
+  <a class="nav-item" href="domain-6-security-assessment.html"><span class="icon">6️⃣</span> Security Assessment</a>
+  <a class="nav-item" href="domain-7-security-operations.html"><span class="icon">7️⃣</span> Security Operations</a>
+  <a class="nav-item" href="domain-8-software-development.html"><span class="icon">8️⃣</span> SDLC Security</a>
+
+  <div class="nav-section">Quick Reference</div>
+  <a class="nav-item" href="formulas.html"><span class="icon">🔢</span> Formulas &amp; Math</a>
+  <a class="nav-item" href="acronyms.html"><span class="icon">📋</span> Acronyms</a>
+  <a class="nav-item" href="practice.html"><span class="icon">✅</span> Practice Questions</a>
+
+  <div class="sidebar-footer">CISSP Study Wiki · 2025</div>
+</nav>
+
+<!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+<main class="main">
+<div class="content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🧠 Tư duy ISC2 / The ISC2 Managerial Mindset</h1>
+    <p>Kỹ năng quan trọng nhất để pass CISSP — không phải kiến thức kỹ thuật<br>
+    <em>The most critical skill to pass CISSP — not technical knowledge</em></p>
+  </div>
+
+  <!-- ─── SECTION 1: Why CISSP is Different ─── -->
+  <div class="card">
+    <span class="section-badge">Section 1</span>
+    <h2>🔍 Tại sao CISSP khác mọi kỳ thi? / Why CISSP is Different</h2>
+
+    <div class="info-box">
+      <p><strong>🇻🇳 Tiếng Việt:</strong> CISSP không kiểm tra bạn biết bao nhiêu về kỹ thuật. CISSP kiểm tra bạn <strong>QUYẾT ĐỊNH như thế nào</strong> khi đối mặt với rủi ro. Người thi trượt thường là người có kỹ thuật rất giỏi nhưng trả lời câu hỏi theo góc nhìn của kỹ sư, không phải CISO.</p>
+    </div>
+    <div class="info-box" style="border-left-color:#6366f1;background:#eef2ff;">
+      <p><strong>🇬🇧 English:</strong> CISSP does not test how much you know technically. CISSP tests how you <strong>DECIDE</strong> when facing risk. People who fail are often technically excellent but answer questions from an engineer's perspective, not a CISO's.</p>
+    </div>
+
+    <h3>🆚 Kỹ sư vs CISO — Engineer vs CISO Thinking</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tình huống / Scenario</th>
+          <th>Tư duy Kỹ sư ❌</th>
+          <th>Tư duy CISO ✅</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Phát hiện lỗ hổng nghiêm trọng<br><em>Critical vulnerability found</em></td>
+          <td class="td-wrong">"Patch ngay lập tức"<br><em>"Patch immediately"</em></td>
+          <td class="td-right">"Đánh giá rủi ro, thông báo management, lên kế hoạch patch"<br><em>"Assess risk, notify management, plan the patch"</em></td>
+        </tr>
+        <tr>
+          <td>System bị tấn công<br><em>System under attack</em></td>
+          <td class="td-wrong">"Shutdown server ngay"<br><em>"Shut down the server immediately"</em></td>
+          <td class="td-right">"Contain trước, preserve evidence, rồi mới eradicate"<br><em>"Contain first, preserve evidence, then eradicate"</em></td>
+        </tr>
+        <tr>
+          <td>Cần kiểm soát bảo mật mới<br><em>New security control needed</em></td>
+          <td class="td-wrong">"Cài đặt tool tốt nhất"<br><em>"Install the best tool"</em></td>
+          <td class="td-right">"Align với policy, phê duyệt ngân sách, đánh giá ROI"<br><em>"Align with policy, approve budget, evaluate ROI"</em></td>
+        </tr>
+        <tr>
+          <td>Nhân viên vi phạm policy<br><em>Employee violates policy</em></td>
+          <td class="td-wrong">"Thu hồi quyền truy cập"<br><em>"Revoke access immediately"</em></td>
+          <td class="td-right">"Điều tra trước, phối hợp HR, hành động theo policy"<br><em>"Investigate first, involve HR, act per policy"</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── SECTION 2: Priority Chain ─── -->
+  <div class="card">
+    <span class="section-badge">Section 2</span>
+    <h2>⛓️ Chuỗi Ưu tiên ISC2 / The ISC2 Priority Chain</h2>
+
+    <div class="priority-chain">
+      <div class="p-step p-orange">⚠️ Rủi ro / Risk</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step p-slate">📜 Policy / Governance</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step p-green">👥 Con người / People</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step p-blue">⚙️ Quy trình / Process</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step" style="background:#6d28d9">💻 Công nghệ / Technology</div>
+    </div>
+
+    <div class="info-box">
+      <p><strong>🇻🇳</strong> Khi trả lời câu hỏi CISSP, hãy đi theo chuỗi ưu tiên này từ trái sang phải. Câu trả lời nào thuộc về cấp độ cao hơn thường là đáp án đúng.</p>
+    </div>
+    <div class="info-box" style="border-left-color:#6366f1;background:#eef2ff;">
+      <p><strong>🇬🇧</strong> When answering CISSP questions, follow this priority chain from left to right. The answer at the higher level is usually the correct one.</p>
+    </div>
+
+    <h3>📋 Ví dụ thực tế / Practical Examples</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Câu hỏi / Question</th>
+          <th>Sai (Technology) ❌</th>
+          <th>Đúng (Policy/Risk) ✅</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>"BEST first step after data breach?"</td>
+          <td class="td-wrong">"Install DLP tool"</td>
+          <td class="td-right">"Assess impact and notify management"</td>
+        </tr>
+        <tr>
+          <td>"Employee accesses unauthorized data?"</td>
+          <td class="td-wrong">"Block their account immediately"</td>
+          <td class="td-right">"Investigate, document, then follow HR policy"</td>
+        </tr>
+        <tr>
+          <td>"New system being deployed?"</td>
+          <td class="td-wrong">"Run a vulnerability scan"</td>
+          <td class="td-right">"Conduct a risk assessment and classify the system"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── SECTION 3: 7 Golden Rules ─── -->
+  <div class="card">
+    <span class="section-badge">Section 3</span>
+    <h2>🏆 7 Quy tắc Vàng / 7 Golden Rules</h2>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 1 · Assess BEFORE Act / Đánh giá trước, hành động sau</span>
+      <p>🇻🇳 Câu hỏi "what should you do <strong>FIRST</strong>?" — đáp án luôn là đánh giá/phân tích trước khi triển khai giải pháp.</p>
+      <p>🇬🇧 "FIRST action" questions → always <strong>assessment/analysis BEFORE implementation</strong>.</p>
+    </div>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 2 · Policy BEFORE Technology / Chính sách trước, công nghệ sau</span>
+      <p>🇻🇳 Chính sách bảo mật phải tồn tại <strong>TRƯỚC</strong> khi chọn công nghệ. Không có policy = không có nền tảng.</p>
+      <p>🇬🇧 Security policy must exist <strong>BEFORE</strong> selecting technology. No policy = no foundation.</p>
+    </div>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 3 · Management Approves Risk / Quản lý phê duyệt rủi ro, không phải IT</span>
+      <p>🇻🇳 IT chỉ <strong>TRÌNH BÀY</strong> rủi ro. Quyết định chấp nhận/từ chối rủi ro thuộc về management/Board.</p>
+      <p>🇬🇧 IT only <strong>PRESENTS</strong> risk. The decision to accept/reject belongs to <strong>management/Board</strong>.</p>
+    </div>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 4 · Protect Life FIRST / Bảo vệ tính mạng trước tiên</span>
+      <p>🇻🇳 Khi có xung đột giữa security và an toàn con người — <strong>AN TOÀN CON NGƯỜI LUÔN THẮNG</strong>.</p>
+      <p>🇬🇧 When security conflicts with human safety — <strong>HUMAN SAFETY ALWAYS WINS</strong>.</p>
+    </div>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 5 · Least Disruptive Solution / Giải pháp ít gián đoạn nhất</span>
+      <p>🇻🇳 Trong các giải pháp đều hiệu quả, CISSP prefer giải pháp <strong>ít ảnh hưởng đến business nhất</strong>.</p>
+      <p>🇬🇧 Among equally effective solutions, CISSP prefers the solution <strong>LEAST disruptive</strong> to business operations.</p>
+    </div>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 6 · Containment Before Eradication / Ngăn chặn trước, loại bỏ sau</span>
+      <p>🇻🇳 Trong incident response, <strong>STOP the bleeding</strong> trước. Đừng vội "fix" khi chưa containment.</p>
+      <p>🇬🇧 In incident response, <strong>STOP the bleeding first</strong>. Don't attempt to "fix" before containment is achieved.</p>
+    </div>
+
+    <div class="mindset-rule">
+      <span class="label">Rule 7 · Document Everything / Ghi chép tất cả</span>
+      <p>🇻🇳 CISSP luôn ưu tiên <strong>documentation, audit trail</strong>, và formal communication — không "xử lý miệng".</p>
+      <p>🇬🇧 CISSP always prioritizes <strong>documentation, audit trails</strong>, and formal communication over verbal handling.</p>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 4: 10 Classic Question Patterns ─── -->
+  <div class="card">
+    <span class="section-badge">Section 4</span>
+    <h2>🎯 10 Pattern Câu hỏi Kinh điển / 10 Classic Question Patterns</h2>
+
+    <div class="info-box">
+      <p>🇻🇳 Nhận ra pattern → chọn đáp án đúng ngay. Đây là shortcut quan trọng nhất trong kỳ thi CISSP.</p>
+      <p>🇬🇧 Recognize the pattern → pick the right answer immediately. This is the most important shortcut in the CISSP exam.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Pattern</th>
+          <th>Dấu hiệu nhận biết / Keywords</th>
+          <th>Đáp án thường là / Typical Answer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><strong>"What should you do FIRST?"</strong></td>
+          <td>"first", "initial", "immediately"</td>
+          <td class="td-right">Assess / Analyze / Identify — <em>not fix</em></td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><strong>"What is the BEST action?"</strong></td>
+          <td>"best", "most appropriate", "most effective"</td>
+          <td class="td-right">Highest level in priority chain</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td><strong>"Who is RESPONSIBLE?"</strong></td>
+          <td>"responsible", "accountable", "owns"</td>
+          <td class="td-right">Business / Data Owner (not IT)</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td><strong>"Which is the MOST important?"</strong></td>
+          <td>"most important", "primary concern"</td>
+          <td class="td-right">Risk to business/people &gt; technical risk</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td><strong>"What should happen FIRST in IR?"</strong></td>
+          <td>Incident scenario + "first"</td>
+          <td class="td-right">Contain → investigate → eradicate → recover</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td><strong>"New system being deployed?"</strong></td>
+          <td>"new system", "going live", "before launch"</td>
+          <td class="td-right">Risk assessment / classify → then controls</td>
+        </tr>
+        <tr>
+          <td><strong>7</strong></td>
+          <td><strong>"Employee violation?"</strong></td>
+          <td>"employee", "insider", "HR situation"</td>
+          <td class="td-right">Investigate → HR process → then action</td>
+        </tr>
+        <tr>
+          <td><strong>8</strong></td>
+          <td><strong>"Risk cannot be eliminated, so...?"</strong></td>
+          <td>"cannot eliminate", "residual risk"</td>
+          <td class="td-right">Accept / Document formally (not ignore)</td>
+        </tr>
+        <tr>
+          <td><strong>9</strong></td>
+          <td><strong>"Security vs usability conflict?"</strong></td>
+          <td>"users complain", "too restrictive"</td>
+          <td class="td-right">Find balance — Psychological Acceptability</td>
+        </tr>
+        <tr>
+          <td><strong>10</strong></td>
+          <td><strong>"Legal/regulatory conflict?"</strong></td>
+          <td>"law", "regulation", "compliance"</td>
+          <td class="td-right">Follow the law — then fix the security gap</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── SECTION 5: Mindset Quick-Reference ─── -->
+  <div class="card">
+    <span class="section-badge">Section 5</span>
+    <h2>⚡ Mindset Nhanh / Mindset Quick-Reference</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      <div class="do-box">
+        <p style="font-weight:700;color:#065f46;margin-bottom:.5rem">✅ LUÔN LÀM / ALWAYS DO</p>
+        <p style="color:#064e3b;font-size:.875rem">• Assess &amp; analyze before acting</p>
+        <p style="color:#064e3b;font-size:.875rem">• Present risk to management for decisions</p>
+        <p style="color:#064e3b;font-size:.875rem">• Contain before eradicating</p>
+        <p style="color:#064e3b;font-size:.875rem">• Investigate before taking HR action</p>
+        <p style="color:#064e3b;font-size:.875rem">• Document everything formally</p>
+        <p style="color:#064e3b;font-size:.875rem">• Apply legal hold when lawyers say so</p>
+        <p style="color:#064e3b;font-size:.875rem">• Follow law above internal policy</p>
+        <p style="color:#064e3b;font-size:.875rem">• Prioritize human life above data</p>
+      </div>
+      <div class="dont-box">
+        <p style="font-weight:700;color:#991b1b;margin-bottom:.5rem">❌ KHÔNG BAO GIỜ / NEVER DO</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Jump to a technical fix immediately</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Accept risk without management sign-off</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Shut down systems before containing</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Revoke access before investigating</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Handle violations verbally / informally</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Delete data under active legal hold</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Prioritize compliance over safety of life</p>
+        <p style="color:#7f1d1d;font-size:.875rem">• Buy tools before identifying risk</p>
+      </div>
+    </div>
+
+    <div class="mindset-rule" style="margin-top:1rem">
+      <span class="label">🔑 The One-Sentence CISSP Mindset</span>
+      <p>🇻🇳 <em>"Tôi là CISO — tôi đánh giá rủi ro, trình bày cho management, bảo vệ business, và luôn ghi chép mọi thứ."</em></p>
+      <p>🇬🇧 <em>"I am the CISO — I assess risk, present findings to management, protect the business, and document everything."</em></p>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 6: 15 Example Questions ─── -->
+  <div class="card">
+    <span class="section-badge">Section 6</span>
+    <h2>📝 15 Câu ví dụ với Phân tích Mindset / 15 Example Questions with Mindset Analysis</h2>
+    <div class="info-box">
+      <p>🇻🇳 Với mỗi câu hỏi: đọc kỹ scenario → nhận ra pattern → áp dụng đúng mindset → chọn đáp án đúng.</p>
+      <p>🇬🇧 For each question: read the scenario carefully → recognize the pattern → apply the correct mindset → select the right answer.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="example-q">
+      <div class="q-number">Q1</div>
+      <div class="q-text">
+        Một kỹ sư bảo mật phát hiện server production đang bị tấn công active. Bước ĐẦU TIÊN của security manager là gì?<br>
+        <em>A security engineer reports an active attack on a production server. What is the security manager's FIRST step?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Shutdown the server immediately</li>
+        <li><span>B)</span> Contain the attack by isolating the affected system</li>
+        <li><span>C)</span> Call law enforcement</li>
+        <li><span>D)</span> Run a full vulnerability scan</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Shutdown ngay để ngăn thiệt hại thêm" hoặc "Scan để biết lỗ hổng." — Shutdown phá hủy evidence. Scan trong lúc đang bị tấn công là vô nghĩa.</p>
+        <p><em>"Shut it down to stop further damage" or "Scan to find the vulnerability." — Shutdown destroys evidence. Scanning during an active attack is pointless.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: Incident Response → <strong>Contain FIRST</strong>. Isolate (chứ không phải shutdown) để ngăn lateral movement, preserve evidence, và giữ cho các hệ thống khác an toàn. Law enforcement đến sau khi đã contain.</p>
+        <p><em>Pattern: Incident Response → <strong>Contain FIRST</strong>. Isolate (not shutdown) to prevent lateral movement, preserve evidence, and keep other systems safe. Law enforcement comes after containment.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q2 -->
+    <div class="example-q">
+      <div class="q-number">Q2</div>
+      <div class="q-text">
+        CTO muốn deploy hệ thống mới trong 2 tuần. Security team chưa có thời gian review. Security manager nên làm gì?<br>
+        <em>CTO wants to deploy a new system in 2 weeks. Security hasn't reviewed it. What should the security manager do?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Block the deployment — security must be reviewed first</li>
+        <li><span>B)</span> Allow it — the deadline takes priority</li>
+        <li><span>C)</span> Conduct an expedited risk assessment and present findings to CTO for a go/no-go decision</li>
+        <li><span>D)</span> Perform a full penetration test immediately</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Block nó — chưa review thì không được deploy." — Security manager không có quyền block business decisions của C-suite.</p>
+        <p><em>"Block it — if it hasn't been reviewed, it can't deploy." — The security manager cannot unilaterally block C-suite business decisions.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Manager PRESENTS risk, not blocks</strong>. Expedited risk assessment → present findings to CTO → CTO quyết định có deploy hay không. Security enables business, không phải là bottleneck.</p>
+        <p><em>Pattern: <strong>Manager PRESENTS risk, does not block</strong>. Expedited risk assessment → present findings to CTO → CTO makes the go/no-go call. Security enables business, it is not a bottleneck.</em></p>
+        <div class="answer-badge">✅ Answer: C</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q3 -->
+    <div class="example-q">
+      <div class="q-number">Q3</div>
+      <div class="q-text">
+        Phát hiện nhân viên đang truy cập dữ liệu khách hàng không thuộc phạm vi công việc của họ. Bước đầu tiên?<br>
+        <em>An employee is found accessing customer data outside their job scope. First step?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Immediately revoke all their access</li>
+        <li><span>B)</span> Conduct a preliminary investigation to determine intent before taking action</li>
+        <li><span>C)</span> Report to law enforcement immediately</li>
+        <li><span>D)</span> Send a warning email to all staff</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Thu hồi quyền truy cập ngay." — Điều này alert nhân viên đó nếu đây là hành động cố ý và phá hủy cơ hội điều tra.</p>
+        <p><em>"Revoke their access immediately." — This alerts the employee if the action is intentional and destroys the investigation opportunity.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Employee violation → Investigate FIRST</strong>. Thu thập logs, xác định intent (vô tình hay cố ý), sau đó mới phối hợp HR và hành động. CISSP: investigate → HR → action.</p>
+        <p><em>Pattern: <strong>Employee violation → Investigate FIRST</strong>. Collect logs, determine intent (accidental vs. intentional), then involve HR and take action. CISSP: investigate → HR → action.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q4 -->
+    <div class="example-q">
+      <div class="q-number">Q4</div>
+      <div class="q-text">
+        Công ty phải chọn giữa firewall $50K (bảo mật tốt hơn) và firewall $20K (đủ dùng). ALE từ rủi ro mà firewall bảo vệ là $15K/năm. Nên chọn gì?<br>
+        <em>Company chooses between a $50K firewall (better security) and a $20K one (sufficient). ALE from the risk is $15K/year. Which to choose?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Always choose the most secure option — $50K firewall</li>
+        <li><span>B)</span> $20K firewall — cost of control should not vastly exceed ALE</li>
+        <li><span>C)</span> Neither — the risk is too low to justify any firewall</li>
+        <li><span>D)</span> $50K firewall — security cannot be compromised on</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Chọn cái tốt nhất — $50K." — Nhiều tính năng hơn không có nghĩa là quyết định kinh doanh tốt hơn.</p>
+        <p><em>"Choose the best one — $50K." — More features does not mean a better business decision.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>ROI-based decision</strong>. ALE = $15K. $20K control để protect $15K risk = có thể chấp nhận được. $50K control cho $15K risk = negative ROI. Giải pháp bảo mật tốt nhất không phải luôn là đắt tiền nhất.</p>
+        <p><em>Pattern: <strong>ROI-based decision</strong>. ALE = $15K. $20K control to protect $15K risk = marginally justifiable. $50K control for $15K ALE = negative ROI. The best security solution is not always the most expensive one.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q5 -->
+    <div class="example-q">
+      <div class="q-number">Q5</div>
+      <div class="q-text">
+        Sau sự cố bảo mật, CISO yêu cầu IR report. Mục đích chính của report này là gì?<br>
+        <em>After a security incident, the CISO requests an IR report. What is the primary purpose?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Assign blame to the team that made the mistake</li>
+        <li><span>B)</span> Document lessons learned and improve controls to prevent recurrence</li>
+        <li><span>C)</span> Provide evidence for law enforcement prosecution</li>
+        <li><span>D)</span> Satisfy cyber insurance requirements</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Tìm lỗi của ai và phạt họ." — Blame culture tiêu diệt security culture. Nhân viên sẽ che giấu incident thay vì báo cáo.</p>
+        <p><em>"Find who is at fault and punish them." — Blame culture destroys security culture. Employees will hide incidents instead of reporting them.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Post-incident = IMPROVEMENT, not blame</strong>. Lessons learned → update IR plan → improve controls → prevent recurrence. Đây là vòng lặp cải tiến liên tục của security program.</p>
+        <p><em>Pattern: <strong>Post-incident = IMPROVEMENT, not blame</strong>. Lessons learned → update IR plan → improve controls → prevent recurrence. This is the continuous improvement loop of a security program.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q6 -->
+    <div class="example-q">
+      <div class="q-number">Q6</div>
+      <div class="q-text">
+        Một vendor đề xuất giải pháp bảo mật AI tiên tiến với giá rất cao. Security manager nên phản hồi thế nào?<br>
+        <em>A vendor proposes a very expensive, cutting-edge AI security solution. How should the security manager respond?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Accept — cutting-edge technology is always better for security</li>
+        <li><span>B)</span> Conduct a risk assessment first to determine if the solution addresses actual organizational risks</li>
+        <li><span>C)</span> Reject — it is too expensive</li>
+        <li><span>D)</span> Ask for a free trial and implement immediately</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Công nghệ mới = tốt hơn = cần mua." — Mua tool để giải quyết vấn đề chưa xác định là security theater.</p>
+        <p><em>"New technology = better = must buy." — Buying tools to solve unidentified problems is security theater.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Assess BEFORE Act</strong> / <strong>Policy BEFORE Technology</strong>. Identify risk → determine if this tool addresses that risk → justify ROI → then purchase. Không mua tool vì nó "cool" hay đắt tiền.</p>
+        <p><em>Pattern: <strong>Assess BEFORE Act</strong> / <strong>Policy BEFORE Technology</strong>. Identify risk → determine if this tool addresses that risk → justify ROI → then purchase. Never buy tools because they are "cool" or expensive.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q7 -->
+    <div class="example-q">
+      <div class="q-number">Q7</div>
+      <div class="q-text">
+        Nhân viên báo cáo thấy đồng nghiệp đang chụp ảnh màn hình có PII. Bước đầu tiên của security manager?<br>
+        <em>An employee reports seeing a colleague photographing a screen displaying PII. Security manager's first step?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Confront the colleague immediately and demand an explanation</li>
+        <li><span>B)</span> Review CCTV and access logs to gather facts before acting</li>
+        <li><span>C)</span> Report to law enforcement immediately</li>
+        <li><span>D)</span> Send a company-wide email reminding staff of the photo policy</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Đối chất ngay." — Đối chất khi chưa có evidence cho phép đương sự phủ nhận và tẩu tán chứng cứ.</p>
+        <p><em>"Confront them immediately." — Confronting without evidence allows the subject to deny and destroy evidence.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Investigate FIRST — gather facts</strong>. Thu thập CCTV footage, access logs, witness statement trước. Facts phải đến trước action. CISSP: document → escalate to HR → action.</p>
+        <p><em>Pattern: <strong>Investigate FIRST — gather facts</strong>. Collect CCTV footage, access logs, and witness statements first. Facts must precede action. CISSP: document → escalate to HR → action.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q8 -->
+    <div class="example-q">
+      <div class="q-number">Q8</div>
+      <div class="q-text">
+        Trong quá trình audit, phát hiện 30% nhân viên chưa hoàn thành security awareness training. Đây là rủi ro loại gì và biện pháp tốt nhất?<br>
+        <em>During an audit, 30% of employees haven't completed security awareness training. Risk type and best control?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Technical risk — implement MFA for all users</li>
+        <li><span>B)</span> Compliance/Operational risk — enforce mandatory training with management accountability</li>
+        <li><span>C)</span> Physical risk — improve office physical security</li>
+        <li><span>D)</span> Network risk — update firewall rules to restrict untrained users</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Implement MFA — kỹ thuật bù đắp cho con người." — Đây là rủi ro về con người, không phải kỹ thuật. Technical control không giải quyết human behaviour.</p>
+        <p><em>"Implement MFA — technical controls compensate for people." — This is a people risk, not a technical one. Technical controls do not fix human behaviour.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>People risk → People control</strong>. Nhân viên chưa được training = social engineering risk + compliance gap. Giải pháp: mandatory training với manager accountability, không phải firewall hay MFA.</p>
+        <p><em>Pattern: <strong>People risk → People control</strong>. Untrained employees = social engineering risk + compliance gap. Solution: mandatory training with manager accountability — not firewalls or MFA.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q9 -->
+    <div class="example-q">
+      <div class="q-number">Q9</div>
+      <div class="q-text">
+        Security manager mới nhận job. Việc ĐẦU TIÊN nên làm là gì?<br>
+        <em>A new security manager just joined. What is the FIRST thing they should do?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Conduct a penetration test to find all vulnerabilities</li>
+        <li><span>B)</span> Review existing security policies, risk register, and current security posture</li>
+        <li><span>C)</span> Replace all outdated security tools immediately</li>
+        <li><span>D)</span> Hire more security staff to fill gaps</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Bắt đầu thay đổi ngay — tìm lỗ hổng, mua tool mới, tuyển người." — Thay đổi khi chưa hiểu context là nguy hiểm.</p>
+        <p><em>"Start changing things immediately — find vulnerabilities, buy new tools, hire people." — Making changes without understanding the context is dangerous.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Assess BEFORE Act</strong>. Hiểu tổ chức trước: existing policies, current risk register, security posture, stakeholders. Không ai thay đổi hệ thống mà chưa đọc tài liệu hiện tại.</p>
+        <p><em>Pattern: <strong>Assess BEFORE Act</strong>. Understand the organization first: existing policies, current risk register, security posture, key stakeholders. Never change a system before reading the existing documentation.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q10 -->
+    <div class="example-q">
+      <div class="q-number">Q10</div>
+      <div class="q-text">
+        Phòng pháp lý thông báo đây là tài liệu quan trọng trong vụ kiện sắp tới. IT đang chuẩn bị xóa dữ liệu theo retention policy. Làm gì?<br>
+        <em>Legal says data is needed for upcoming litigation. IT is about to delete per the retention policy. What to do?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Proceed with deletion — policy must be followed</li>
+        <li><span>B)</span> Apply a legal hold immediately to suspend deletion of relevant data</li>
+        <li><span>C)</span> Ask the lawyers to wait until the retention cycle is complete</li>
+        <li><span>D)</span> Delete the data but save a backup copy for the lawyers</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Policy nói phải xóa → xóa." — Không hiểu rằng legal hold override retention policy. Xóa dữ liệu khi đang có litigation = spoliation = vi phạm pháp luật nghiêm trọng.</p>
+        <p><em>"Policy says delete → delete." — Failing to understand that a legal hold overrides retention policy. Deleting data during litigation = spoliation = a serious legal violation.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Legal obligation overrides internal policy</strong>. Legal hold NGAY LẬP TỨC suspend retention schedule cho dữ liệu liên quan. Law &gt; Policy. Không có ngoại lệ.</p>
+        <p><em>Pattern: <strong>Legal obligation overrides internal policy</strong>. Legal hold IMMEDIATELY suspends the retention schedule for relevant data. Law &gt; Policy. No exceptions.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q11 -->
+    <div class="example-q">
+      <div class="q-number">Q11</div>
+      <div class="q-text">
+        CISO cần trình bày với Board về rủi ro bảo mật. Phương pháp nào phù hợp nhất?<br>
+        <em>CISO needs to present security risks to the Board. Most appropriate method?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Show detailed technical vulnerability reports with CVE IDs and CVSS scores</li>
+        <li><span>B)</span> Present risks in business impact terms: financial, operational, reputational</li>
+        <li><span>C)</span> Recommend specific security tools and their price tags</li>
+        <li><span>D)</span> Show the organization's security score versus industry benchmarks only</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Board cần biết chi tiết kỹ thuật — CVE IDs, CVSS scores, vulnerability reports." — Board không nói ngôn ngữ kỹ thuật. Họ nói ngôn ngữ business.</p>
+        <p><em>"The Board needs technical detail — CVE IDs, CVSS scores, vulnerability reports." — The Board does not speak technical language. They speak business language.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Communicate risk in stakeholder's language</strong>. Board quan tâm đến: potential financial loss, regulatory fines, reputation damage, operational disruption — không phải CVE IDs. Translate technical risk → business impact.</p>
+        <p><em>Pattern: <strong>Communicate risk in stakeholder's language</strong>. The Board cares about: potential financial loss, regulatory fines, reputation damage, operational disruption — not CVE IDs. Translate technical risk → business impact.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q12 -->
+    <div class="example-q">
+      <div class="q-number">Q12</div>
+      <div class="q-text">
+        Hai nhân viên IT cùng share admin password của một hệ thống quan trọng. Rủi ro chính là gì?<br>
+        <em>Two IT employees share the admin password for a critical system. What is the primary risk?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> The password might be too simple or easily guessed</li>
+        <li><span>B)</span> Loss of individual accountability — cannot determine which person performed administrative actions</li>
+        <li><span>C)</span> The password might expire and lock them both out</li>
+        <li><span>D)</span> The system might be over-accessed causing performance issues</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Password có thể dễ đoán." — Đây là vấn đề kỹ thuật phụ, không phải rủi ro chính của shared accounts.</p>
+        <p><em>"The password might be easy to guess." — This is a secondary technical concern, not the primary risk of shared accounts.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Accountability (AAA)</strong>. Shared accounts = không thể xác định ai đã làm gì. Audit trail vô nghĩa. Không thể điều tra incident. CISSP: no shared accounts = non-negotiable. Mỗi người phải có account riêng.</p>
+        <p><em>Pattern: <strong>Accountability (AAA)</strong>. Shared accounts = cannot determine who did what. Audit trail is useless. Cannot investigate incidents. CISSP: no shared accounts = non-negotiable. Every individual must have their own account.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q13 -->
+    <div class="example-q">
+      <div class="q-number">Q13</div>
+      <div class="q-text">
+        Sau khi implement controls mới, residual risk vẫn còn khá cao. Ai có quyền accept residual risk này?<br>
+        <em>After implementing new controls, residual risk remains quite high. Who can accept this residual risk?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> The security team — they understand the risk best</li>
+        <li><span>B)</span> The IT manager — they are responsible for the systems</li>
+        <li><span>C)</span> Senior management / the data owner — it is a business decision</li>
+        <li><span>D)</span> The control implementer — they know what was already done</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Security team hiểu rủi ro nhất, họ nên quyết định." — IT/Security không sở hữu business risk. Họ chỉ có thể recommend.</p>
+        <p><em>"The security team understands the risk best, so they should decide." — IT/Security does not own the business risk. They can only recommend.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Risk acceptance = Business decision</strong>. Senior management hoặc data owner chịu trách nhiệm với business outcomes. Risk acceptance phải có explicit management sign-off — không thể được thực hiện bởi IT. Security chỉ PRESENT, không DECIDE.</p>
+        <p><em>Pattern: <strong>Risk acceptance = Business decision</strong>. Senior management or the data owner is accountable for business outcomes. Risk acceptance requires explicit management sign-off — it cannot be done by IT. Security only PRESENTS, never DECIDES.</em></p>
+        <div class="answer-badge">✅ Answer: C</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q14 -->
+    <div class="example-q">
+      <div class="q-number">Q14</div>
+      <div class="q-text">
+        Physical security guard phát hiện một người đang cố gắng tailgate vào khu vực hạn chế. Hành động tốt nhất?<br>
+        <em>A physical security guard catches someone attempting to tailgate into a restricted area. Best action?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Allow it — they look like an employee and seem legitimate</li>
+        <li><span>B)</span> Challenge the person politely, require them to badge in properly, and report the incident</li>
+        <li><span>C)</span> Immediately call law enforcement for trespassing</li>
+        <li><span>D)</span> Block the entrance permanently until the issue is resolved</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Gọi cảnh sát ngay." — Không phải mọi tailgating đều là tội phạm. Có thể là vô tình (tay đầy đồ, không để ý). Phản ứng thái quá có thể gây rắc rối không cần thiết.</p>
+        <p><em>"Call law enforcement immediately." — Not every tailgating attempt is criminal. It may be innocent (hands full, inattentive). An overreaction creates unnecessary problems.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Enforce access control + Document + Report</strong>. Challenge lịch sự → yêu cầu badge in đúng cách → document incident → report. Phản hồi đầy đủ mà không leo thang không cần thiết. Least disruptive solution.</p>
+        <p><em>Pattern: <strong>Enforce access control + Document + Report</strong>. Challenge politely → require proper badging → document the incident → report. A complete response without unnecessary escalation. Least disruptive solution.</em></p>
+        <div class="answer-badge">✅ Answer: B</div>
+      </div>
+    </div>
+    <hr class="q-divider">
+
+    <!-- Q15 -->
+    <div class="example-q">
+      <div class="q-number">Q15</div>
+      <div class="q-text">
+        Security team muốn implement Zero Trust architecture nhưng sẽ gây gián đoạn đáng kể cho business. Làm gì?<br>
+        <em>Security team wants to implement Zero Trust but it will significantly disrupt business operations. What to do?</em>
+      </div>
+      <ul class="q-options">
+        <li><span>A)</span> Implement it fully immediately — security improvements cannot wait</li>
+        <li><span>B)</span> Abandon the project — business continuity is more important than Zero Trust</li>
+        <li><span>C)</span> Present a phased implementation plan to management, balancing security improvement with acceptable business disruption</li>
+        <li><span>D)</span> Implement only the parts that have zero impact on any business processes</li>
+      </ul>
+      <div class="wrong-thinking">
+        <span class="wt-label">❌ Kỹ sư nghĩ / Engineer thinks:</span>
+        <p>"Implement ngay — bảo mật không chờ được." hoặc "Bỏ — business quan trọng hơn." — Cả hai đều là extreme. CISSP không bao giờ chọn extreme.</p>
+        <p><em>"Implement immediately — security cannot wait." or "Abandon it — business comes first." — Both are extremes. CISSP never selects extremes.</em></p>
+      </div>
+      <div class="correct-thinking">
+        <span class="ct-label">✅ CISO nghĩ / CISO thinks:</span>
+        <p>Pattern: <strong>Phased approach + Management approval + Psychological Acceptability</strong>. Present options và trade-offs cho management. Phased implementation cho phép security cải thiện mà không kill business. Security là business enabler, không phải disabler. Management quyết định timeline.</p>
+        <p><em>Pattern: <strong>Phased approach + Management approval + Psychological Acceptability</strong>. Present options and trade-offs to management. A phased implementation improves security without killing the business. Security is a business enabler, not a disabler. Management decides the timeline.</em></p>
+        <div class="answer-badge">✅ Answer: C</div>
+      </div>
+    </div>
+
+  </div><!-- /card section 6 -->
+
+  <!-- Final takeaway -->
+  <div class="card" style="background:linear-gradient(135deg,#1e1b4b,#312e81);border:none">
+    <h2 style="color:white;font-size:1.15rem">🎯 Nhớ mãi một điều / Remember One Thing</h2>
+    <p style="color:rgba(255,255,255,.85);font-size:.95rem;line-height:1.75;margin-top:.5rem">
+      🇻🇳 Khi bạn thấy câu hỏi CISSP, hãy hỏi bản thân: <strong style="color:#a5b4fc">"CISO sẽ làm gì trong tình huống này?"</strong> — Không phải kỹ sư, không phải sysadmin, không phải developer. CISO bảo vệ business thông qua risk management, policy, và governance. Tư duy đó sẽ dẫn bạn đến đáp án đúng.
+    </p>
+    <p style="color:rgba(255,255,255,.75);font-size:.95rem;line-height:1.75;margin-top:.75rem">
+      🇬🇧 When you see a CISSP question, ask yourself: <strong style="color:#a5b4fc">"What would the CISO do in this situation?"</strong> — Not the engineer, not the sysadmin, not the developer. The CISO protects the business through risk management, policy, and governance. That mindset will lead you to the correct answer.
+    </p>
+  </div>
+
+</div><!-- /content -->
+</main>
+</body>
+</html>

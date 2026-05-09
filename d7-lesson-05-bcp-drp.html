@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D7 L5: BCP &amp; Disaster Recovery | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D7: Security Operations</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 6 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">06 Physical &amp; Environmental</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <a href="domain-7-security-operations.html" class="hover:text-orange-600">Domain 7</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 5: BCP &amp; Disaster Recovery</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 · Lesson 5 of 6</p>
+        <h1 class="text-2xl font-extrabold mb-1">Business Continuity &amp; Disaster Recovery</h1>
+        <p class="text-orange-200 font-medium">Liên tục Kinh doanh &amp; Phục hồi Thảm họa</p>
+      </div>
+
+      <!-- BCP vs DRP -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">BCP vs DRP — Understanding the Distinction</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>BCP — Business Continuity Plan</th>
+                <th>DRP — Disaster Recovery Plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Focus</strong></td>
+                <td>Business operations — people, process, and communication</td>
+                <td>IT systems and data recovery</td>
+              </tr>
+              <tr>
+                <td><strong>Perspective</strong></td>
+                <td>Business continuity (keep the company running)</td>
+                <td>Technical recovery (restore IT systems)</td>
+              </tr>
+              <tr>
+                <td><strong>Relationship</strong></td>
+                <td><strong>Parent plan</strong> — the umbrella strategy</td>
+                <td>Subset of BCP — the IT-specific component</td>
+              </tr>
+              <tr>
+                <td><strong>Goal</strong></td>
+                <td>Keep business running at minimum viable capacity during disaster</td>
+                <td>Restore normal IT operations as quickly as possible</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-blue-700">BIA — Business Impact Analysis</p>
+          <p class="text-xs text-blue-700 mt-1">The foundation of both BCP and DRP. BIA identifies: (1) which business processes are critical, (2) the maximum tolerable downtime for each, and (3) the financial/operational impact of each process being unavailable. BIA output DRIVES the RTO/RPO targets. Business sets these — not IT.</p>
+        </div>
+      </div>
+
+      <!-- Recovery objectives -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Recovery Objectives — Set by Business, Not IT</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Full Name</th>
+                <th>Meaning</th>
+                <th>Who Sets It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="bg-red-100 text-red-700 font-bold text-xs px-2 py-1 rounded">MTD</span></td>
+                <td>Maximum Tolerable Downtime</td>
+                <td>The absolute maximum time before the business FAILS — cannot operate at all</td>
+                <td>Executive / Business Owner</td>
+              </tr>
+              <tr>
+                <td><span class="bg-orange-100 text-orange-700 font-bold text-xs px-2 py-1 rounded">RTO</span></td>
+                <td>Recovery Time Objective</td>
+                <td>Target time to restore systems — <strong>must be ≤ MTD</strong></td>
+                <td>IT (constrained by MTD)</td>
+              </tr>
+              <tr>
+                <td><span class="bg-yellow-100 text-yellow-700 font-bold text-xs px-2 py-1 rounded">RPO</span></td>
+                <td>Recovery Point Objective</td>
+                <td>Maximum acceptable data loss, measured in TIME (e.g., RPO=15min = lose max 15 min of transactions)</td>
+                <td>Business / Operations</td>
+              </tr>
+              <tr>
+                <td><span class="bg-purple-100 text-purple-700 font-bold text-xs px-2 py-1 rounded">WRT</span></td>
+                <td>Work Recovery Time</td>
+                <td>Time to validate and restore data AFTER systems are back up (re-enter transactions, reconcile)</td>
+                <td>Operations team</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+          <p class="text-base font-bold text-amber-800 mb-2">Critical Formula: RTO + WRT ≤ MTD</p>
+          <p class="text-sm text-amber-700">The total recovery timeline (IT systems up + data validated) must fit within the maximum tolerable downtime. If RTO + WRT exceeds MTD, the business will fail before IT can recover it.</p>
+          <div class="mt-3 bg-white rounded-lg p-3 border border-amber-200">
+            <p class="text-xs font-bold text-slate-700 mb-1">Example:</p>
+            <p class="text-xs text-slate-600">MTD = 8 hours. RTO = 4 hours (systems back up). WRT = 2 hours (data reconciliation). Total = 6 hours ≤ 8 hours. ✓ Valid plan.</p>
+            <p class="text-xs text-slate-600 mt-1">If RTO = 6 hours + WRT = 3 hours = 9 hours > MTD of 8 hours → business fails before recovery completes → plan must be improved.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recovery sites -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Recovery Site Types</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Tiếng Việt</th>
+                <th>Readiness</th>
+                <th>Cost</th>
+                <th>Typical RTO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#fef2f2;">
+                <td><strong class="text-red-700">Hot Site</strong></td>
+                <td>Nóng</td>
+                <td>Fully operational, real-time data replication, ready to take over immediately</td>
+                <td><span class="text-red-700 font-bold">Highest</span></td>
+                <td><strong class="text-green-700">Minutes</strong></td>
+              </tr>
+              <tr style="background:#fff7ed;">
+                <td><strong class="text-orange-700">Warm Site</strong></td>
+                <td>Ấm</td>
+                <td>Partially equipped with hardware, needs configuration and data restore</td>
+                <td>Medium</td>
+                <td>Hours</td>
+              </tr>
+              <tr>
+                <td><strong class="text-blue-700">Cold Site</strong></td>
+                <td>Lạnh</td>
+                <td>Empty facility — power, space, connectivity. Bring your own hardware and software.</td>
+                <td><span class="text-green-700 font-bold">Lowest</span></td>
+                <td><strong class="text-red-700">Days to Weeks</strong></td>
+              </tr>
+              <tr style="background:#f0fdf4;">
+                <td><strong class="text-green-700">Cloud DR</strong></td>
+                <td>Đám mây</td>
+                <td>Elastic spin-up on demand — pay only when activated</td>
+                <td>Variable (pay-per-use)</td>
+                <td>Minutes to Hours</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-slate-800 text-slate-100 rounded-lg p-3 text-xs">
+          <p class="font-bold text-orange-300 mb-1">Trade-off Rule</p>
+          <p>More ready = more expensive (hot site = always running). Less ready = cheaper but slower recovery (cold site = days to weeks). Choose based on RTO requirements from BIA. For Partner A (MTD=8hrs), a warm site on GCP multi-region is the right trade-off. For Bank A payments (MTD=2hrs), a hot standby is required.</p>
+        </div>
+      </div>
+
+      <!-- BCP testing -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">BCP Testing Types — Least to Most Disruptive</h2>
+        <div class="space-y-2">
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-green-50 border border-green-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <div>
+              <p class="text-sm font-bold text-green-700">Checklist / Document Review</p>
+              <p class="text-xs text-slate-600">Review plan completeness on paper. No systems, no people mobilized. Cheapest and least informative. Good for initial validation.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <div>
+              <p class="text-sm font-bold text-blue-700">Tabletop Exercise</p>
+              <p class="text-xs text-slate-600">Scenario discussion — managers and key staff talk through response. No actual system changes. Good for validating decision flows and identifying gaps. Annual compliance staple.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-yellow-50 border border-yellow-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-yellow-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <div>
+              <p class="text-sm font-bold text-yellow-700">Simulation</p>
+              <p class="text-xs text-slate-600">More formal walkthrough, practice roles and procedures. No actual failover — teams go through motions without touching production systems.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-orange-50 border border-orange-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-orange-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+            <div>
+              <p class="text-sm font-bold text-orange-700">Parallel Test</p>
+              <p class="text-xs text-slate-600">Recovery systems are activated WHILE production continues to run. Both systems operate simultaneously. Validates recovery without production risk — safe but expensive (running dual systems).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-200">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+            <div>
+              <p class="text-sm font-bold text-red-700">Full Interruption Test</p>
+              <p class="text-xs text-slate-600">Actually fail over — production is shut down, recovery site takes over for real. Most realistic and most informative, but causes real downtime. Rarely used; requires extensive planning and executive approval.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup strategies -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Backup Strategies &amp; Key Terms</h2>
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <p class="font-bold text-slate-700 text-sm mb-1">Full Backup</p>
+            <p class="text-xs text-slate-600">All data. Slowest to create, fastest to restore.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
+            <p class="font-bold text-blue-700 text-sm mb-1">Differential</p>
+            <p class="text-xs text-slate-600">Changes since last <em>full</em> backup. Medium speed. Restore = full + latest differential.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
+            <p class="font-bold text-green-700 text-sm mb-1">Incremental</p>
+            <p class="text-xs text-slate-600">Changes since last <em>backup</em>. Fastest to create, slowest to restore (full + all incrementals).</p>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-3">
+          <p class="text-base font-bold text-amber-800">3-2-1 Backup Rule</p>
+          <div class="flex gap-4 mt-2">
+            <div class="text-center"><span class="text-3xl font-extrabold text-orange-600">3</span><p class="text-xs text-amber-700">Total copies of data</p></div>
+            <div class="text-center"><span class="text-3xl font-extrabold text-orange-600">2</span><p class="text-xs text-amber-700">Different storage media types</p></div>
+            <div class="text-center"><span class="text-3xl font-extrabold text-orange-600">1</span><p class="text-xs text-amber-700">Copy stored offsite (different location)</p></div>
+          </div>
+          <p class="text-xs text-amber-700 mt-3">Ransomware can encrypt all online copies. The offsite copy (and especially an immutable backup) survives ransomware attacks.</p>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-red-700">Immutable Backups</p>
+          <p class="text-xs text-red-600 mt-1">Backups that cannot be modified or deleted for a defined period — even by administrators. GCS Object Lock (WORM), AWS S3 Object Lock. Critical ransomware protection — attackers who compromise admin credentials cannot destroy your recovery capability.</p>
+        </div>
+        <h3 class="text-sm font-bold text-slate-700 mt-4 mb-2">Key Terms</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">BCP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">DRP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">BIA</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MTD</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">RTO</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">RPO</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">WRT</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Hot Site</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Warm Site</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Cold Site</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Tabletop Exercise</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Full Interruption Test</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">3-2-1 Backup</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Immutable Backup</span>
+        </div>
+      </div>
+
+      <!-- Exam tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>RTO must be ≤ MTD. If IT cannot recover systems within MTD, the business fails. The business sets MTD, IT must design to meet it.</li>
+          <li>BCP is the PARENT plan. DRP is a technical subset of BCP (IT recovery is part of business continuity).</li>
+          <li>RPO = data loss tolerance measured in TIME. RPO=1hr means you can lose at most 1 hour of transactions — backups must run at least hourly.</li>
+          <li>Hot site = most expensive, minutes to failover. Cold site = cheapest, days to weeks to recover. Choose based on RTO requirement.</li>
+          <li>Full interruption test is most realistic but causes real production downtime — rarely used. Tabletop = cheapest, zero system disruption, good for annual compliance testing.</li>
+          <li>3-2-1 backup rule: 3 copies, 2 media types, 1 offsite. Ransomware can encrypt all online copies — the 1 offsite (immutable) copy saves you.</li>
+          <li>Formula: RTO + WRT ≤ MTD. This is frequently tested in scenario questions.</li>
+        </ol>
+      </div>
+
+      <!-- Work application -->
+      <div class="callout-action">
+        <span class="ct">Work Application — Platform C BCP Parameters by Tenant</span>
+        <div class="text-sm space-y-2">
+          <p><strong>Partner A VN (live production loans — MTD=8hrs):</strong> RTO=4hrs, RPO=15min. Solution: GCP multi-region warm site, Temporal workflow replay on recovery (Temporal preserves workflow state for replay after recovery). Backup: PostgreSQL logical replication to secondary region every 15 minutes.</p>
+          <p><strong>Platform B / Bank A (loyalty and payments — MTD=2hrs):</strong> RTO=1hr, RPO=5min. Hot standby required for payment processing. Sub-5-minute RPO means near-real-time replication. Any downtime greater than 2 hours violates Bank A SLA — direct financial penalty and regulatory exposure.</p>
+          <p><strong>Partner E (planned card product — MTD=2hrs):</strong> RTO=30min, RPO=2min. Hot site + immutable GCS backups. Card transaction processing demands the highest availability tier — BSP may require formal DRP testing.</p>
+          <p><strong>Action:</strong> Conduct tabletop exercise with Partner A stakeholders to test "PostgreSQL primary failure" scenario. Document: who makes the failover decision, what the decision criteria are, how long each recovery step takes, and what the communication plan is for Partner A during the outage. Output: gap analysis and updated DRP runbook.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. Business sets MTD=6hrs. IT proposes RTO=5hrs and WRT=2hrs. Is this a valid DR plan?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">No. RTO (5hrs) + WRT (2hrs) = 7 hours total recovery time. This exceeds the MTD of 6 hours — the business will fail before IT can complete recovery. IT must reduce RTO or WRT so their sum is ≤ 6 hours.</span>
+            <div class="quiz-rationale">The formula RTO + WRT ≤ MTD is a hard constraint, not a guideline. WRT is often forgotten — systems being back up doesn't mean business operations resume immediately. Staff still need to reconcile transactions, validate data integrity, re-process failed jobs, and communicate status to customers. These WRT activities take time and must be accounted for in the total recovery timeline. If the numbers don't work, you need a better recovery solution (hot site instead of warm site, more automated recovery, etc.).</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. RPO of 15 minutes for Partner A — what does this mean for backup frequency?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Data must be backed up (or replicated) at least every 15 minutes. An RPO of 15 minutes means you can tolerate losing at most 15 minutes of loan transaction data. If backups run every hour, a failure could result in 59 minutes of lost data — violating the RPO.</span>
+            <div class="quiz-rationale">RPO is measured in time and directly determines backup/replication frequency. RPO=15min → backup at least every 15 minutes. RPO=5min → near-real-time replication (streaming replication, not point-in-time snapshots). RPO=0 → synchronous replication (zero data loss, highest cost). For Partner A loans, losing 15 minutes of loan decisions is manageable with a defined reconciliation process. Losing 1 hour of decisions would be a regulatory and business problem — customers approved for loans might not get them, and records might be inconsistent.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. What happens during a tabletop exercise?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Key staff and managers gather to discuss a disaster scenario — talking through what they would do at each stage. No actual system changes are made. It tests decision-making, communication, and plan completeness without any production risk. The discussion typically reveals gaps in the plan (who calls whom? who has authority to declare a disaster?).</span>
+            <div class="quiz-rationale">Tabletop exercises are the most common form of BCP testing because they are cheap, low-risk, and surprisingly revealing. You typically present a scenario ("A flood has taken out the main data center — it's 3am. What happens?") and let the team work through it verbally. Common discoveries: nobody knows where the emergency contact list is, the person who knows the failover procedure is on vacation, or the recovery steps assume tools that aren't available at the recovery site. This is why it's good for annual compliance — it costs almost nothing and catches real gaps.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. Bank A payment processing requires immediate failover. Which recovery site type is required?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Hot site — fully operational with real-time data replication. Only a hot site (or cloud DR equivalent with pre-provisioned infrastructure) can achieve the minutes-level RTO required for payment processing. A warm site (hours) or cold site (days) cannot meet Bank A's 2-hour MTD.</span>
+            <div class="quiz-rationale">Payment processing has zero tolerance for extended outages. Every minute of downtime means failed transactions, frustrated customers, potential SLA penalties, and regulatory scrutiny. Hot sites maintain real-time data synchronization and can failover in minutes — the RTO is limited only by the time to redirect traffic and validate the system. For Platform B/Bank A with MTD=2hrs and RTO=1hr, a hot standby on GCP (active-passive multi-region) is the minimum viable solution. The cost of the hot site is justified by the SLA penalty risk of downtime.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. The 3-2-1 backup rule — what does each number represent?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">3 = three total copies of data (including the original). 2 = stored on two different types of storage media (e.g., disk and tape, or local SSD and cloud). 1 = one copy stored offsite (geographically separate from primary). The offsite copy survives disasters that destroy the primary site.</span>
+            <div class="quiz-rationale">The 3-2-1 rule provides defense-in-depth for data protection. Three copies means you can lose two without losing data. Two media types means a failure mode that affects one type (e.g., disk controller failure) doesn't affect the other. One offsite means a site-level disaster (fire, flood, ransomware spreading across all local systems) cannot destroy your ability to recover. For Platform C, a practical 3-2-1 implementation: (1) live database on primary GCP region, (2) daily snapshot on GCS (same region, different media), (3) weekly export to a different GCP region or separate GCS bucket with Object Lock (immutable).</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d7-lesson-04-change-management.html" class="nav-btn nav-prev">← Lesson 4: Change Management</a>
+        <a href="d7-lesson-06-physical-ops.html" class="nav-btn nav-next">Lesson 6: Physical &amp; Environmental →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

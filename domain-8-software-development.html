@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain 8: Software Development Security | CISSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .callout-exam { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-exam .ct { font-weight: 700; color: #b45309; display: block; margin-bottom: .4rem; }
+    .callout-exam .ct::before { content: "⚡ "; }
+    .callout-action { border-left: 4px solid #10b981; background: #ecfdf5; color: #065f46; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-action .ct { font-weight: 700; color: #047857; display: block; margin-bottom: .4rem; }
+    .callout-action .ct::before { content: "🚀 "; }
+    .quiz-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1.25rem; margin: .75rem 0; }
+    .quiz-correct { background: #f0fdf4; border-left: 3px solid #10b981; padding: .3rem .75rem; border-radius: .25rem; font-weight: 600; color: #065f46; display: block; margin: .2rem 0; }
+    .quiz-rationale { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: .85rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    .section-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .nav-prev { background: #f1f5f9; color: #475569; }
+    .nav-next { background: #be123c; color: white; }
+    code { background: #1e293b; color: #e2e8f0; padding: .1rem .35rem; border-radius: .2rem; font-family: monospace; font-size: .85rem; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col fixed top-0 left-0 h-screen z-20">
+    <div class="p-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-3 transition-colors">
+        ← Master Index
+      </a>
+      <div class="text-white font-bold text-sm leading-tight">D8: Software Dev Security</div>
+      <div class="text-slate-500 text-xs mt-1">5 Lessons · 11%</div>
+    </div>
+    <nav class="sidebar-nav flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider px-2 py-1">Lessons</div>
+      <a href="d8-lesson-01-sdlc.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">01</span> Secure SDLC
+      </a>
+      <a href="d8-lesson-02-secure-coding.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">02</span> Secure Coding
+      </a>
+      <a href="d8-lesson-03-devsecops.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">03</span> DevSecOps
+      </a>
+      <a href="d8-lesson-04-threat-modeling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">04</span> Threat Modeling
+      </a>
+      <a href="d8-lesson-05-supply-chain-api.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">05</span> Supply Chain &amp; API
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-rose-900 to-pink-700 text-white px-10 py-14">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Domain 8</span>
+          <span class="text-rose-200 text-sm">CISSP · 11% of exam weight</span>
+        </div>
+        <h1 class="text-4xl font-extrabold mb-3 leading-tight">Software Development Security</h1>
+        <p class="text-rose-100 text-lg leading-relaxed max-w-2xl">
+          Domain 8 covers security throughout the software development lifecycle — from requirements through deployment and maintenance. As an engineering manager, this domain maps directly to your daily work.
+        </p>
+        <div class="mt-6 flex items-center gap-4 text-sm text-rose-200">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 bg-rose-400 rounded-full"></span>5 Lessons</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 bg-rose-400 rounded-full"></span>Secure SDLC · Secure Coding · DevSecOps · Threat Modeling · Supply Chain &amp; API</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 px-10 py-10 max-w-4xl w-full">
+
+      <!-- Domain Overview -->
+      <div class="section-card mb-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Why Domain 8 Matters for an EM</h2>
+        <p class="text-slate-600 mb-4 leading-relaxed">
+          Unlike theoretical domains, Domain 8 is where security meets the code you ship every day. CISSP expects you to understand how to build security <em>into</em> software — not bolt it on later. Every lesson in this domain has a direct analog in Platform C's Go microservices, Platform A's Java 8 stack, and your GitHub Actions pipelines.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mt-6">
+          <div class="bg-rose-50 rounded-lg p-4 text-center">
+            <div class="text-2xl font-extrabold text-rose-700">11%</div>
+            <div class="text-xs text-rose-600 mt-1 font-medium">Exam Weight</div>
+          </div>
+          <div class="bg-rose-50 rounded-lg p-4 text-center">
+            <div class="text-2xl font-extrabold text-rose-700">5</div>
+            <div class="text-xs text-rose-600 mt-1 font-medium">Lessons</div>
+          </div>
+          <div class="bg-rose-50 rounded-lg p-4 text-center">
+            <div class="text-2xl font-extrabold text-rose-700">25+</div>
+            <div class="text-xs text-rose-600 mt-1 font-medium">Practice Questions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Topics Banner -->
+      <div class="callout-exam mb-8">
+        <span class="ct">High-Yield CISSP Topics in Domain 8</span>
+        Shift-left security (1-10-100 rule) · STRIDE threat model · OWASP Top 10 &amp; API Top 10 · DevSecOps pipeline gates · SBOM &amp; supply chain · SQL injection prevention · TOCTOU race condition · Polyinstantiation &amp; database security
+      </div>
+
+      <!-- Lesson Cards Grid -->
+      <h2 class="text-xl font-bold text-slate-900 mb-5">Lessons</h2>
+      <div class="grid grid-cols-1 gap-5">
+
+        <!-- Lesson 01 -->
+        <a href="d8-lesson-01-sdlc.html" class="section-card hover:shadow-md hover:border-rose-200 transition-all group flex items-start gap-5 no-underline">
+          <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-rose-700 transition-colors">
+            <span class="text-rose-700 group-hover:text-white font-extrabold text-lg transition-colors">01</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">Secure Software Development Lifecycle</h3>
+            </div>
+            <p class="text-slate-500 text-sm leading-relaxed mb-3">Security activities at each SDLC phase, shift-left principles, the 1-10-100 cost rule, development methodologies (Waterfall/Agile/DevOps/Spiral), and software acquisition security.</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">SDLC Phases</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Shift-Left</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">1-10-100 Rule</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Methodologies</span>
+            </div>
+          </div>
+          <span class="text-rose-600 font-bold text-sm ml-2 flex-shrink-0">→</span>
+        </a>
+
+        <!-- Lesson 02 -->
+        <a href="d8-lesson-02-secure-coding.html" class="section-card hover:shadow-md hover:border-rose-200 transition-all group flex items-start gap-5 no-underline">
+          <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-rose-700 transition-colors">
+            <span class="text-rose-700 group-hover:text-white font-extrabold text-lg transition-colors">02</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">Secure Coding Practices &amp; OWASP Mapping</h3>
+            </div>
+            <p class="text-slate-500 text-sm leading-relaxed mb-3">Injection prevention in Go/Java, parameterized queries, input validation (allowlist vs blocklist), common Go vulnerabilities (TOCTOU, SSRF, path traversal), memory safety, error handling, and secrets management.</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">SQL Injection</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Input Validation</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">TOCTOU</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">crypto/rand</span>
+            </div>
+          </div>
+          <span class="text-rose-600 font-bold text-sm ml-2 flex-shrink-0">→</span>
+        </a>
+
+        <!-- Lesson 03 -->
+        <a href="d8-lesson-03-devsecops.html" class="section-card hover:shadow-md hover:border-rose-200 transition-all group flex items-start gap-5 no-underline">
+          <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-rose-700 transition-colors">
+            <span class="text-rose-700 group-hover:text-white font-extrabold text-lg transition-colors">03</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">DevSecOps &amp; CI/CD Security</h3>
+            </div>
+            <p class="text-slate-500 text-sm leading-relaxed mb-3">Integrating security into GitHub Actions pipelines (gosec, govulncheck, Trivy, cosign), security gate philosophy (block vs warn), secret scanning in Git history, IaC security, container image best practices.</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">GitHub Actions</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">SAST Gates</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Trivy</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">TruffleHog</span>
+            </div>
+          </div>
+          <span class="text-rose-600 font-bold text-sm ml-2 flex-shrink-0">→</span>
+        </a>
+
+        <!-- Lesson 04 -->
+        <a href="d8-lesson-04-threat-modeling.html" class="section-card hover:shadow-md hover:border-rose-200 transition-all group flex items-start gap-5 no-underline">
+          <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-rose-700 transition-colors">
+            <span class="text-rose-700 group-hover:text-white font-extrabold text-lg transition-colors">04</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">Threat Modeling: STRIDE &amp; PASTA</h3>
+            </div>
+            <p class="text-slate-500 text-sm leading-relaxed mb-3">Full STRIDE breakdown (Spoofing, Tampering, Repudiation, Info Disclosure, DoS, EoP), PASTA 7-stage methodology, attack trees, STRIDE vs PASTA comparison, applied to Platform C eKYC Vendor eKYC integration.</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">STRIDE</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">PASTA</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Attack Trees</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">DFD</span>
+            </div>
+          </div>
+          <span class="text-rose-600 font-bold text-sm ml-2 flex-shrink-0">→</span>
+        </a>
+
+        <!-- Lesson 05 -->
+        <a href="d8-lesson-05-supply-chain-api.html" class="section-card hover:shadow-md hover:border-rose-200 transition-all group flex items-start gap-5 no-underline">
+          <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-rose-700 transition-colors">
+            <span class="text-rose-700 group-hover:text-white font-extrabold text-lg transition-colors">05</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">Supply Chain Security, API &amp; Database Security</h3>
+            </div>
+            <p class="text-slate-500 text-sm leading-relaxed mb-3">SBOM, SLSA framework, SolarWinds/Log4Shell/XZ supply chain attacks, OWASP API Top 10 (BOLA, BFLA), aggregation/inference attacks, polyinstantiation, PostgreSQL Row-Level Security for multi-tenant Platform C.</p>
+            <div class="flex gap-2 flex-wrap">
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">SBOM</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">BOLA</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">API Top 10</span>
+              <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">Polyinstantiation</span>
+            </div>
+          </div>
+          <span class="text-rose-600 font-bold text-sm ml-2 flex-shrink-0">→</span>
+        </a>
+
+      </div>
+
+      <!-- Domain Quick Reference -->
+      <div class="section-card mt-8">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Domain 8 Quick Reference</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Key Concept</th>
+              <th>Lesson</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Shift-Left Security</td><td>Fix in requirements ($1) vs production ($10,000+) — 1-10-100 rule</td><td><a href="d8-lesson-01-sdlc.html" class="text-rose-700 font-semibold">Lesson 01</a></td></tr>
+            <tr><td>SQL Injection Prevention</td><td>Parameterized queries mandatory; never concatenate user input</td><td><a href="d8-lesson-02-secure-coding.html" class="text-rose-700 font-semibold">Lesson 02</a></td></tr>
+            <tr><td>Input Validation</td><td>Allowlist &gt; blocklist; server-side is mandatory, client-side is UX only</td><td><a href="d8-lesson-02-secure-coding.html" class="text-rose-700 font-semibold">Lesson 02</a></td></tr>
+            <tr><td>DevSecOps Gates</td><td>Security gates must BLOCK (exit code 1) — advisory warnings are not controls</td><td><a href="d8-lesson-03-devsecops.html" class="text-rose-700 font-semibold">Lesson 03</a></td></tr>
+            <tr><td>STRIDE</td><td>Spoofing / Tampering / Repudiation / Info Disclosure / DoS / Elevation of Privilege</td><td><a href="d8-lesson-04-threat-modeling.html" class="text-rose-700 font-semibold">Lesson 04</a></td></tr>
+            <tr><td>BOLA vs BFLA</td><td>BOLA = access another user's DATA (object); BFLA = access a privileged FUNCTION</td><td><a href="d8-lesson-05-supply-chain-api.html" class="text-rose-700 font-semibold">Lesson 05</a></td></tr>
+            <tr><td>SBOM</td><td>Software Bill of Materials — enables rapid CVE impact assessment</td><td><a href="d8-lesson-05-supply-chain-api.html" class="text-rose-700 font-semibold">Lesson 05</a></td></tr>
+            <tr><td>Polyinstantiation</td><td>Same primary key at multiple classification levels — prevents inference attacks</td><td><a href="d8-lesson-05-supply-chain-api.html" class="text-rose-700 font-semibold">Lesson 05</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Start CTA -->
+      <div class="callout-action mt-6">
+        <span class="ct">Ready to Start?</span>
+        Begin with Lesson 01 on Secure SDLC — the foundation that every other lesson builds on. Expected time: ~20 minutes per lesson with quizzes.
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-8 pt-6 border-t border-slate-200">
+        <a href="index.html" class="nav-btn nav-prev">← Master Index</a>
+        <a href="d8-lesson-01-sdlc.html" class="nav-btn nav-next">Start: Lesson 01 — Secure SDLC →</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

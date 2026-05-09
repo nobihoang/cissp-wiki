@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D8 Lesson 06: Acquired Software Security, COTS &amp; Mobile | CISSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .callout-exam { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-exam .ct { font-weight: 700; color: #b45309; display: block; margin-bottom: .4rem; }
+    .callout-exam .ct::before { content: "⚡ "; }
+    .callout-action { border-left: 4px solid #10b981; background: #ecfdf5; color: #065f46; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-action .ct { font-weight: 700; color: #047857; display: block; margin-bottom: .4rem; }
+    .callout-action .ct::before { content: "🚀 "; }
+    .quiz-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1.25rem; margin: .75rem 0; }
+    .quiz-correct { background: #f0fdf4; border-left: 3px solid #10b981; padding: .3rem .75rem; border-radius: .25rem; font-weight: 600; color: #065f46; display: block; margin: .2rem 0; }
+    .quiz-rationale { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: .85rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+    .section-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .nav-prev { background: #f1f5f9; color: #475569; }
+    .nav-next { background: #be123c; color: white; }
+    code { background: #1e293b; color: #e2e8f0; padding: .1rem .35rem; border-radius: .2rem; font-family: monospace; font-size: .85rem; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col fixed top-0 left-0 h-screen z-20">
+    <div class="p-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-3 transition-colors">
+        ← Master Index
+      </a>
+      <div class="text-white font-bold text-sm leading-tight">D8: Software Dev Security</div>
+      <div class="text-slate-500 text-xs mt-1">6 Lessons · 11%</div>
+    </div>
+    <nav class="sidebar-nav flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider px-2 py-1">Lessons</div>
+      <a href="d8-lesson-01-sdlc.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">01</span> Secure SDLC
+      </a>
+      <a href="d8-lesson-02-secure-coding.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">02</span> Secure Coding
+      </a>
+      <a href="d8-lesson-03-devsecops.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">03</span> DevSecOps
+      </a>
+      <a href="d8-lesson-04-threat-modeling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">04</span> Threat Modeling
+      </a>
+      <a href="d8-lesson-05-supply-chain-api.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">05</span> Supply Chain &amp; API
+      </a>
+      <a href="d8-lesson-06-acquired-software.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-rose-700 text-white font-semibold">
+        <span class="text-rose-300 text-xs w-5">06</span> Acquired Software &amp; Mobile
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-rose-900 to-pink-700 text-white px-10 py-10">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-3">
+          <a href="domain-8-software-development.html" class="text-rose-300 hover:text-white text-sm transition-colors">Domain 8</a>
+          <span class="text-rose-500">›</span>
+          <span class="text-rose-200 text-sm">Domain 8 · Lesson 6 of 6</span>
+        </div>
+        <h1 class="text-3xl font-extrabold mb-1">Acquired Software Security, COTS &amp; Mobile</h1>
+        <p class="text-rose-200 text-base">Bảo mật Phần mềm Mua ngoài, COTS &amp; Ứng dụng Di động</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 px-10 py-8 max-w-4xl w-full">
+
+      <!-- COTS Software Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">1A. Acquired / COTS Software Security</h2>
+        <p class="text-sm text-slate-600 mb-3 leading-relaxed"><strong>COTS = Commercial Off-the-Shelf</strong> software — purchased, not custom-built. Examples: Salesforce, SAP, Oracle DB, Jira, Slack, operating systems.</p>
+
+        <h3 class="font-semibold text-slate-800 mb-3 text-sm">Security Evaluation Criteria Before Acquisition</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>What to Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Vendor security posture</td>
+              <td>SOC 2 Type 2 report, ISO 27001 certification, penetration test results</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">CVE history</td>
+              <td>How many CVEs? How quickly patched? Current unpatched CVEs?</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Patch support</td>
+              <td>How long will vendor provide security patches? EOS (End of Support) date?</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">SaaS data handling</td>
+              <td>Where is data stored? Encryption at rest/transit? Data residency?</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Incident history</td>
+              <td>Any past breaches? How were they disclosed and handled?</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Contractual terms</td>
+              <td>Right-to-audit clause, breach notification SLA, liability limits</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-semibold text-slate-800 mb-3 mt-4 text-sm">Security Requirements in Procurement Contracts</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-3">
+            <ul class="space-y-1.5 text-xs text-rose-900">
+              <li><span class="font-bold">Security SLA:</span> vendor must patch Critical CVEs within 48 hours</li>
+              <li><span class="font-bold">Breach notification:</span> vendor must notify within 72 hours of discovered breach affecting our data</li>
+              <li><span class="font-bold">Right-to-audit:</span> contractual right to request security audit or review SOC 2 reports</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              <li><span class="font-bold">Data deletion:</span> vendor must delete our data within 30 days of contract termination</li>
+              <li><span class="font-bold">Subprocessors:</span> vendor must notify us before adding subprocessors that handle our data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Software Escrow -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">1B. Software Escrow</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3"><strong>Definition:</strong> A neutral third party holds the <em>source code</em> of mission-critical licensed software. If the vendor goes bankrupt, stops supporting the product, or breaches the contract — the escrow agent releases the source code to the customer.</p>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900">
+              <p class="font-bold mb-1">What is escrowed:</p>
+              <ul class="space-y-0.5">
+                <li>• Source code</li>
+                <li>• Build instructions &amp; toolchain specs</li>
+                <li>• Documentation</li>
+                <li>• Encryption keys (if applicable)</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-900 mb-3">
+              <p class="font-bold mb-1">Escrow Trigger Events:</p>
+              <ul class="space-y-0.5">
+                <li>• Vendor bankruptcy or insolvency</li>
+                <li>• Acquisition — product discontinued</li>
+                <li>• Failure to maintain / patch</li>
+                <li>• Material breach of contract</li>
+              </ul>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-3 text-xs text-green-900">
+              <p class="font-bold mb-1">FinTech Company X Relevance:</p>
+              <p><strong>eSign Vendor (eSign):</strong> if FPT stops supporting, what happens to signed documents? Escrow ensures continuity — we can rebuild the verification service from source code. Negotiate escrow clause in contract renewal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open Source Risk -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-3">1C. Open Source Software (OSS) Risk</h2>
+        <p class="text-sm text-slate-600 mb-3">Benefits: free, community-tested, transparent code. But "free" does not mean "no risk."</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Example</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">No vendor support</td>
+              <td>Maintainer abandons project — zero response to bug reports</td>
+              <td>Choose well-maintained OSS (active commits, large community)</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Malicious maintainer</td>
+              <td>XZ Utils backdoor (2024) — attacker gained maintainer trust over 2 years, planted backdoor in OpenSSH-linked library</td>
+              <td>Review maintainer history; verify checksums; pin exact versions by digest</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">License violation</td>
+              <td>GPL-licensed code in commercial product = legal exposure to copyleft obligations</td>
+              <td>License scanning tools: FOSSA, WhiteSource, REUSE</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">CVE accumulation</td>
+              <td>Log4Shell in Log4j — used by millions who were unaware of the dependency</td>
+              <td>SCA tools: govulncheck, Snyk, OWASP Dependency Check</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Dependency confusion</td>
+              <td>Attacker publishes package with same name as private package to public registry</td>
+              <td>Use namespaced packages; verify checksums; prefer internal registry</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mt-3">
+          <p class="text-xs font-bold text-slate-800 mb-1">OSS Security Due Diligence Checklist:</p>
+          <ol class="text-xs text-slate-600 space-y-0.5 list-decimal list-inside">
+            <li>Check license compatibility (GPL vs MIT vs Apache)</li>
+            <li>Review CVE history for the library on NVD / OSV.dev</li>
+            <li>Assess maintainer activity — last commit date, issue response time, contributor count</li>
+            <li>Pin exact version in <code>go.sum</code> / <code>package-lock.json</code> (hash verification)</li>
+            <li>Configure automated CVE monitoring (Dependabot, govulncheck in CI)</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- OWASP Mobile Top 10 -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">1D. OWASP Mobile Top 10 (2024)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Vulnerability</th>
+              <th>Description</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-rose-700">M1</td>
+              <td class="font-semibold">Improper Credential Usage</td>
+              <td>Hardcoded keys, insecure credential storage</td>
+              <td>API key embedded in APK source code</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-orange-700">M2</td>
+              <td class="font-semibold">Inadequate Supply Chain Security</td>
+              <td>Malicious third-party SDK, compromised app store pipeline</td>
+              <td>Fake analytics SDK collecting user data without consent</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-yellow-700">M3</td>
+              <td class="font-semibold">Insecure Authentication / Authorization</td>
+              <td>Weak session tokens, missing authorization checks</td>
+              <td>JWT with no expiry — valid indefinitely after theft</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-green-700">M4</td>
+              <td class="font-semibold">Insufficient Input / Output Validation</td>
+              <td>Client-side only validation, injection via API</td>
+              <td>SQLi via mobile app API — server trusts user input</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-teal-700">M5</td>
+              <td class="font-semibold">Insecure Communication</td>
+              <td>No certificate pinning, HTTP fallback allowed</td>
+              <td>MITM via rogue WiFi intercepts session token</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-blue-700">M6</td>
+              <td class="font-semibold">Inadequate Privacy Controls</td>
+              <td>Collect more data than needed, improper consent flows</td>
+              <td>Location tracking in background without disclosure</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-indigo-700">M7</td>
+              <td class="font-semibold">Insufficient Binary Protections</td>
+              <td>No obfuscation, easy to reverse engineer APK/IPA</td>
+              <td>Attacker extracts proprietary business logic from APK</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-purple-700">M8</td>
+              <td class="font-semibold">Security Misconfiguration</td>
+              <td>Debug mode in production, default credentials, exposed logs</td>
+              <td>logcat debug output enabled in release build — leaks tokens</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-pink-700">M9</td>
+              <td class="font-semibold">Insecure Data Storage</td>
+              <td>Cleartext in SharedPreferences, unencrypted SQLite DB</td>
+              <td>Password stored as plaintext string in SharedPreferences</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-red-700">M10</td>
+              <td class="font-semibold">Insufficient Cryptography</td>
+              <td>Weak algorithms, poor key management</td>
+              <td>MD5 used for MPIN hashing — trivially reversible</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-semibold text-slate-800 mb-3 mt-4 text-sm">Mobile Security Controls — Partner E Prepaid Card App</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 text-xs text-rose-900 space-y-2">
+            <p><span class="font-bold">M1 (Credential Usage):</span> API keys stored in Vault, never embedded in APK. Use certificate pinning for backend communication.</p>
+            <p><span class="font-bold">M3 (Auth):</span> JWT with 15-minute expiry; biometric re-authentication required for high-value operations (card freeze/unfreeze).</p>
+            <p><span class="font-bold">M5 (Communication):</span> Certificate pinning — Partner E app only trusts its own certificate; rejects even a CA-signed MITM certificate.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-700 space-y-2">
+            <p><span class="font-bold">M9 (Data Storage):</span> MPIN stored as bcrypt hash; card tokens stored in Android Keystore / iOS Secure Enclave — never in SharedPreferences or SQLite.</p>
+            <p><span class="font-bold">M10 (Cryptography):</span> AES-256-GCM for any local data encryption; bcrypt with cost factor ≥ 12 for MPIN hashing. Never MD5/SHA-1.</p>
+            <p><span class="font-bold">M8 (Misconfiguration):</span> ProGuard/R8 enabled in release; <code>android:debuggable=false</code> enforced in CI; logcat stripped from release builds.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certification and Accreditation -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">1E. Certification and Accreditation (C&amp;A)</h2>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">Formal process of authorizing a system to operate. Used primarily in government and regulated environments. Maps to NIST Risk Management Framework (RMF).</p>
+        <div class="grid grid-cols-3 gap-4 mb-4">
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h3 class="font-semibold text-slate-800 text-sm mb-2">ATO — Authority to Operate</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Formal management decision authorizing a system to operate despite known residual risks. The authorizing official explicitly accepts responsibility for those risks.</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h3 class="font-semibold text-slate-800 text-sm mb-2">IATO — Interim ATO</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Temporary authorization with conditions — system may operate while outstanding security deficiencies are remediated by a defined deadline.</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-4">
+            <h3 class="font-semibold text-slate-800 text-sm mb-2">SSP — System Security Plan</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Document describing all security controls implemented for a specific system. The SSP is submitted to the authorizing official as part of the ATO package.</p>
+          </div>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <p class="text-xs font-bold text-blue-900 mb-2">NIST RMF Steps (for reference)</p>
+          <div class="flex items-center gap-2 flex-wrap text-xs text-blue-800">
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">1. Prepare</span>
+            <span class="text-blue-400">→</span>
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">2. Categorize</span>
+            <span class="text-blue-400">→</span>
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">3. Select Controls</span>
+            <span class="text-blue-400">→</span>
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">4. Implement</span>
+            <span class="text-blue-400">→</span>
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">5. Assess</span>
+            <span class="text-blue-400">→</span>
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">6. Authorize (ATO)</span>
+            <span class="text-blue-400">→</span>
+            <span class="bg-blue-100 px-2 py-0.5 rounded font-semibold">7. Monitor</span>
+          </div>
+          <p class="text-xs text-blue-700 mt-2"><strong>Continuous Authorization:</strong> ongoing monitoring replaces one-time point-in-time authorization — the modern approach where ATO is maintained dynamically as the system changes.</p>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Key Terms</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">COTS</span>
+            <p class="text-slate-500 text-xs mt-1">Commercial Off-the-Shelf — purchased software not custom-built; evaluated via SOC 2, CVE history, EOS date</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Software Escrow</span>
+            <p class="text-slate-500 text-xs mt-1">Third party holds source code of mission-critical licensed software; released on vendor failure or breach triggers</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Open Source Risk</span>
+            <p class="text-slate-500 text-xs mt-1">License compliance, CVE accumulation, malicious maintainer, abandoned project — "free" ≠ "no risk"</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">XZ Utils Backdoor</span>
+            <p class="text-slate-500 text-xs mt-1">2024: attacker gained OSS maintainer trust over 2 years, planted backdoor — pin by digest, verify maintainer history</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">OWASP Mobile M9</span>
+            <p class="text-slate-500 text-xs mt-1">Insecure Data Storage — most common mobile risk; never store sensitive data in SharedPreferences (unencrypted)</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Certificate Pinning</span>
+            <p class="text-slate-500 text-xs mt-1">Mobile app hardcodes expected certificate; defeats MITM even on trusted network with valid CA-signed certificate</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Android Keystore / iOS Secure Enclave</span>
+            <p class="text-slate-500 text-xs mt-1">Hardware-backed key storage on mobile — keys never leave the secure hardware; required for card tokens and MPIN</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">ATO</span>
+            <p class="text-slate-500 text-xs mt-1">Authority to Operate — formal management authorization to run a system despite known residual risks (NIST RMF step 6)</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Dependency Confusion</span>
+            <p class="text-slate-500 text-xs mt-1">Attacker publishes public package with same name as private package — mitigate with namespaced private packages</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Lesson 06</span>
+        <ol class="space-y-2 mt-1 text-sm">
+          <li><strong>1.</strong> Software escrow protects against vendor failure for mission-critical software — stores SOURCE CODE with a neutral third party, not just the executable.</li>
+          <li><strong>2.</strong> COTS evaluation: always request SOC 2 Type 2 report from vendors handling your data. Type 2 = controls operated effectively over 6–12 months (Type 1 is only point-in-time design review).</li>
+          <li><strong>3.</strong> Open source: "free" doesn't mean "no risk" — license compliance, CVE history, and maintainer trustworthiness all matter. XZ Utils 2024 showed even long-trusted maintainers can be compromised.</li>
+          <li><strong>4.</strong> OWASP Mobile M9 (Insecure Data Storage) = most common mobile vulnerability — never store sensitive data in SharedPreferences (unencrypted on Android and accessible to anyone with device access or root).</li>
+          <li><strong>5.</strong> Certificate pinning: mobile app hardcodes the expected certificate — defeats MITM even on a trusted network where the attacker presents a legitimate CA-signed certificate.</li>
+          <li><strong>6.</strong> ATO (Authority to Operate): formal MANAGEMENT decision authorizing a system to operate despite known residual risks — it is NOT a certification that the system has zero vulnerabilities. The authorizing official accepts responsibility.</li>
+          <li><strong>7.</strong> Dependency confusion: attacker publishes a public package with the same name as your private internal package. Mitigate by using namespaced private packages (e.g., <code>@trustingsocial/pkg</code>) and configuring package managers to prefer the internal registry.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Acquired Software Security</span>
+        <div class="text-sm space-y-2 leading-relaxed">
+          <p><strong>(1) eSign Vendor (eSign) vendor evaluation:</strong> Request SOC 2 Type 2 report annually. Verify eSign is legally valid under Vietnam Law on E-Transactions and Philippines E-Commerce Act. Negotiate software escrow clause — define escrow trigger events (FPT bankruptcy, product discontinuation) and ensure signed document archives remain verifiable.</p>
+          <p><strong>(2) AML Vendor (AML):</strong> Include right-to-audit clause in contract. Verify data residency is acceptable for VN/PH regulatory requirements. SLA must include 72-hour breach notification. Confirm OFAC/AMLC list update frequency meets regulatory obligations.</p>
+          <p><strong>(3) eKYC Vendor (eKYC):</strong> Biometric data requires heightened handling — where are face templates stored? For how long? DPA must include deletion schedule and subprocessor notification clause. Request annual penetration test report before contract renewal.</p>
+          <p><strong>(4) Partner E React Native app — OWASP Mobile implementation:</strong><br>
+          (a) M9: MPIN hashed with bcrypt (cost ≥ 12); card tokens stored in iOS Secure Enclave / Android Keystore — never SharedPreferences.<br>
+          (b) M5: Certificate pinning to Partner E backend endpoints — app rejects certificates not matching pinned digest.<br>
+          (c) M3: Biometric re-auth for card freeze/unfreeze; JWT expiry 15 minutes with refresh token rotation.<br>
+          (d) M8: Disable debug logging in production builds; enforce <code>android:debuggable=false</code> in CI pipeline.</p>
+          <p><strong>(5) Platform A Java 8 legacy:</strong> Subscribe to Oracle Security Alerts for Java SE. Plan migration to Java 21 LTS by end of 2026. Document as formal project with EOL risk in the risk register — Java 8 extended support ends and unpatched JVM CVEs become operational risk.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q1: FinTech Company X is evaluating a new SaaS AML screening vendor. Which document provides the MOST assurance that the vendor's security controls are operating effectively over time?</p>
+          <span class="quiz-correct">A: SOC 2 Type 2 report — demonstrates controls operated effectively over 6–12 months (vs. SOC 2 Type 1 which is only a point-in-time design review).</span>
+          <div class="quiz-rationale">SOC 2 Type 2 is the gold standard for SaaS vendor assurance. It requires an independent auditor to verify that controls not only existed on a given date (Type 1) but actually operated effectively throughout the audit period. For an AML vendor handling sensitive screening data, Type 2 is the minimum acceptable level. ISO 27001 certification is also valid but Type 2 provides direct evidence of operational effectiveness rather than just process conformance.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q2: A developer finds a critical business logic function implemented in an open source library that has had no commits in 3 years and has 2 unpatched CVEs. What should the security team recommend?</p>
+          <span class="quiz-correct">A: Evaluate replacing the library with an actively maintained alternative, or fork and maintain it internally. Using an abandoned library with unpatched CVEs is an ongoing supply chain risk.</span>
+          <div class="quiz-rationale">An abandoned library with unpatched CVEs represents a risk that will only worsen over time — no one is monitoring it for new vulnerabilities or updating it for compatibility. The correct approach follows OSS due diligence: assess maintainer activity (no commits in 3 years = effectively abandoned), check CVE status, then make a risk-based decision to replace or fork. "Just pin the current version" does not address the unpatched CVEs — it only prevents future unwanted changes.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q3: A mobile banking app stores the user's MPIN as a cleartext string in Android SharedPreferences so it can verify login quickly. What OWASP Mobile risk does this represent?</p>
+          <span class="quiz-correct">A: M9: Insecure Data Storage — SharedPreferences is not encrypted by default and is accessible to anyone with device access (rooted device, ADB backup, malware with storage permissions). MPIN must be hashed with bcrypt and stored in Android Keystore.</span>
+          <div class="quiz-rationale">SharedPreferences stores data in an XML file on the device filesystem. On a non-rooted device it is protected by Android's app sandboxing, but on rooted devices or via ADB backup (even without root on older Android versions), the file is directly readable. Cleartext MPIN in SharedPreferences is one of the most common and most critical mobile banking vulnerabilities found in penetration tests. The fix is twofold: (1) hash with bcrypt — verify by re-hashing the entered MPIN; (2) store in Android Keystore for any key material that must remain secret.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q4: A company licenses mission-critical document signing software from a small vendor with no other major customers. What contractual arrangement BEST protects the company if the vendor goes bankrupt?</p>
+          <span class="quiz-correct">A: Software escrow — a neutral third party holds the source code and releases it to the company when defined trigger conditions (vendor bankruptcy, cessation of maintenance) occur.</span>
+          <div class="quiz-rationale">Software escrow is specifically designed for single-vendor dependency scenarios. Without it, vendor bankruptcy means the company loses access to source code — they can keep using the binary but cannot fix bugs, update it for OS compatibility, or prove legal validity of existing outputs. Escrow is most critical when: (a) the software is mission-critical (document signing, compliance records), (b) there is no viable alternative (switching costs are extreme), and (c) the vendor is small or financially unstable. FinTech Company X's eSign Vendor is a direct example.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q5: What is the PRIMARY purpose of an ATO (Authority to Operate) in the NIST RMF process?</p>
+          <span class="quiz-correct">A: Formal management decision authorizing a system to operate despite known residual risks — the authorizing official accepts responsibility for the risks. It is NOT a certification that the system has zero vulnerabilities.</span>
+          <div class="quiz-rationale">The ATO is a risk acceptance decision, not a security certification. Every system has residual risks after controls are implemented — the ATO is the authorizing official's formal acknowledgment that those residual risks are acceptable given the mission value of the system. This is why the CISSP exam emphasizes that ATO is a MANAGEMENT decision (not a technical one) and that the authorizing official bears responsibility. An IATO (Interim ATO) allows a system to operate temporarily while known deficiencies are remediated under defined conditions.</div>
+        </div>
+
+      </div>
+
+      <!-- Domain 8 Complete Banner -->
+      <div class="section-card bg-gradient-to-r from-rose-50 to-pink-50 border-rose-200">
+        <div class="text-center py-4">
+          <div class="text-3xl mb-2">&#10003;</div>
+          <h2 class="text-xl font-extrabold text-rose-900 mb-2">Domain 8 Complete — All 6 Lessons</h2>
+          <p class="text-rose-700 text-sm max-w-xl mx-auto leading-relaxed">You have covered all 6 lessons of Domain 8: Software Development Security — including Secure SDLC, Secure Coding in Go/Java, DevSecOps pipelines, STRIDE threat modeling, supply chain &amp; API security, and acquired software / COTS / mobile security. Domain 8 maps most directly to your daily work as EM at FinTech Company X.</p>
+          <div class="mt-4 flex gap-3 justify-center">
+            <a href="domain-8-software-development.html" class="nav-btn nav-prev">← D8 Overview</a>
+            <a href="index.html" class="nav-btn nav-next">Back to Master Index →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-6 pt-6 border-t border-slate-200">
+        <a href="d8-lesson-05-supply-chain-api.html" class="nav-btn nav-prev">← Lesson 05: Supply Chain &amp; API</a>
+        <a href="index.html" class="nav-btn nav-next">&#127968; Back to Master Index</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

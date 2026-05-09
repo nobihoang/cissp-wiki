@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>OSI Model &amp; Network Security Fundamentals | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        OSI Model &amp; Network Security Fundamentals
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 1 of 6</div>
+        <h1 class="text-2xl font-bold mb-1">OSI Model &amp; Network Security Fundamentals</h1>
+        <p class="text-sky-200 text-sm">Mô hình OSI &amp; Bảo mật Mạng</p>
+      </div>
+
+      <!-- Theory: OSI 7 Layers -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">OSI 7-Layer Model — Security Mapping</h2>
+        <p class="text-slate-600 text-sm mb-4">Every network attack targets a specific OSI layer. Every security control operates at a specific layer. The exam tests whether you can match attacks and controls to the correct layer.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Name</th>
+                <th>Key Protocols</th>
+                <th>Attack Types</th>
+                <th>Controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-slate-700">L1</td>
+                <td class="font-semibold">Physical</td>
+                <td>Cables, fiber, hubs</td>
+                <td>Wiretapping, eavesdropping, physical tampering</td>
+                <td>Cable shielding, physical access controls, locked comms rooms</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-bold text-slate-700">L2</td>
+                <td class="font-semibold">Data Link</td>
+                <td>Ethernet, ARP, 802.11, VLANs</td>
+                <td>ARP poisoning, MAC spoofing, VLAN hopping, MAC flooding</td>
+                <td>802.1X, DAI (Dynamic ARP Inspection), port security, VLAN segmentation</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-700">L3</td>
+                <td class="font-semibold">Network</td>
+                <td>IP, ICMP, routing protocols</td>
+                <td>IP spoofing, Smurf attack, routing hijack, ICMP flood</td>
+                <td>Firewalls, ACLs, anti-spoofing filters, BCP38 ingress filtering</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-bold text-slate-700">L4</td>
+                <td class="font-semibold">Transport</td>
+                <td>TCP, UDP</td>
+                <td>SYN flood, port scanning, session hijacking, UDP flood</td>
+                <td>Stateful firewalls, SYN cookies, rate limiting, port filtering</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-700">L5</td>
+                <td class="font-semibold">Session</td>
+                <td>NetBIOS, RPC, SQL sessions</td>
+                <td>Session fixation, session replay</td>
+                <td>TLS session handling, secure session tokens, timeouts</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-bold text-slate-700">L6</td>
+                <td class="font-semibold">Presentation</td>
+                <td>TLS/SSL, MIME, encoding formats</td>
+                <td>SSL stripping, encoding attacks, malformed data</td>
+                <td>Enforce HTTPS + HSTS, TLS 1.3, certificate validation</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-700">L7</td>
+                <td class="font-semibold">Application</td>
+                <td>HTTP, SMTP, DNS, FTP, SNMP</td>
+                <td>SQLi, XSS, CSRF, phishing, SSRF, DNS poisoning, API abuse</td>
+                <td>WAF, input validation, OWASP controls, application firewalls</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-slate-500 text-xs mt-2">Memory aid: Please Do Not Throw Sausage Pizza Away (Physical → Data Link → Network → Transport → Session → Presentation → Application)</p>
+      </div>
+
+      <!-- TCP/IP mapping -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">TCP/IP 4-Layer Model vs OSI</h2>
+        <p class="text-slate-600 text-sm mb-4">The TCP/IP model is what's actually implemented in real networks. The OSI model is the conceptual reference used by security certifications.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>TCP/IP Layer</th>
+                <th>Equivalent OSI Layers</th>
+                <th>Key Protocols</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Application</td>
+                <td>L5 Session + L6 Presentation + L7 Application</td>
+                <td>HTTP, SMTP, DNS, SSH, FTP, TLS</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Transport</td>
+                <td>L4 Transport</td>
+                <td>TCP, UDP</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Internet</td>
+                <td>L3 Network</td>
+                <td>IP, ICMP, ARP (sometimes), routing</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Network Access (Link)</td>
+                <td>L1 Physical + L2 Data Link</td>
+                <td>Ethernet, Wi-Fi, fiber, MAC addressing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">Network Topology Security</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg border border-green-200 bg-green-50">
+            <div class="font-semibold text-green-800 text-sm mb-1">Mesh Topology</div>
+            <div class="text-green-700 text-xs">Most resilient — multiple paths; no single point of failure. Used for critical infrastructure and internet backbone routing.</div>
+          </div>
+          <div class="p-3 rounded-lg border border-yellow-200 bg-yellow-50">
+            <div class="font-semibold text-yellow-800 text-sm mb-1">Star Topology</div>
+            <div class="text-yellow-700 text-xs">Central switch/hub is a single point of failure. Most common in office LANs. If the switch fails, all connected devices lose connectivity.</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <div class="font-semibold text-slate-700 text-sm mb-1">Bus Topology</div>
+            <div class="text-slate-600 text-xs">All devices share a single cable. Legacy (10BASE-2 Ethernet). Single cable break = full network failure. Not used in modern networks.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">OSI Model</span>
+            <p class="text-slate-600 text-xs mt-1">7-layer conceptual framework for network communication. Each layer has defined protocols and security responsibilities.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">TCP/IP Model</span>
+            <p class="text-slate-600 text-xs mt-1">4-layer practical implementation of network protocols used in real internet communication.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">ARP Poisoning</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 2 attack — attacker sends fake ARP replies to associate their MAC with a legitimate IP, enabling MITM attacks on LAN.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">VLAN Hopping</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 2 attack — attacker escapes their VLAN to access traffic on another VLAN via double-tagging or DTP exploitation.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">SYN Flood</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 4 DoS — attacker sends massive TCP SYN packets without completing handshakes, exhausting server connection table.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">IP Spoofing</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 3 attack — attacker sends packets with forged source IP address to impersonate another host or bypass IP-based controls.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">SSL Stripping</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 6/7 MITM attack — intercepts HTTPS redirect and serves HTTP to the client, downgrading encrypted connection to plaintext.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">WAF</span>
+            <p class="text-slate-600 text-xs mt-1">Web Application Firewall — Layer 7 control that inspects HTTP content to block SQLi, XSS, CSRF, and other application attacks.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">DAI (Dynamic ARP Inspection)</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 2 control on managed switches — validates ARP packets against DHCP binding table, dropping spoofed ARP replies.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">Port Security</span>
+            <p class="text-slate-600 text-xs mt-1">Layer 2 switch feature — limits the number of MAC addresses allowed on a port, preventing MAC flooding and unauthorized devices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — OSI Layer Mapping</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>WAF = Layer 7</strong> — inspects HTTP content (URL, headers, body). CloudFlare WAF, AWS WAF, ModSecurity all operate at Application layer.</li>
+          <li><strong>Stateful firewall = Layer 4</strong> — tracks TCP connection state (SYN, SYN-ACK, ACK). Does not inspect content above Layer 4.</li>
+          <li><strong>ARP operates at Layer 2</strong> (Data Link) — ARP poisoning is a Layer 2 attack; DAI is the Layer 2 mitigation. ARP is not routable (stays within a broadcast domain).</li>
+          <li><strong>TLS operates at Layer 5/6</strong> (Session/Presentation) — TLS negotiates sessions and encrypts/decrypts data at Presentation layer.</li>
+          <li><strong>SSL stripping = downgrade HTTPS to HTTP</strong> — mitigated by HSTS (HTTP Strict Transport Security), which tells the browser to always use HTTPS regardless of redirect.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X / Platform C Application</span>
+        <p class="text-sm mb-2">Map Platform C's attack surface to OSI layers:</p>
+        <ul class="text-sm space-y-2 pl-3">
+          <li><strong>L7 — CloudFlare WAF:</strong> Blocks SQLi, XSS, OWASP Top 10 before requests reach GCP. Application-layer control on all Partner C (PH) and Platform C public endpoints.</li>
+          <li><strong>L4 — Rate limiting on public endpoints:</strong> SYN flood protection and OTP brute-force prevention (5 attempts/hr per phone number) operate at Transport layer.</li>
+          <li><strong>L3 — Kubernetes NetworkPolicies:</strong> GCP VPC firewall rules and K8s NetworkPolicies function as Layer 3 ACLs between namespaces and between the payment cluster and other services.</li>
+          <li><strong>L2 — GCP VPC managed:</strong> GCP handles the underlying network layer for GKE nodes. However, verify no ARP-based attacks are possible in GKE pod networking — GCP uses software-defined networking that prevents ARP spoofing within the VPC, but validate this assumption for any on-prem or hybrid nodes.</li>
+        </ul>
+        <p class="text-sm mt-2 font-semibold">Gap: No explicit Layer 2 control visible in Platform C internal K8s pod-to-pod. GCP VPC handles this, but document the assumption and verify GKE network plugin (Dataplane V2 / Calico) enforces it.</p>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — OSI Model</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. A Web Application Firewall (WAF) operates at which OSI layer?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Layer 3 — Network</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Layer 4 — Transport</div>
+            <span class="quiz-correct">C. Layer 7 — Application ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Layer 2 — Data Link</div>
+          </div>
+          <div class="quiz-rationale">A WAF inspects HTTP/HTTPS request content (URLs, headers, POST body) — content that only exists at Layer 7. It can identify application-specific attacks like SQLi and XSS that lower-layer firewalls cannot see.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. A SYN flood attack exploits which OSI layer?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Layer 7 — Application</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Layer 3 — Network</div>
+            <span class="quiz-correct">C. Layer 4 — Transport ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Layer 2 — Data Link</div>
+          </div>
+          <div class="quiz-rationale">SYN flood exploits the TCP three-way handshake — a Layer 4 (Transport) mechanism. Attackers send SYN packets without completing ACK, filling the server's connection state table. SYN cookies at Layer 4 are the mitigation.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. ARP poisoning is an attack at which OSI layer?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Layer 1 — Physical</div>
+            <span class="quiz-correct">B. Layer 2 — Data Link ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. Layer 3 — Network</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Layer 4 — Transport</div>
+          </div>
+          <div class="quiz-rationale">ARP (Address Resolution Protocol) maps IP addresses to MAC addresses — a Layer 2 function. ARP operates only within a broadcast domain (LAN segment) and is not routable. Dynamic ARP Inspection (DAI) on managed switches is the Layer 2 mitigation.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. SSL stripping is best mitigated by which control?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Stateful firewall with deep packet inspection</div>
+            <span class="quiz-correct">B. HSTS (HTTP Strict Transport Security) ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. WPA3 enterprise wireless</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. IPSec ESP tunnel mode</div>
+          </div>
+          <div class="quiz-rationale">HSTS tells the browser to always connect via HTTPS for a specified period (max-age). This prevents SSL stripping because the browser will refuse to send an HTTP request even if an attacker intercepts the redirect. HSTS preloading further prevents first-visit attacks.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. A stateful firewall primarily operates at which OSI layer?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Layer 2 — Data Link</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Layer 3 — Network</div>
+            <span class="quiz-correct">C. Layer 4 — Transport ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Layer 7 — Application</div>
+          </div>
+          <div class="quiz-rationale">A stateful firewall tracks the state of TCP connections (SYN, SYN-ACK, ACK, established, closed). This state tracking is a Layer 4 function. It goes beyond simple packet filtering (Layer 3 only) but does not inspect application content (that's Layer 7 / NGFW / WAF).</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="domain-4-network-security.html" class="nav-btn nav-prev">← D4 Overview</a>
+        <a href="d4-lesson-02-network-devices.html" class="nav-btn nav-next">Lesson 02: Firewalls &amp; IDS/IPS →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

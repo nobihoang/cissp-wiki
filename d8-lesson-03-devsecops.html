@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D8 Lesson 03: DevSecOps | CISSP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .callout-exam { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-exam .ct { font-weight: 700; color: #b45309; display: block; margin-bottom: .4rem; }
+    .callout-exam .ct::before { content: "⚡ "; }
+    .callout-action { border-left: 4px solid #10b981; background: #ecfdf5; color: #065f46; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .callout-action .ct { font-weight: 700; color: #047857; display: block; margin-bottom: .4rem; }
+    .callout-action .ct::before { content: "🚀 "; }
+    .quiz-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1.25rem; margin: .75rem 0; }
+    .quiz-correct { background: #f0fdf4; border-left: 3px solid #10b981; padding: .3rem .75rem; border-radius: .25rem; font-weight: 600; color: #065f46; display: block; margin: .2rem 0; }
+    .quiz-rationale { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: .85rem; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+    .section-card { background: white; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .nav-prev { background: #f1f5f9; color: #475569; }
+    .nav-next { background: #be123c; color: white; }
+    code { background: #1e293b; color: #e2e8f0; padding: .1rem .35rem; border-radius: .2rem; font-family: monospace; font-size: .85rem; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 1rem 1.25rem; border-radius: .5rem; font-family: monospace; font-size: .8rem; overflow-x: auto; margin: .75rem 0; line-height: 1.7; }
+    pre .key { color: #93c5fd; }
+    pre .val { color: #86efac; }
+    pre .comment { color: #64748b; }
+    pre .str { color: #fcd34d; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col fixed top-0 left-0 h-screen z-20">
+    <div class="p-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium mb-3 transition-colors">
+        ← Master Index
+      </a>
+      <div class="text-white font-bold text-sm leading-tight">D8: Software Dev Security</div>
+      <div class="text-slate-500 text-xs mt-1">5 Lessons · 11%</div>
+    </div>
+    <nav class="sidebar-nav flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-slate-500 text-xs font-semibold uppercase tracking-wider px-2 py-1">Lessons</div>
+      <a href="d8-lesson-01-sdlc.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">01</span> Secure SDLC
+      </a>
+      <a href="d8-lesson-02-secure-coding.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">02</span> Secure Coding
+      </a>
+      <a href="d8-lesson-03-devsecops.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-rose-700 text-white font-semibold">
+        <span class="text-rose-300 text-xs w-5">03</span> DevSecOps
+      </a>
+      <a href="d8-lesson-04-threat-modeling.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">04</span> Threat Modeling
+      </a>
+      <a href="d8-lesson-05-supply-chain-api.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="text-slate-500 text-xs w-5">05</span> Supply Chain &amp; API
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-rose-900 to-pink-700 text-white px-10 py-10">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-3">
+          <a href="domain-8-software-development.html" class="text-rose-300 hover:text-white text-sm transition-colors">Domain 8</a>
+          <span class="text-rose-500">›</span>
+          <span class="text-rose-200 text-sm">Domain 8 · Lesson 3 of 5</span>
+        </div>
+        <h1 class="text-3xl font-extrabold mb-1">DevSecOps &amp; CI/CD Security</h1>
+        <p class="text-rose-200 text-base">DevSecOps &amp; Bảo mật Pipeline CI/CD</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="flex-1 px-10 py-8 max-w-4xl w-full">
+
+      <!-- Core Concept -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-3">DevSecOps: Security as Code</h2>
+        <p class="text-slate-600 text-sm leading-relaxed mb-4">DevSecOps integrates security into every stage of the DevOps pipeline — making security checks automatic, fast, and developer-friendly. The goal: <strong>make the secure path the easy path</strong>. If developers have to think about security, they will sometimes forget it. If security is automated in the pipeline, it is always enforced.</p>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+            <div class="text-blue-700 font-bold text-sm mb-1">Dev</div>
+            <p class="text-xs text-blue-600">Write code, create PRs, run unit tests — security checks happen automatically via IDE plugins and pre-commit hooks</p>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-4 text-center">
+            <div class="text-rose-700 font-bold text-sm mb-1">Sec</div>
+            <p class="text-xs text-rose-600">Define security policies as code — SAST rules, SCA policies, container scanning thresholds, secret detection patterns</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+            <div class="text-green-700 font-bold text-sm mb-1">Ops</div>
+            <p class="text-xs text-green-600">Enforce gates in CI/CD pipeline — ArgoCD only deploys approved Git SHAs; Trivy blocks Critical CVEs in production</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CI/CD Pipeline Table -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">CI/CD Security Pipeline — Platform C (Go 1.23 + GitHub Actions)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Tool</th>
+              <th>What it Catches</th>
+              <th>Gate?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Pre-commit</td>
+              <td><code>TruffleHog</code> / <code>Gitleaks</code></td>
+              <td>Secrets in code — API keys, passwords, private keys committed to Git</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">Block commit</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Build (SAST)</td>
+              <td><code>gosec</code> + <code>Semgrep</code> (OWASP rules)</td>
+              <td>Insecure Go patterns — SQL injection, weak crypto, hardcoded secrets, OWASP Top 10 patterns</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">Block PR merge</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Test (SCA)</td>
+              <td><code>govulncheck</code> + <code>Dependabot</code></td>
+              <td>CVEs in Go module dependencies — known vulnerabilities in third-party packages</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">Block PR (Critical)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Container (SCA)</td>
+              <td><code>Trivy</code></td>
+              <td>CVEs in Docker base image packages, OS-level vulnerabilities, misconfigurations</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">Block deploy (Critical)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Container Signing</td>
+              <td><code>cosign</code></td>
+              <td>Unsigned images — ensures image was built by trusted CI, not modified after build</td>
+              <td><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">Block deploy</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Staging (DAST)</td>
+              <td><code>OWASP ZAP</code></td>
+              <td>Runtime vulnerabilities — auth bypass, injection, insecure headers, SSL/TLS issues</td>
+              <td><span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded">Alert (review)</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Deploy</td>
+              <td><code>ArgoCD</code></td>
+              <td>Ensures ONLY Git-approved SHA is deployed — no manual Docker push to production</td>
+              <td><span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded">Enforced (GitOps)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-4">
+          <p class="text-sm font-bold text-amber-900 mb-1">Security Gate Philosophy</p>
+          <p class="text-sm text-amber-800">A gate that <em>warns</em> but doesn't <em>block</em> is not a security control — it's a notification. Every Critical/High finding must exit with code 1 to prevent PR merge or deployment. If developers can bypass the warning and ship anyway, the gate provides no security guarantee.</p>
+        </div>
+      </div>
+
+      <!-- GitHub Actions YAML -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Platform C GitHub Actions Security Pipeline (Actual YAML)</h2>
+        <pre><span class="key">name:</span> <span class="str">Security Gates</span>
+<span class="key">on:</span> [push, pull_request]
+
+<span class="key">jobs:</span>
+  <span class="key">sast:</span>
+    <span class="key">runs-on:</span> <span class="str">ubuntu-latest</span>
+    <span class="key">steps:</span>
+      - <span class="key">uses:</span> <span class="str">actions/checkout@v4</span>
+        <span class="key">with:</span> {<span class="key">fetch-depth:</span> 0}  <span class="comment"># Full history for TruffleHog</span>
+      - <span class="key">run:</span> <span class="str">go install github.com/securego/gosec/v2/cmd/gosec@latest && gosec ./...</span>
+      - <span class="key">uses:</span> <span class="str">returntocorp/semgrep-action@v1</span>
+        <span class="key">with:</span> {<span class="key">config:</span> <span class="str">'p/owasp-top-ten p/golang'</span>}
+
+  <span class="key">sca:</span>
+    <span class="key">runs-on:</span> <span class="str">ubuntu-latest</span>
+    <span class="key">steps:</span>
+      - <span class="key">uses:</span> <span class="str">actions/checkout@v4</span>
+      - <span class="key">run:</span> <span class="str">go install golang.org/x/vuln/cmd/govulncheck@latest && govulncheck ./...</span>
+
+  <span class="key">secrets:</span>
+    <span class="key">runs-on:</span> <span class="str">ubuntu-latest</span>
+    <span class="key">steps:</span>
+      - <span class="key">uses:</span> <span class="str">trufflesecurity/trufflehog@main</span>
+        <span class="key">with:</span> {<span class="key">path:</span> <span class="str">./</span>, <span class="key">base:</span> <span class="str">main</span>, <span class="key">head:</span> <span class="str">HEAD</span>}
+
+  <span class="key">container:</span>
+    <span class="key">runs-on:</span> <span class="str">ubuntu-latest</span>
+    <span class="key">steps:</span>
+      - <span class="key">uses:</span> <span class="str">aquasecurity/trivy-action@master</span>
+        <span class="key">with:</span>
+          <span class="key">image-ref:</span> <span class="str">'aula:${{github.sha}}'</span>
+          <span class="key">severity:</span> <span class="str">'CRITICAL,HIGH'</span>
+          <span class="key">exit-code:</span> <span class="str">'1'</span>  <span class="comment"># ← BLOCK if Critical/High found</span></pre>
+        <p class="text-sm text-slate-500 mt-2">If any job exits with code 1, the PR <strong>cannot be merged</strong>. Branch protection rules enforce required status checks.</p>
+      </div>
+
+      <!-- Container Image Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Container Image Security Best Practices</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+              <p class="text-xs font-bold text-red-800 mb-1">AVOID — Mutable tag</p>
+              <code class="text-xs block mt-1">FROM golang:1.23-alpine</code>
+              <p class="text-xs text-red-600 mt-1">Tag <code>1.23-alpine</code> can be changed by the registry owner — supply chain risk</p>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+              <p class="text-xs font-bold text-green-800 mb-1">USE — Immutable digest</p>
+              <code class="text-xs block mt-1">FROM golang:1.23@sha256:abc123...</code>
+              <p class="text-xs text-green-600 mt-1">SHA-256 digest is cryptographically bound to exact image content — cannot be changed</p>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+              <p class="text-xs font-bold text-green-800 mb-1">Run as non-root</p>
+              <code class="text-xs block mt-1">USER nonroot:nonroot</code>
+              <p class="text-xs text-green-600 mt-1">Container compromise → attacker only has nonroot privileges, not host root</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-semibold text-slate-800 text-sm">Container Security Checklist</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> Use distroless or alpine base image (minimal attack surface)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> Pin base image by digest (SHA-256), not tag</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> Run as non-root user (<code>USER nonroot</code>)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> No secrets baked into image layers (use Vault Agent)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> Sign image with cosign after build</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> Scan with Trivy before push to registry</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span> Set read-only root filesystem in K8s manifest</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secret Scanning & IaC -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Secret Scanning &amp; IaC Security</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 text-sm">Why TruffleHog Scans History</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">A secret committed and then deleted is still in Git history — every commit hash is permanent. TruffleHog scans the <em>entire commit history</em>, not just the current HEAD. If a secret is found in history, it must be considered compromised and rotated immediately, then removed using <code>git-filter-repo</code>.</p>
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+              <p class="text-xs font-bold text-red-800">Secret found in history = ROTATE IMMEDIATELY</p>
+              <p class="text-xs text-red-700 mt-1">Even if the commit was made 2 years ago and deleted next commit, the secret is in the Git object store and visible to anyone with repo access (including historical clones).</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 text-sm">IaC Security Scanning</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-2">Infrastructure as Code (Terraform, Kubernetes manifests, Helm charts) can contain security misconfigurations. Scan with Checkov or kube-bench before apply.</p>
+            <ul class="text-sm text-slate-600 space-y-1.5">
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Privileged containers (<code>privileged: true</code>)</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Permissive RBAC (ClusterAdmin role for app pods)</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>No resource limits (enables DoS via resource exhaustion)</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Exposed ports in service definitions</li>
+              <li class="flex items-start gap-2"><span class="text-rose-500 mt-0.5">▸</span>Secrets in environment variables (use Vault + K8s secrets)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Key Terms</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">DevSecOps</span>
+            <p class="text-slate-500 text-xs mt-1">Integration of security into DevOps practices — security automated in every CI/CD stage</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">SAST Gate</span>
+            <p class="text-slate-500 text-xs mt-1">Static Application Security Testing that blocks PR merge on Critical/High findings (exit code 1)</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">SCA Gate</span>
+            <p class="text-slate-500 text-xs mt-1">Software Composition Analysis — scans third-party dependencies for known CVEs; blocks on Critical</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">cosign</span>
+            <p class="text-slate-500 text-xs mt-1">Signs container images with cryptographic signatures — ensures image integrity and provenance from trusted CI</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">Image Digest Pinning</span>
+            <p class="text-slate-500 text-xs mt-1">Using SHA-256 hash instead of tag — digest is immutable, tag can be overwritten by registry owner</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3">
+            <span class="font-semibold text-slate-800 text-sm">IaC Security</span>
+            <p class="text-slate-500 text-xs mt-1">Scanning Terraform, K8s manifests, Helm charts for misconfigurations before infrastructure is provisioned</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Lesson 03</span>
+        <ol class="space-y-2 mt-1 text-sm">
+          <li><strong>1.</strong> Security gates should BLOCK (exit code 1) — a gate that warns but doesn't prevent deployment is a notification, not a control. CISSP may phrase this as "which is a preventive control?" — only blocking gates qualify.</li>
+          <li><strong>2.</strong> TruffleHog scans Git HISTORY — even deleted secrets can be found and must be rotated. Never think "it's safe because I deleted the commit."</li>
+          <li><strong>3.</strong> Container images: pin by digest (immutable, cryptographically bound) not tag (mutable — can be changed by registry). This is a supply chain security principle.</li>
+          <li><strong>4.</strong> IaC security: scan Terraform/K8s manifests for misconfigurations before apply — the configuration is infrastructure; misconfigurations are vulnerabilities.</li>
+          <li><strong>5.</strong> DevSecOps goal: make the secure path the easy path — automate so developers get fast feedback and don't have to manually think about each security check.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Platform C/FinTech Company X DevSecOps Pipeline</span>
+        <div class="text-sm space-y-2 leading-relaxed">
+          <p><strong>Current state assessment:</strong> Platform C has GitHub Actions + ArgoCD. Verify which security jobs have <code>exit-code: '1'</code> configured — advisory-only jobs are not security controls.</p>
+          <p><strong>Priority 1 — Secret scanning:</strong> Enable TruffleHog with <code>fetch-depth: 0</code> (full history). Run once manually first — any findings in historical commits require immediate secret rotation, even if the committer thought they deleted it.</p>
+          <p><strong>Priority 2 — govulncheck vs Dependabot:</strong> govulncheck is Go-native and checks for vulnerabilities in the Go module graph that are actually reachable — fewer false positives than Dependabot alone. Both should run.</p>
+          <p><strong>Priority 3 — Trivy with exit-code 1:</strong> Confirm that Critical CVEs in base images block deployment, not just generate reports. Check current Trivy action configuration in all Platform C service repos.</p>
+          <p class="font-semibold">Action this week: audit all GitHub Actions workflows — confirm every security job has <code>exit-code: '1'</code> or equivalent blocking behavior.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q1: A security scanning job in GitHub Actions outputs a warning about a Critical CVE but the PR can still be merged. Is this a security control?</p>
+          <span class="quiz-correct">A: No — a gate that warns but does not block is a notification, not a preventive security control. Setting <code>exit-code: '1'</code> on Critical findings converts it from advisory to a true blocking gate.</span>
+          <div class="quiz-rationale">CISSP distinguishes between detective controls (find and report) and preventive controls (prevent the bad action). A warning-only CI job is detective at best. A blocking gate (exit code 1 + required status check in branch protection) is preventive.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q2: A developer committed an API key to Git by mistake, realized it, and deleted it in the next commit. TruffleHog finds it. Does the secret need to be rotated?</p>
+          <span class="quiz-correct">A: Yes — immediately. Git history is permanent. The secret exists in the repository's object store and is visible to anyone with read access to the repo, including historical clones. The only secure response is to rotate the secret, then optionally rewrite history with git-filter-repo.</span>
+          <div class="quiz-rationale">This is a critical security principle. "Deleted" in Git means only the pointer is removed — the object (blob) still exists in the packfile. TruffleHog specifically targets this pattern. All secrets found in history must be assumed compromised regardless of when they were committed or deleted.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q3: A Dockerfile uses <code>FROM golang:1.23-alpine</code>. What security risk does this tag present compared to a digest pin?</p>
+          <span class="quiz-correct">A: Tags are mutable — the registry owner (or attacker who compromises the registry) can push a different image to the same tag. Pinning by digest (<code>FROM golang:1.23@sha256:abc...</code>) uses a cryptographic hash that is immutable — if the image content changes, the hash changes, causing the build to fail with a mismatch error.</span>
+          <div class="quiz-rationale">This is a software supply chain attack vector. The XZ Utils backdoor (2024) demonstrated that trusted package maintainers can be compromised. Pinning by digest means your build is deterministic and immune to upstream tag mutation. This is a SLSA (Supply chain Levels for Software Artifacts) requirement at higher maturity levels.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q4: What does IaC security scanning check in Kubernetes deployment manifests?</p>
+          <span class="quiz-correct">A: Privileged containers, permissive RBAC (ClusterAdmin for app pods), missing resource limits, exposed ports, secrets in environment variables, missing security contexts (runAsNonRoot, readOnlyRootFilesystem, drop capabilities).</span>
+          <div class="quiz-rationale">IaC security is a DevSecOps domain 8 topic. Kubernetes manifests are infrastructure definitions — a misconfigured K8s manifest (e.g., <code>privileged: true</code>) is as dangerous as vulnerable application code. Tools like Checkov, kube-bench, and Polaris scan these automatically in CI.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-3">Q5: What is the primary goal of DevSecOps shift-left in a CI/CD pipeline?</p>
+          <span class="quiz-correct">A: To provide developers with fast, automated security feedback as early as possible in the development process — ideally in the IDE (real-time) and pre-commit (before push) — so vulnerabilities are fixed at minimal cost before reaching production.</span>
+          <div class="quiz-rationale">DevSecOps applies the 1-10-100 rule (from Lesson 01) to CI/CD. Catching a vulnerability in a pre-commit hook costs almost nothing. The same vulnerability in a production incident costs orders of magnitude more — remediation, incident response, regulatory notification, reputational damage.</div>
+        </div>
+
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-8 pt-6 border-t border-slate-200">
+        <a href="d8-lesson-02-secure-coding.html" class="nav-btn nav-prev">← Lesson 02: Secure Coding</a>
+        <a href="d8-lesson-04-threat-modeling.html" class="nav-btn nav-next">Lesson 04: Threat Modeling →</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

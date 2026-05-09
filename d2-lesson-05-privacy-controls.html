@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Privacy Controls, DLP &amp; Compliance | CISSP D2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:'Inter',sans-serif}
+.callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#2563eb;color:white}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+  <div class="px-4 py-4 border-b border-slate-700">
+    <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+    <a href="domain-2-asset-security.html" class="block mt-2 font-bold text-blue-400 text-sm">D2: Asset Security</a>
+    <span class="text-slate-500 text-xs">5 Lessons · 10%</span>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+    <a href="d2-lesson-01-classification.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">01 Data Classification</a>
+    <a href="d2-lesson-02-data-roles.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">02 Data Ownership Roles</a>
+    <a href="d2-lesson-03-data-lifecycle.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-04-destruction-retention.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">04 Destruction &amp; Retention</a>
+    <a href="d2-lesson-05-privacy-controls.html" class="flex items-center px-3 py-2 rounded-lg bg-blue-700 text-white font-semibold">05 Privacy Controls</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="min-h-screen p-8" style="margin-left:260px">
+<div class="max-w-3xl">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm text-slate-500 mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> ›
+    <a href="domain-2-asset-security.html" class="hover:text-blue-600">D2: Asset Security</a> ›
+    Privacy Controls, DLP &amp; Compliance
+  </div>
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-xl p-6 mb-6">
+    <div class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 2 · Lesson 5 of 5</div>
+    <h1 class="text-2xl font-bold mb-1">Privacy Controls, DLP &amp; Compliance</h1>
+    <p class="text-blue-200 text-sm">Kiểm soát Quyền riêng tư, DLP &amp; Tuân thủ</p>
+  </div>
+
+  <!-- THEORY -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Theory</h2>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Privacy by Design (PbD) — 7 Principles</h3>
+    <p class="text-slate-600 text-sm mb-3">Developed by Ann Cavoukian, Privacy by Design (PbD) is the principle that privacy must be built into systems and processes from the start — not added as an afterthought. It is embedded in GDPR (Article 25) and is fundamental to regulatory compliance for FinTech Company X.</p>
+    <table>
+      <tr><th>#</th><th>Principle</th><th>What It Means</th></tr>
+      <tr><td>1</td><td><strong>Proactive not Reactive</strong></td><td>Anticipate and prevent privacy issues before they occur — not respond after a breach</td></tr>
+      <tr><td>2</td><td><strong>Privacy as the Default</strong></td><td>Default settings must protect privacy; users must actively opt in to share more data, not opt out</td></tr>
+      <tr><td>3</td><td><strong>Privacy Embedded into Design</strong></td><td>Privacy is integral to the system architecture — not a feature added on top afterward</td></tr>
+      <tr><td>4</td><td><strong>Full Functionality (Positive-Sum)</strong></td><td>Privacy AND functionality — not a trade-off. Both goals can and must be achieved simultaneously</td></tr>
+      <tr><td>5</td><td><strong>End-to-End Security</strong></td><td>Protect data through its entire lifecycle — from creation to secure destruction</td></tr>
+      <tr><td>6</td><td><strong>Visibility and Transparency</strong></td><td>Be open about what data is collected, why, and how it is processed — privacy notices, data maps</td></tr>
+      <tr><td>7</td><td><strong>Respect for User Privacy</strong></td><td>Keep it user-centric — individual data subject rights are paramount; build controls that empower users</td></tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Anonymization vs Pseudonymization</h3>
+    <p class="text-slate-600 text-sm mb-2">These are often confused — the distinction has major regulatory implications:</p>
+    <table>
+      <tr><th>Feature</th><th>Anonymization</th><th>Pseudonymization</th></tr>
+      <tr><td>Reversible?</td><td>No — no mapping table kept; original identity cannot be recovered</td><td>Yes — with the separate mapping table, original identity can be restored</td></tr>
+      <tr><td>GDPR personal data?</td><td>No — once truly anonymized, GDPR no longer applies</td><td>Yes — still personal data (GDPR applies); offers reduced risk but not exemption</td></tr>
+      <tr><td>Example</td><td>Replace customer phone number with a random hash and discard the mapping</td><td>Replace phone number with a token; mapping table stored separately in secure vault</td></tr>
+      <tr><td>Use case</td><td>Analytics datasets, ML training data for production models</td><td>Production databases with audit trail needs; reduces breach impact while preserving reversibility</td></tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Tokenization &amp; Data Masking</h3>
+    <ul class="text-slate-600 text-sm space-y-2 list-disc list-inside">
+      <li><strong>Tokenization:</strong> Replaces sensitive data with a non-sensitive surrogate value (token) with no mathematical relationship to the original. Primary use: PCI-DSS scope reduction. Card Processor holds the real PAN; FinTech Company X holds only the token — no PAN ever stored in Platform C systems.</li>
+      <li><strong>Data masking:</strong> Shows partial data (e.g., ****-****-****-1234). Used in non-production environments and UI displays where the full value is not needed. Partner E card display should show only last 4 digits.</li>
+    </ul>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Data Loss Prevention (DLP)</h3>
+    <p class="text-slate-600 text-sm mb-2">DLP systems monitor and prevent unauthorized transfer or exfiltration of sensitive data. Three deployment modes:</p>
+    <table>
+      <tr><th>Type</th><th>Monitors</th><th>TS Use Case</th></tr>
+      <tr><td><strong>Network DLP</strong></td><td>Outbound traffic — email attachments, web uploads, SFTP transfers</td><td>Alert if customer PII is emailed to personal Gmail; block unencrypted PII uploads to external storage</td></tr>
+      <tr><td><strong>Endpoint DLP</strong></td><td>USB copy, print, clipboard, screen capture on employee devices</td><td>Prevent staff from copying customer data to personal USB drives</td></tr>
+      <tr><td><strong>Cloud DLP</strong></td><td>Cloud storage buckets (GCS, S3) — scans for sensitive data in wrong location</td><td>Scan GCS buckets for PII in wrong bucket (e.g., public bucket containing loan PDFs)</td></tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Digital Rights Management (IRM / DRM)</h3>
+    <p class="text-slate-600 text-sm mb-2"><strong>IRM (Information Rights Management)</strong> — also called DRM — controls what recipients can do with a document or file. Unlike perimeter controls (firewalls, DLP), IRM controls <strong>travel with the data itself</strong>. This means a recipient who legitimately receives a document still cannot print it, forward it, or copy from it if the IRM policy prohibits those actions.</p>
+    <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside">
+      <li>View-only restrictions (cannot print or copy)</li>
+      <li>No-forward on emails</li>
+      <li>Time-limited access (document expires after 30 days)</li>
+      <li>Watermarking (track who leaked a document)</li>
+    </ul>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Data Subject Rights</h3>
+    <table>
+      <tr><th>Right</th><th>GDPR</th><th>Philippines DPA 2012</th></tr>
+      <tr><td>Access</td><td>Art. 15 — right to know what data is held and how it is processed</td><td>Sec. 16(b) — right to access personal information</td></tr>
+      <tr><td>Rectification</td><td>Art. 16 — right to correct inaccurate data</td><td>Sec. 16(c) — right to dispute and correct inaccurate data</td></tr>
+      <tr><td>Erasure (Right to be Forgotten)</td><td>Art. 17 — right to deletion (with exceptions)</td><td>Sec. 16(d) — right to erasure or blocking of data</td></tr>
+      <tr><td>Data Portability</td><td>Art. 20 — right to receive data in structured format</td><td>Sec. 18 — right to data portability</td></tr>
+      <tr><td>Object</td><td>Art. 21 — right to object to processing (e.g., marketing)</td><td>Sec. 16(f) — right to object to processing</td></tr>
+      <tr><td>No Automated Decision-Making</td><td>Art. 22 — right not to be subject to solely automated decisions with significant effect</td><td>Sec. 16(g) — right to complain about automated decisions</td></tr>
+    </table>
+  </div>
+
+  <!-- KEY TERMS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Privacy by Design</span> — embed privacy into systems from the start; proactive, not reactive</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Anonymization</span> — irreversible removal of identifying information; GDPR no longer applies</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Pseudonymization</span> — reversible replacement with token/key; GDPR still applies but risk is reduced</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Tokenization</span> — replaces sensitive data with non-related surrogate; primary use is PCI-DSS scope reduction</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Masking</span> — partial display of data (e.g., ****1234); for non-prod environments and UI</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">DLP</span> — Data Loss Prevention; monitors/prevents unauthorized data exfiltration</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">IRM / DRM</span> — Information/Digital Rights Management; controls travel with the data (no-print, no-forward, expiry)</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">GDPR</span> — EU General Data Protection Regulation; applies to any processing of EU data subjects</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Subject Rights</span> — rights of individuals over their personal data: access, rectification, erasure, portability, objection</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Right to Erasure</span> — data subject right to deletion; has exceptions for legal obligation, public interest, legal claims</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">NPC</span> — National Privacy Commission (Philippines); enforces DPA 2012</div>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Exam Tips</h2>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 1 — Privacy by Design: Proactive Not Reactive</span>
+      The key phrase is "proactive not reactive" — privacy is anticipated and built in before problems arise. Exam questions often present a scenario where privacy was "bolted on" after the system was built — that violates PbD. The answer is always to embed privacy into design from the beginning.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 2 — Anonymization vs Pseudonymization: GDPR Scope</span>
+      This is heavily tested. Anonymized data = GDPR does NOT apply (no longer personal data). Pseudonymized data = GDPR DOES apply (personal data — just harder to link). The differentiator is reversibility: if a mapping table exists, it's pseudonymization. If no re-identification is possible by any means, it's anonymization.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 3 — Tokenization Reduces PCI-DSS Scope</span>
+      When FinTech Company X uses Card Processor for card processing, Card Processor holds the actual PAN. Platform C stores only the token. This removes Platform C from PCI-DSS scope for cardholder data (the token has no value to an attacker without the mapping at Card Processor). Tokenization = scope reduction, not elimination of PCI-DSS compliance entirely.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 4 — DRM / IRM Controls Travel With the Data</span>
+      Unlike firewalls or DLP (which protect the perimeter), IRM/DRM controls are embedded in the document or file itself. A recipient who legitimately downloads the file still cannot print it or forward it if IRM prohibits those actions. Exam question: "A document was legitimately emailed to a partner, but we don't want them to print it." → IRM/DRM, not DLP.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 5 — Right to Erasure Has Exceptions</span>
+      GDPR Art. 17 right to erasure can be denied when: (1) legal obligation requires retention; (2) public interest / public health; (3) establishment, exercise, or defense of legal claims; (4) freedom of expression and information. Know these exceptions — exam questions will present scenarios where the answer is to deny the erasure request lawfully.
+    </div>
+  </div>
+
+  <!-- WORK APPLICATION -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Work Application — FinTech Company X</h2>
+    <div class="callout callout-action">
+      <span class="ct">Action Item — Apply Privacy by Design to Platform C &amp; Partner C</span>
+      Audit each PbD principle against Platform C's current implementation:
+    </div>
+    <table>
+      <tr><th>PbD Principle</th><th>Platform C Implementation Check</th><th>Gap / Action</th></tr>
+      <tr>
+        <td><strong>1. Proactive</strong></td>
+        <td>Are privacy impact assessments (PIA/DPIA) run before new features ship?</td>
+        <td>Add DPIA gate to feature release process; required for any new personal data field</td>
+      </tr>
+      <tr>
+        <td><strong>2. Privacy Default</strong></td>
+        <td>Does Platform C default to collecting minimum fields? Does Partner C lead form have all optional fields unchecked by default?</td>
+        <td>Audit Partner C form — any pre-ticked consent checkboxes are non-compliant under DPA 2012</td>
+      </tr>
+      <tr>
+        <td><strong>3. Embedded</strong></td>
+        <td>Is encryption part of the schema design, not a post-deployment patch?</td>
+        <td>Confirm AES-256-CTR defined in schema migrations, not retrofitted via application layer</td>
+      </tr>
+      <tr>
+        <td><strong>6. Transparency</strong></td>
+        <td>Is there a privacy notice displayed before Partner C (PH) form submission?</td>
+        <td>Required by DPA 2012 — privacy notice must be shown before data collection begins; consent checkbox required; NPC-registered data processing activity</td>
+      </tr>
+    </table>
+    <div class="bg-slate-50 border border-slate-200 rounded p-3 mt-3 text-sm text-slate-700">
+      <strong>Partner E / Card Processor card display:</strong> Card number must show only last 4 digits (****-****-****-1234) in all UI surfaces — account dashboard, transaction history, customer service screens. PAN must never appear in full in any Platform C/Platform B interface. Card Processor holds PAN; Platform C holds only the token.
+    </div>
+    <div class="bg-amber-50 border border-amber-200 rounded p-3 mt-2 text-sm text-amber-900">
+      <strong>Non-production environments:</strong> Staging, QA, and development environments must use masked or synthetic data only. Production PII must never be copied to non-production environments — a common audit finding and DPA 2012 violation risk.
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Practice Questions</h2>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q1. Platform C's loan application form collects 32 fields. A privacy review finds that only 18 are required for the credit decision. The remaining 14 are collected "because they might be useful for future marketing." Which Privacy by Design principle does removing the 14 fields most directly address?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Principle 4 — Full Functionality &nbsp; B) Principle 2 — Privacy as the Default + data minimization &nbsp; C) Principle 6 — Transparency &nbsp; D) Principle 3 — Embedded into Design</p>
+      <span class="quiz-correct">✓ B) Principle 2 — Privacy as the Default + data minimization</span>
+      <div class="quiz-rationale">Privacy as the Default means collecting only what is necessary by default — users do not need to opt out of over-collection. Combined with the GDPR data minimization principle (collect only what is adequate, relevant, and necessary for the stated purpose), collecting extra fields for speculative future marketing violates both. The 14 extra fields should be removed unless explicit purpose and legal basis for collection are established. Principle 7 (respect for user privacy) also supports this, but Principle 2 is the most direct answer.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q2. Platform C replaces a customer's phone number with a randomly generated token for analytics use. The mapping table (token → original phone number) is stored in a separate, access-controlled vault. Is this anonymization or pseudonymization?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Anonymization — data is replaced with a token &nbsp; B) Pseudonymization — mapping table exists; original identity can be restored &nbsp; C) Tokenization — equivalent to PCI-DSS tokenization &nbsp; D) Encryption — functionally equivalent to AES encryption</p>
+      <span class="quiz-correct">✓ B) Pseudonymization — mapping table exists</span>
+      <div class="quiz-rationale">The key differentiator is reversibility. Because a mapping table exists (stored in the vault), the original phone number can be recovered by anyone with access to the mapping. This is pseudonymization, not anonymization. GDPR still applies to pseudonymized data — it is still personal data. Anonymization requires that re-identification be permanently impossible by any means. The mapping table must be destroyed for the data to become truly anonymized.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q3. FinTech Company X uses Card Processor for card processing. Platform C stores only the Card Processor-issued token; Card Processor holds the actual PAN. What is the primary security benefit of this arrangement?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Biometric data is protected by eKYC Vendor &nbsp; B) FinTech Company X's Platform C systems are removed from PCI-DSS cardholder data scope &nbsp; C) Customer consent is automatically captured &nbsp; D) Data minimization is achieved for PII</p>
+      <span class="quiz-correct">✓ B) Platform C systems are removed from PCI-DSS cardholder data scope</span>
+      <div class="quiz-rationale">PCI-DSS compliance requirements apply to any system that stores, processes, or transmits cardholder data (PANs). By using tokenization — where Card Processor holds the PAN and Platform C holds only a non-sensitive token — Platform C's systems are removed from PCI-DSS cardholder data scope. If Platform C were breached, attackers would find only tokens, which have no value without Card Processor's secure mapping table. This is the primary commercial driver for tokenization in fintech architectures.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q4. A confidential Partner A credit policy document was legitimately emailed to a Partner A executive. FinTech Company X wants to ensure the executive cannot print it or forward it to third parties. Which control achieves this?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Network DLP — block outbound email attachments &nbsp; B) Endpoint DLP — monitor USB and print on the executive's device &nbsp; C) IRM / DRM — embed controls in the document that prevent printing and forwarding &nbsp; D) Data masking — redact sensitive sections before sending</p>
+      <span class="quiz-correct">✓ C) IRM / DRM — controls travel with the document</span>
+      <div class="quiz-rationale">DLP (Network or Endpoint) protects data within the organization's perimeter — it cannot control what a recipient does with legitimately received data on their own device. IRM/DRM embeds access controls directly into the document file. When the executive opens the document, the IRM client enforces the policy: no print, no forward, no copy — regardless of whose device they use. This is the defining advantage of IRM/DRM over perimeter-based controls.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q5. A Philippine Partner C customer submits a data erasure request under DPA 2012. However, the customer has an active loan with Partner A that is currently in arrears and may result in legal action. Can FinTech Company X deny the erasure request? Why?</p>
+      <p class="text-sm text-slate-600 mb-2">A) No — data subject rights are absolute under DPA 2012 &nbsp; B) Yes — the data may be required for the establishment, exercise, or defense of legal claims &nbsp; C) Yes — but only if NPC is notified within 72 hours &nbsp; D) No — the right to erasure has no exceptions under Philippines law</p>
+      <span class="quiz-correct">✓ B) Yes — data required for legal claims</span>
+      <div class="quiz-rationale">The right to erasure — like its GDPR equivalent — has statutory exceptions. Data retention may be justified when it is necessary for the establishment, exercise, or defense of legal claims (e.g., loan collection proceedings). FinTech Company X can lawfully deny the erasure request, but must: (1) document the legal basis for denial; (2) inform the customer of the reason; (3) inform the customer of their right to complain to the NPC (National Privacy Commission). Once the legal proceedings conclude and the legal basis for retention no longer exists, the erasure request must be honored.</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="lesson-nav">
+    <a href="d2-lesson-04-destruction-retention.html" class="nav-btn nav-prev">← 04 Destruction &amp; Retention</a>
+    <a href="domain-3-security-architecture.html" class="nav-btn nav-next">D3: Security Architecture →</a>
+  </div>
+
+</div>
+</main>
+</body></html>

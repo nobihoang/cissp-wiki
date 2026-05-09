@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L04: PKI, Certificates &amp; Key Management | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+    .pki-level{border-radius:.5rem;padding:.75rem 1rem;margin-bottom:.5rem;border-left:4px solid}
+    .pki-root{background:#fef3c7;border-color:#f59e0b}
+    .pki-int{background:#eff6ff;border-color:#3b82f6}
+    .pki-end{background:#f0fdf4;border-color:#10b981}
+    .lifecycle-step{display:flex;align-items:center;gap:.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:.6rem 1rem;margin-bottom:.35rem}
+    .step-num{width:1.5rem;height:1.5rem;background:#7c3aed;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 4 of 6</div>
+      <h1 class="text-3xl font-extrabold mb-1">PKI, Certificates &amp; Key Management</h1>
+      <p class="text-violet-200 text-sm">PKI, Chứng chỉ &amp; Quản lý Khóa</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">PKI</span>
+          <span class="term-badge">Root CA</span>
+          <span class="term-badge">Intermediate CA</span>
+          <span class="term-badge">End-entity Certificate</span>
+          <span class="term-badge">CRL</span>
+          <span class="term-badge">OCSP</span>
+          <span class="term-badge">OCSP Stapling</span>
+          <span class="term-badge">Certificate Pinning</span>
+          <span class="term-badge">HSM</span>
+          <span class="term-badge">TPM</span>
+          <span class="term-badge">Key Escrow</span>
+          <span class="term-badge">Key Rotation</span>
+          <span class="term-badge">FIPS 140-2</span>
+          <span class="term-badge">HashiCorp Vault</span>
+        </div>
+      </div>
+
+      <!-- PKI HIERARCHY -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">PKI Hierarchy — Chain of Trust</h2>
+        <p class="text-slate-600 text-sm mb-4">PKI (Public Key Infrastructure) is a framework for managing digital certificates and public-private key pairs. It establishes a chain of trust from a Root CA down to individual certificates.</p>
+
+        <div class="pki-level pki-root">
+          <div class="font-bold text-amber-900 text-sm">Root CA — Top of Trust Hierarchy</div>
+          <div class="text-amber-800 text-xs mt-1">MUST be OFFLINE (air-gapped). Signs only Intermediate CAs. If the Root CA is compromised, ALL certificates in the hierarchy are invalidated. Extremely long validity period (10-20 years). Self-signed certificate.</div>
+        </div>
+        <div class="text-center text-slate-400 text-xs mb-1">↓ Signs</div>
+        <div class="pki-level pki-int">
+          <div class="font-bold text-blue-900 text-sm">Intermediate CA — Operational Layer</div>
+          <div class="text-blue-800 text-xs mt-1">Online CA that signs end-entity certificates. Using an Intermediate CA limits Root CA exposure — if the Intermediate is compromised, only that subtree is revoked (Root CA remains safe). Organizations may have multiple Intermediate CAs (by geography, purpose, or business unit).</div>
+        </div>
+        <div class="text-center text-slate-400 text-xs mb-1">↓ Issues</div>
+        <div class="pki-level pki-end">
+          <div class="font-bold text-emerald-900 text-sm">End-entity Certificate — Issued to Server/User</div>
+          <div class="text-emerald-800 text-xs mt-1">Contains: Subject's public key, identity (CN + SAN), validity dates, issuer (Intermediate CA), serial number, signature of Intermediate CA. Short validity (90 days to 2 years). Must be renewed regularly.</div>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-5 mb-3">PKI Component Roles</h3>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Role</th><th>Key Property</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Root CA</td>
+              <td>Top of trust hierarchy; signs Intermediate CAs</td>
+              <td class="text-red-700 font-semibold">Must be OFFLINE (air-gapped)</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Intermediate CA</td>
+              <td>Online; signs end-entity certificates; limits Root CA exposure</td>
+              <td>Revocable without invalidating Root CA</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">End-entity Cert</td>
+              <td>Issued to server/user; contains public key + identity</td>
+              <td>Short validity; must be regularly renewed</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">RA (Registration Authority)</td>
+              <td>Verifies identity before certificate issuance; outsources vetting from CA</td>
+              <td>Trusted identity verification agent</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">CRL (Cert Revocation List)</td>
+              <td>List of revoked certificate serial numbers published periodically by CA</td>
+              <td class="text-amber-700">Stale — may not reflect recent revocations</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">OCSP</td>
+              <td>Real-time single-certificate revocation check via HTTP</td>
+              <td class="text-emerald-700">Fresh — real-time status</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">OCSP Stapling</td>
+              <td>Server pre-fetches signed OCSP response and includes it in TLS handshake</td>
+              <td>Eliminates client round-trip to OCSP responder; better performance &amp; privacy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CRL vs OCSP -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Certificate Revocation: CRL vs. OCSP</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-amber-50 rounded-lg p-4 border border-amber-200">
+            <div class="font-bold text-amber-900 text-sm mb-2">CRL — Certificate Revocation List</div>
+            <ul class="text-amber-800 text-xs space-y-1">
+              <li>Batch list of revoked certificate serial numbers</li>
+              <li>Published periodically (daily or weekly)</li>
+              <li>Client downloads entire list</li>
+              <li>Can be STALE — recent revocations may not appear until next publication</li>
+              <li>Large files as PKI grows (performance issue)</li>
+            </ul>
+          </div>
+          <div class="bg-emerald-50 rounded-lg p-4 border border-emerald-200">
+            <div class="font-bold text-emerald-900 text-sm mb-2">OCSP — Online Certificate Status Protocol</div>
+            <ul class="text-emerald-800 text-xs space-y-1">
+              <li>Real-time query for a single certificate's status</li>
+              <li>Client sends certificate serial number; OCSP responder replies: Good / Revoked / Unknown</li>
+              <li>Always FRESH — reflects current revocation status</li>
+              <li>Privacy concern: OCSP responder knows which sites you're visiting</li>
+              <li>OCSP Stapling solves the privacy concern</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4 text-sm text-blue-900">
+          <strong>Certificate Validation Steps (in order):</strong> (1) Verify the digital signature on the certificate using the Intermediate CA's public key; (2) Check validity dates (not before / not after); (3) Check revocation status via OCSP or CRL; (4) Confirm the certificate's CN or SAN matches the hostname being connected to.
+        </div>
+
+        <div class="bg-violet-50 border border-violet-200 rounded-lg p-3 mt-3 text-sm text-violet-900">
+          <strong>Certificate Pinning:</strong> An application hardcodes the expected certificate or its public key hash. Even if a rogue CA issues a fraudulent certificate for your domain, the pinned application rejects it because the certificate does not match the pinned value. Used in mobile apps. Defeats MITM attacks via compromised or rogue CAs.
+        </div>
+      </div>
+
+      <!-- KEY MANAGEMENT HARDWARE -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Key Storage Hardware</h2>
+        <table>
+          <thead>
+            <tr><th>Device</th><th>Type</th><th>FIPS Level</th><th>Use Case</th><th>Key Property</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">HSM</td>
+              <td>Hardware Security Module</td>
+              <td>FIPS 140-2 Level 3+</td>
+              <td>Server-side key storage, CA key protection, bulk crypto operations</td>
+              <td>Tamper-evident. Keys never leave HSM in plaintext. Physical destruction on tamper detected.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">TPM</td>
+              <td>Trusted Platform Module</td>
+              <td>FIPS 140-2 Level 1-2</td>
+              <td>Laptop/workstation — disk encryption (BitLocker), platform attestation</td>
+              <td>Chip on motherboard. Seals keys to platform measurements. Cannot be transplanted.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">HashiCorp Vault</td>
+              <td>Software (with HSM backend option)</td>
+              <td>N/A (software) — can use HSM backend for FIPS</td>
+              <td>Cloud-native secret management, dynamic secrets, key/value secrets</td>
+              <td>Used by FinTech Company X. Lease-based access. Audit logging. Vault Agent for K8s injection.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-slate-500 text-xs mt-2">FIPS 140-2 Level 3 requires tamper-evidence, identity-based authentication, and zeroization of plaintext CSPs on tamper. Level 4 adds physical security envelope with environmental failure protections.</p>
+      </div>
+
+      <!-- KEY LIFECYCLE -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Key Management Lifecycle</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="lifecycle-step"><span class="step-num">1</span><div><div class="font-semibold text-sm text-slate-800">Generate</div><div class="text-xs text-slate-500">Generate with CSPRNG; key length per algorithm standard (RSA 2048+, AES 256)</div></div></div>
+            <div class="lifecycle-step"><span class="step-num">2</span><div><div class="font-semibold text-sm text-slate-800">Distribute</div><div class="text-xs text-slate-500">Securely transport to authorized parties. Use asymmetric to wrap symmetric keys.</div></div></div>
+            <div class="lifecycle-step"><span class="step-num">3</span><div><div class="font-semibold text-sm text-slate-800">Store</div><div class="text-xs text-slate-500">HSM or Vault. Never in environment variables, source code, or Kubernetes Secrets (unencrypted).</div></div></div>
+            <div class="lifecycle-step"><span class="step-num">4</span><div><div class="font-semibold text-sm text-slate-800">Use</div><div class="text-xs text-slate-500">Access through defined interfaces only. Audit all key usage. Limit cryptoperiod.</div></div></div>
+          </div>
+          <div>
+            <div class="lifecycle-step"><span class="step-num">5</span><div><div class="font-semibold text-sm text-slate-800">Rotate</div><div class="text-xs text-slate-500">Replace periodically. RSA signing keys: annually. AES data keys: by cryptoperiod or event-triggered.</div></div></div>
+            <div class="lifecycle-step"><span class="step-num">6</span><div><div class="font-semibold text-sm text-slate-800">Revoke</div><div class="text-xs text-slate-500">Immediately on compromise suspicion. Update CRL / OCSP. Notify relying parties.</div></div></div>
+            <div class="lifecycle-step"><span class="step-num">7</span><div><div class="font-semibold text-sm text-slate-800">Destroy</div><div class="text-xs text-slate-500">Cryptographic erasure — overwrite key material multiple times or HSM zeroization. Retain audit record.</div></div></div>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-5 mb-3">Key Escrow vs. Key Rotation</h3>
+        <table>
+          <thead>
+            <tr><th>Concept</th><th>Definition</th><th>Risk</th><th>Use Case</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Key Escrow</td>
+              <td>A copy of the encryption key is held by a trusted third party for recovery purposes</td>
+              <td>Third party becomes a high-value target; compromise of escrow = compromise of all data</td>
+              <td>Government-mandated lawful intercept; enterprise data recovery (Vault key backup)</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Key Rotation</td>
+              <td>Periodic replacement of keys with new ones; old key decrypts old data during transition</td>
+              <td>Operational complexity; window where both old and new keys must be valid</td>
+              <td>Limit key exposure window; compliance (PCI-DSS requires annual rotation); after personnel change</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — PKI &amp; Key Management</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>CRL = batch list (stale); OCSP = real-time single cert (fresh)</strong> — OCSP is preferred for revocation checks. CRL may not reflect recent revocations.</li>
+          <li><strong>Root CA MUST be OFFLINE</strong> — if the Root CA is compromised, every certificate it issued (directly or through Intermediates) must be treated as invalid. An online Root CA is a critical security failure.</li>
+          <li><strong>HSM provides hardware-protected key storage</strong> — more secure than software-only (Vault without HSM backend). Keys never leave the HSM in plaintext.</li>
+          <li><strong>Certificate pinning defeats MITM attacks via rogue CAs</strong> — even if an attacker controls a trusted CA that issues a fraudulent certificate for your domain, pinning rejects it.</li>
+          <li><strong>Key escrow = recovery capability BUT creates third-party risk</strong> — the escrow holder becomes a target. Government escrow (Clipper chip era) is controversial precisely for this reason.</li>
+          <li><strong>OCSP Stapling</strong> = server fetches OCSP response and staples it to TLS handshake — eliminates client's need to contact OCSP responder (better privacy and performance).</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Key Management Audit — Platform C</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>JWT RSA private keys:</strong> Stored only in HashiCorp Vault (never in Kubernetes Secrets, environment variables, or config files). Vault audit log records every read of the private key material.</li>
+          <li><strong>Zero-downtime key rotation:</strong> RSA JWT signing key pairs rotated annually. During the rotation window (48 hours), the JWKS endpoint serves BOTH the old and new public keys. Services verify tokens against all active public keys — no token rejections during rotation.</li>
+          <li><strong>TLS certificate automation:</strong> cert-manager in Kubernetes automates Let's Encrypt certificate renewal (renews at 60 days, valid for 90 days). No manual renewal — eliminates expiry-related outages.</li>
+          <li><strong>Per-tenant AES data keys:</strong> AES-256-CTR data encryption keys stored in Vault with per-tenant isolation. Partner A encryption key is different from Partner D encryption key — a Vault compromise of one tenant's key does not expose another tenant's data.</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A browser checks whether a web server's TLS certificate has been revoked. The browser queries the certificate's revocation status in real time for a single certificate. Which method is being used?</p>
+          <span class="quiz-correct">A. OCSP (Online Certificate Status Protocol) — real-time single-certificate revocation check</span>
+          <div class="quiz-rationale">OCSP provides real-time revocation status for individual certificates. The client sends the certificate's serial number to the OCSP responder and receives a signed response: Good, Revoked, or Unknown. CRL would require downloading an entire list. OCSP Stapling means the server performs this lookup and provides the response to the client during the TLS handshake.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. An organization's PKI Root CA is connected to the network for daily operations. A security auditor flags this as a critical finding. Why is an online Root CA a security risk?</p>
+          <span class="quiz-correct">A. If the Root CA is compromised, ALL certificates in the PKI hierarchy are invalidated — the Root CA must be offline to protect the entire trust chain</span>
+          <div class="quiz-rationale">The Root CA is the anchor of trust for the entire PKI. If an attacker compromises an online Root CA, they can issue fraudulent certificates for any domain in the hierarchy and sign them with the Root's private key. Every certificate would appear valid. The Root CA should be air-gapped, brought online only to sign new Intermediate CAs (rare event), then taken offline again. Intermediate CAs handle day-to-day certificate issuance.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. An organization needs to protect server-side RSA private keys for a payment processing system. Which hardware device provides the highest level of key protection with tamper detection?</p>
+          <span class="quiz-correct">A. HSM (Hardware Security Module) — FIPS 140-2 Level 3+, tamper-evident, keys never exported in plaintext</span>
+          <div class="quiz-rationale">An HSM is dedicated hardware designed for cryptographic operations. Keys are generated and stored inside the HSM and never leave in plaintext. Physical tamper-detection mechanisms erase keys if tampering is detected. TPMs are on-device chips for platform attestation and disk encryption — they have a lower FIPS level and are not designed for server-side cryptographic operations at scale. Vault (software) can use an HSM backend for key protection.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. A mobile banking application hardcodes the SHA-256 hash of the server's public key. During a security audit, a penetration tester intercepts traffic using a corporate proxy with a trusted CA certificate. The app rejects the proxy's certificate. What security control prevented the interception?</p>
+          <span class="quiz-correct">A. Certificate pinning — the app rejects any certificate whose public key hash does not match the pinned value, even if the certificate is signed by a trusted CA</span>
+          <div class="quiz-rationale">Certificate pinning defeats MITM attacks that rely on rogue or compromised CAs. Even though the corporate proxy's certificate is signed by a CA that is trusted by the device's OS, the app compares the public key hash against the pinned value. The proxy's public key hash does not match, so the app terminates the connection. This prevents traffic interception even when the attacker controls a CA in the device's trust store.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. An organization rotates its RSA JWT signing keys annually. During the rotation process, the old JWT signing key is kept active for 48 hours alongside the new key. Why is this necessary?</p>
+          <span class="quiz-correct">A. Tokens signed with the old key may still be valid (within their TTL) during the rotation window — services must accept both keys to avoid rejecting legitimate tokens</span>
+          <div class="quiz-rationale">JWT tokens have an expiry claim (exp). If the signing key is rotated immediately and the old key is removed, any tokens signed with the old key that have not yet expired will fail validation. By publishing both old and new public keys on the JWKS endpoint for a transition window equal to the maximum token TTL, services can validate tokens signed by either key. After the window, the old key is removed and all valid tokens have been signed with the new key.</div>
+        </div>
+
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="d3-lesson-03-cryptography.html" class="nav-btn nav-prev">← Lesson 03: Cryptography</a>
+        <a href="d3-lesson-05-virtualization-cloud.html" class="nav-btn nav-next">Lesson 05: Virtualization &amp; Cloud →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

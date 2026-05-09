@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L01: Secure Design Principles &amp; Zero Trust | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 1 of 6</div>
+      <h1 class="text-3xl font-extrabold mb-1">Secure Design Principles &amp; Zero Trust</h1>
+      <p class="text-violet-200 text-sm">Nguyên tắc Thiết kế An toàn &amp; Mô hình Zero Trust</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">Least Privilege</span>
+          <span class="term-badge">Separation of Duties</span>
+          <span class="term-badge">Defense in Depth</span>
+          <span class="term-badge">Fail-Safe Default</span>
+          <span class="term-badge">Complete Mediation</span>
+          <span class="term-badge">Open Design</span>
+          <span class="term-badge">Kerckhoffs's Principle</span>
+          <span class="term-badge">Zero Trust</span>
+          <span class="term-badge">Implicit Trust</span>
+          <span class="term-badge">Economy of Mechanism</span>
+          <span class="term-badge">Psychological Acceptability</span>
+        </div>
+      </div>
+
+      <!-- 8 DESIGN PRINCIPLES -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">8 Secure Design Principles</h2>
+        <p class="text-slate-600 text-sm mb-4">These principles, originally from Saltzer &amp; Schroeder (1975), form the foundation of every CISSP architecture question. Learn all 8 cold — the exam tests them by scenario, not by name.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Principle</th>
+                <th>Tiếng Việt</th>
+                <th>Definition</th>
+                <th>FinTech Company X Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-violet-700">1</td>
+                <td class="font-semibold">Least Privilege</td>
+                <td class="text-slate-500">Đặc quyền tối thiểu</td>
+                <td>Grant only the minimum access needed to perform a function — nothing more</td>
+                <td>Per-lender scoped tokens in Platform C — Partner A token cannot access Partner D data</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">2</td>
+                <td class="font-semibold">Separation of Duties</td>
+                <td class="text-slate-500">Phân tách nhiệm vụ</td>
+                <td>Split critical tasks across multiple people or roles so no single person can commit fraud or error alone</td>
+                <td>Developers cannot deploy: code requires PR review (peer) + ArgoCD approval (ops)</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">3</td>
+                <td class="font-semibold">Defense in Depth</td>
+                <td class="text-slate-500">Phòng thủ theo chiều sâu</td>
+                <td>Layer multiple independent security controls so that if one fails, others still protect the asset</td>
+                <td>CloudFlare WAF → Kubernetes NetworkPolicies → mTLS → AES-256 encryption → audit trail</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">4</td>
+                <td class="font-semibold">Fail-Safe Defaults</td>
+                <td class="text-slate-500">Mặc định từ chối</td>
+                <td>Default access is DENY. Access is only granted by explicit allowance, never by omission</td>
+                <td>PII incident: missing default encryption → data stored unencrypted in production → shutdown</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">5</td>
+                <td class="font-semibold">Economy of Mechanism</td>
+                <td class="text-slate-500">Đơn giản hóa</td>
+                <td>Keep security mechanisms as simple as possible. Complex systems have more vulnerabilities and are harder to verify</td>
+                <td>HashiCorp Vault as single secrets management mechanism — no ad-hoc secrets scattered across repos</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">6</td>
+                <td class="font-semibold">Complete Mediation</td>
+                <td class="text-slate-500">Kiểm soát đầy đủ</td>
+                <td>Check EVERY access to every object, every time — not just at initial login or cached from a previous check</td>
+                <td>Row-level tenant isolation enforced on EVERY database query — not assumed from login context</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">7</td>
+                <td class="font-semibold">Open Design</td>
+                <td class="text-slate-500">Thiết kế mở</td>
+                <td>Security must not depend on keeping the algorithm secret (Kerckhoffs's Principle). Only the KEY must be secret</td>
+                <td>AES algorithm is publicly known; security depends entirely on keeping the encryption key secret in Vault</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-violet-700">8</td>
+                <td class="font-semibold">Psychological Acceptability</td>
+                <td class="text-slate-500">Chấp nhận tâm lý</td>
+                <td>Security controls must be usable enough that people actually follow them — overly complex controls get bypassed</td>
+                <td>MFA adds friction but must not be so burdensome that engineers share credentials or create backdoors</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ZERO TRUST -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Zero Trust Architecture (ZTA)</h2>
+        <p class="text-slate-600 text-sm mb-4">Zero Trust rejects the traditional "trust but verify" model (implicit trust inside the perimeter). ZTA operates on the principle: <strong>"Never trust, always verify."</strong> Every access request is authenticated and authorized regardless of network location.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <div class="bg-violet-50 rounded-lg p-4 border border-violet-100">
+            <div class="font-bold text-violet-800 text-sm mb-1">Pillar 1</div>
+            <div class="font-semibold text-slate-800 text-sm mb-1">Verify Explicitly</div>
+            <p class="text-slate-600 text-xs">Always authenticate and authorize based on all available data — identity, location, device health, service, workload, data classification.</p>
+          </div>
+          <div class="bg-violet-50 rounded-lg p-4 border border-violet-100">
+            <div class="font-bold text-violet-800 text-sm mb-1">Pillar 2</div>
+            <div class="font-semibold text-slate-800 text-sm mb-1">Use Least Privilege Access</div>
+            <p class="text-slate-600 text-xs">Limit user access with just-in-time and just-enough-access policies and risk-based adaptive policies to protect data and productivity.</p>
+          </div>
+          <div class="bg-violet-50 rounded-lg p-4 border border-violet-100">
+            <div class="font-bold text-violet-800 text-sm mb-1">Pillar 3</div>
+            <div class="font-semibold text-slate-800 text-sm mb-1">Assume Breach</div>
+            <p class="text-slate-600 text-xs">Minimize blast radius. Segment access. Encrypt all sessions end-to-end. Use analytics to detect threats and improve defenses.</p>
+          </div>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 mb-2 text-sm">Platform C Application of Zero Trust</h3>
+        <table>
+          <thead>
+            <tr><th>ZTA Pillar</th><th>Platform C Implementation</th><th>How It Works</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Verify Explicitly</td>
+              <td>mTLS between all microservices</td>
+              <td>Every service-to-service call presents a certificate — no implicit trust within the Kubernetes cluster</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Use Least Privilege</td>
+              <td>Per-lender scoped JWT tokens</td>
+              <td>Partner A service token is scoped only to Partner A data — a compromised token has limited blast radius</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Assume Breach</td>
+              <td>Datadog alerting + audit trail</td>
+              <td>All access logged; anomaly alerts fire on unusual query patterns — detect the breach, don't just prevent it</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 mt-4">
+          <p class="text-sm text-slate-700"><strong>ZTA vs Traditional Perimeter:</strong> Traditional security trusts everything inside the corporate network ("castle and moat"). Zero Trust eliminates this implicit trust — a malicious insider, compromised internal service, or attacker who crossed the perimeter cannot move laterally because every request is re-verified.</p>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Design Principles</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>Fail-Safe Default:</strong> default = DENY. Any system that defaults to "allow" violates this principle. The PII incident is a perfect example — unencrypted-by-default violates Fail-Safe Default.</li>
+          <li><strong>Open Design ≠ open source:</strong> Security must NOT depend on keeping the algorithm secret. Only the KEY must be secret (Kerckhoffs's Principle). AES is published; its security comes entirely from the key.</li>
+          <li><strong>Complete Mediation:</strong> checks every access — not cached from the first login. If a permission is revoked but the cache is not cleared, Complete Mediation is violated.</li>
+          <li><strong>Defense in Depth:</strong> the controls must be INDEPENDENT. If all controls fail together (same root cause), it's not true defense in depth.</li>
+          <li><strong>Kerckhoffs's Principle:</strong> "A cryptosystem should be secure even if everything about the system, except the key, is public knowledge." This is the basis of modern cryptography.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Work Application — PII Incident Through Fail-Safe Default Lens</span>
+        <p class="text-sm mb-2">The PII exposure incident occurred because encryption was NOT the default behavior for new services. When a new data service was deployed, it required the developer to explicitly opt IN to encryption — but in the rush of a release, this step was skipped.</p>
+        <p class="text-sm mb-2"><strong>The fix (Platform C ORM layer):</strong> AES-256-CTR encryption is now MANDATORY in the ORM layer. A developer cannot call <code>save()</code> on a PII model without it being encrypted automatically. The default state is "encrypted" — unencrypted storage requires an explicit opt-out with a security review approval and justification in Jira.</p>
+        <p class="text-sm"><strong>Principle applied:</strong> Fail-Safe Defaults — the system now defaults to the secure state. Economy of Mechanism — one ORM-level control enforces encryption everywhere, rather than each service implementing its own encryption logic.</p>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A new microservice deployed to production stored customer PII in plaintext because the team forgot to enable encryption. The security policy did not explicitly require encryption as the default configuration. Which secure design principle was violated?</p>
+          <span class="quiz-correct">A. Fail-Safe Defaults — the system should default to encrypted (secure) state, not unencrypted</span>
+          <div class="quiz-rationale">Fail-Safe Default mandates that the default configuration must be the most secure state. Requiring developers to explicitly enable encryption means an omission produces an insecure system. The fix is to make encryption the default — requiring explicit opt-out rather than opt-in.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. Platform C issues JWT tokens that are scoped per lending partner (Partner A, Partner D) so that a token issued for Partner A cannot retrieve Partner D customer data. Which design principle does this BEST exemplify?</p>
+          <span class="quiz-correct">A. Least Privilege — tokens are granted only the minimum access required for their specific lender context</span>
+          <div class="quiz-rationale">Least Privilege restricts access to the minimum needed. Per-lender scoped tokens ensure that even if a Partner A service is compromised, the attacker cannot access Partner D data — limiting blast radius. This also supports Zero Trust (assume breach — limit what any single credential can do).</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. A vendor argues that their encryption product is secure because the algorithm is proprietary and secret. A security architect rejects this argument. What principle supports the architect's position?</p>
+          <span class="quiz-correct">A. Kerckhoffs's Principle (Open Design) — a system's security must not depend on algorithm secrecy; only the key should be secret</span>
+          <div class="quiz-rationale">Security through obscurity (hiding the algorithm) is explicitly rejected by Kerckhoffs's Principle. Proprietary algorithms cannot be independently audited and often contain hidden flaws. AES is publicly known yet secure because its security rests entirely on the key, not the algorithm design.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. In Zero Trust Architecture, Platform C services mutually authenticate using certificates before any API call. Which ZTA pillar does this implement?</p>
+          <span class="quiz-correct">A. Verify Explicitly — mTLS ensures every service presents proof of identity for every connection, regardless of network location</span>
+          <div class="quiz-rationale">mTLS (mutual TLS) requires both the client service and server service to present valid certificates. This means no service is trusted simply because it is "inside" the Kubernetes cluster — each must prove its identity on every connection. This eliminates implicit trust from network position.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A web application checks user permissions at login and caches the result for the session. A user's permissions are revoked during the session, but they can still access restricted data until they log out. Which principle is violated?</p>
+          <span class="quiz-correct">A. Complete Mediation — access must be verified on every request, not cached from the initial login check</span>
+          <div class="quiz-rationale">Complete Mediation requires that access controls are enforced on EVERY access to every resource — not just at login. Caching permissions for a session means a revoked user continues to have access. The fix is to check permissions on each request (or use short-lived tokens with central revocation, like Vault leases).</div>
+        </div>
+
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="domain-3-security-architecture.html" class="nav-btn nav-prev">← D3 Overview</a>
+        <a href="d3-lesson-02-security-models.html" class="nav-btn nav-next">Lesson 02: Security Models →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

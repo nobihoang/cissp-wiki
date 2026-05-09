@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data Ownership Roles | CISSP D2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:'Inter',sans-serif}
+.callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#2563eb;color:white}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+  <div class="px-4 py-4 border-b border-slate-700">
+    <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+    <a href="domain-2-asset-security.html" class="block mt-2 font-bold text-blue-400 text-sm">D2: Asset Security</a>
+    <span class="text-slate-500 text-xs">5 Lessons · 10%</span>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+    <a href="d2-lesson-01-classification.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">01 Data Classification</a>
+    <a href="d2-lesson-02-data-roles.html" class="flex items-center px-3 py-2 rounded-lg bg-blue-700 text-white font-semibold">02 Data Ownership Roles</a>
+    <a href="d2-lesson-03-data-lifecycle.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-04-destruction-retention.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">04 Destruction &amp; Retention</a>
+    <a href="d2-lesson-05-privacy-controls.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">05 Privacy Controls</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="min-h-screen p-8" style="margin-left:260px">
+<div class="max-w-3xl">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm text-slate-500 mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> ›
+    <a href="domain-2-asset-security.html" class="hover:text-blue-600">D2: Asset Security</a> ›
+    Data Ownership Roles
+  </div>
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-xl p-6 mb-6">
+    <div class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 2 · Lesson 2 of 5</div>
+    <h1 class="text-2xl font-bold mb-1">Data Ownership Roles</h1>
+    <p class="text-blue-200 text-sm">Vai trò Sở hữu Dữ liệu</p>
+  </div>
+
+  <!-- THEORY -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Theory</h2>
+
+    <h3 class="font-semibold text-slate-700 mb-2">The 5 Data Roles</h3>
+    <table>
+      <tr><th>Role</th><th>Tiếng Việt</th><th>Responsibility</th><th>TS Example</th></tr>
+      <tr>
+        <td><strong>Data Owner</strong></td>
+        <td>Chủ sở hữu dữ liệu</td>
+        <td>Business leader; sets classification and access policy; ultimately accountable for the data</td>
+        <td>CTO / Head of Product</td>
+      </tr>
+      <tr>
+        <td><strong>Data Steward</strong></td>
+        <td>Quản lý dữ liệu</td>
+        <td>Day-to-day data quality management; enforces classification decisions made by the owner</td>
+        <td>Data / Analytics team lead</td>
+      </tr>
+      <tr>
+        <td><strong>Data Custodian</strong></td>
+        <td>Người giám hộ dữ liệu</td>
+        <td>IT / Engineering; implements technical controls; stores, backs up, and protects data per owner policy</td>
+        <td>Hoa (EM Engineering)</td>
+      </tr>
+      <tr>
+        <td><strong>Data Processor</strong></td>
+        <td>Bên xử lý dữ liệu</td>
+        <td>Third party that processes personal data on behalf of the data controller (GDPR term); must have signed DPA</td>
+        <td>eKYC Vendor, Card Processor, AML Vendor</td>
+      </tr>
+      <tr>
+        <td><strong>Data User</strong></td>
+        <td>Người dùng dữ liệu</td>
+        <td>Accesses data in the course of their job; must follow handling rules set by the owner</td>
+        <td>Customer service operations team</td>
+      </tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Critical Distinction: Data Owner vs Data Custodian</h3>
+    <p class="text-slate-600 text-sm mb-3">This is the <strong>#1 most-tested distinction in Domain 2</strong>. The two roles are fundamentally different:</p>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+        <div class="font-bold text-amber-800 mb-1">Data Owner — DECIDES</div>
+        <ul class="text-sm text-amber-900 space-y-1 list-disc list-inside">
+          <li>What data exists and why</li>
+          <li>Classification level</li>
+          <li>Who can access and for what purpose</li>
+          <li>Retention policy</li>
+          <li>Always a <strong>business person</strong> (not IT)</li>
+        </ul>
+      </div>
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+        <div class="font-bold text-blue-800 mb-1">Data Custodian — IMPLEMENTS</div>
+        <ul class="text-sm text-blue-900 space-y-1 list-disc list-inside">
+          <li>Encryption and key management</li>
+          <li>Backups and recovery</li>
+          <li>Access control enforcement</li>
+          <li>Audit logging</li>
+          <li>Always an <strong>IT/Engineering person</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Data Processor (GDPR / DPA Framework)</h3>
+    <p class="text-slate-600 text-sm mb-2">Under GDPR and Philippines DPA 2012, a <strong>Data Processor</strong> is a third party that processes personal data on behalf of the <strong>Data Controller</strong> (the organization that collects the data and determines the purpose).</p>
+    <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside">
+      <li>Must have a <strong>Data Processing Agreement (DPA)</strong> signed before any processing begins</li>
+      <li>Cannot use the data for their own purposes — only the controller's stated purpose</li>
+      <li>Must delete or return data when instructed by the controller</li>
+      <li>Must implement appropriate security controls</li>
+      <li>Must notify the controller of any data breach promptly</li>
+    </ul>
+    <div class="bg-slate-50 rounded p-3 mt-3 text-sm text-slate-700">
+      <strong>FinTech Company X as Data Controller:</strong> FinTech Company X is the Data Controller for all customer data collected via Platform C/Platform B/Partner C. eKYC Vendor (biometrics), AML Vendor (AML), Card Processor (card processing), and AWS/GCP (cloud infrastructure) are Data Processors who must each have a signed DPA covering obligations under Decree 13/2023 (VN) and DPA 2012 (PH).
+    </div>
+  </div>
+
+  <!-- KEY TERMS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Owner</span> — business leader accountable for data; sets classification and access policy</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Custodian</span> — IT/Engineering; implements technical controls mandated by the owner</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Steward</span> — manages data quality and enforces classification day-to-day</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Processor</span> — third party that processes personal data on behalf of the controller</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data User</span> — employee or system that accesses data to perform authorized job functions</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Controller</span> — GDPR term for the organization that collects data and determines its purpose</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Processing Agreement (DPA)</span> — legal contract governing how a processor may handle personal data on behalf of a controller</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Accountability</span> — the Data Owner carries ultimate accountability; cannot delegate accountability, only responsibility</div>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Exam Tips</h2>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 1 — Data Owner is NEVER IT</span>
+      Data Owner is always a business executive (CTO, VP Product, CFO). If an exam question says "the IT department is the data owner," that is wrong. IT implements; business owns. This is the most common trick in Domain 2 exam questions.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 2 — Custodian Implements, Owner Decides</span>
+      "Who classifies the data?" → Data Owner. "Who implements encryption?" → Data Custodian. Memorize this split. Questions will try to swap them.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 3 — Third-Party Vendors = Data Processors</span>
+      Any third party that handles your customer data (eKYC Vendor, Card Processor, AML Vendor, cloud providers) is a Data Processor. They MUST have a signed DPA. Without a DPA, you're in violation of GDPR / DPA 2012.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 4 — Accountability Cannot Be Delegated</span>
+      The Data Owner is ultimately accountable. They can delegate responsibility to the custodian, but if a breach occurs, the owner (and their organization) is accountable — not the IT team. This has legal and regulatory consequences.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 5 — Data Controller vs Data Processor</span>
+      Controller = determines the purpose and means of processing (your organization). Processor = processes on behalf of the controller (your vendor). GDPR and DPA 2012 hold both accountable, but with different obligations.
+    </div>
+  </div>
+
+  <!-- WORK APPLICATION -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Work Application — FinTech Company X</h2>
+    <div class="callout callout-action">
+      <span class="ct">Action Item</span>
+      For Platform C multi-tenant platform: Data Owner = CTO (accountable for all classification decisions); Data Custodian = Hoa (implements AES-256-CTR, RBAC, Vault, audit trail); Data Processors = eKYC Vendor (biometrics), AML Vendor (AML), Card Processor (card data), AWS/GCP (cloud storage). Verify DPA signed with each processor covering Decree 13/2023 (VN) and DPA 2012 (PH) obligations.
+    </div>
+    <table>
+      <tr><th>Entity</th><th>Role</th><th>Data Handled</th><th>Obligation</th></tr>
+      <tr><td>CTO</td><td><strong>Data Owner</strong></td><td>All customer data in Platform C/Platform B/Partner C</td><td>Sets classification, approves access policy</td></tr>
+      <tr><td>Hoa (Engineering EM)</td><td><strong>Data Custodian</strong></td><td>All data in Platform C platform</td><td>Implements AES-256-CTR, RBAC, Vault, audit logs</td></tr>
+      <tr><td>Data / Analytics Lead</td><td><strong>Data Steward</strong></td><td>Reporting &amp; analytics data</td><td>Enforces data quality, classification labels</td></tr>
+      <tr><td>eKYC Vendor</td><td><strong>Data Processor</strong></td><td>Biometric templates (facial recognition)</td><td>Signed DPA; cannot use biometrics for own purposes; must delete on instruction</td></tr>
+      <tr><td>AML Vendor</td><td><strong>Data Processor</strong></td><td>AML &amp; sanctions screening data</td><td>Signed DPA; data residency compliance</td></tr>
+      <tr><td>Card Processor</td><td><strong>Data Processor</strong></td><td>PAN (card data) — stores PAN, TS holds token only</td><td>Signed DPA; PCI-DSS certified</td></tr>
+      <tr><td>Customer Service Ops</td><td><strong>Data User</strong></td><td>Customer loan &amp; account info</td><td>Must follow access policy; need-to-know only</td></tr>
+    </table>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Practice Questions</h2>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q1. An auditor asks: "Who is responsible for classifying customer PII in Platform C?" The correct answer is:</p>
+      <p class="text-sm text-slate-600 mb-2">A) The Data Custodian (Engineering EM) &nbsp; B) The Data Owner (CTO) &nbsp; C) The Data Steward &nbsp; D) The DBA who manages the database</p>
+      <span class="quiz-correct">✓ B) The Data Owner (CTO)</span>
+      <div class="quiz-rationale">Classification is a business decision, not a technical one. The Data Owner — a business executive who understands the business value and risk of the data — is responsible for setting the classification level. The custodian then implements the technical controls that classification requires.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q2. Hoa's engineering team implements AES-256-CTR encryption for all PII stored in PostgreSQL. Which data role does this activity represent?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Data Owner &nbsp; B) Data Steward &nbsp; C) Data Custodian &nbsp; D) Data Processor</p>
+      <span class="quiz-correct">✓ C) Data Custodian</span>
+      <div class="quiz-rationale">Implementing technical controls (encryption, access control, backups, audit logging) is the responsibility of the Data Custodian. The custodian implements the controls that the Data Owner has mandated through policy. Hoa's engineering team is the custodian — they protect and store data per the CTO's policy direction.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q3. eKYC Vendor processes biometric facial recognition data on behalf of FinTech Company X. Which data role does eKYC Vendor hold?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Data Owner &nbsp; B) Data Controller &nbsp; C) Data Processor &nbsp; D) Data Custodian</p>
+      <span class="quiz-correct">✓ C) Data Processor</span>
+      <div class="quiz-rationale">eKYC Vendor processes personal data (biometrics) on behalf of FinTech Company X (the Data Controller). Under GDPR and Philippines DPA 2012 frameworks, this makes eKYC Vendor a Data Processor. This relationship must be governed by a signed Data Processing Agreement that restricts eKYC Vendor from using the biometric data for any purpose other than providing facial recognition services to FinTech Company X.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q4. What legal document must be in place between FinTech Company X and eKYC Vendor before eKYC Vendor can begin processing biometric data?</p>
+      <p class="text-sm text-slate-600 mb-2">A) NDA (Non-Disclosure Agreement) &nbsp; B) SLA (Service Level Agreement) &nbsp; C) DPA (Data Processing Agreement) &nbsp; D) MSA (Master Service Agreement)</p>
+      <span class="quiz-correct">✓ C) DPA (Data Processing Agreement)</span>
+      <div class="quiz-rationale">A Data Processing Agreement (DPA) is the legally required instrument under GDPR and DPA 2012 that governs how a processor may handle personal data on behalf of a controller. It must specify: the purpose of processing, data types, security requirements, deletion obligations, breach notification timelines, and data residency requirements. An NDA alone is insufficient; the DPA addresses data protection obligations specifically.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q5. The CTO declares: "All customer PII collected via Platform C must be classified as Restricted." Which data role is the CTO performing?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Data Custodian &nbsp; B) Data Steward &nbsp; C) Data Owner &nbsp; D) Data Processor</p>
+      <span class="quiz-correct">✓ C) Data Owner</span>
+      <div class="quiz-rationale">Setting the classification level is the defining responsibility of the Data Owner. The CTO, as the business leader accountable for the data, decides that PII warrants Restricted classification. The Data Custodian (engineering) then implements the technical controls (AES-256-CTR, RBAC, audit logging) that Restricted classification requires. The Data Steward enforces these decisions day-to-day.</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="lesson-nav">
+    <a href="d2-lesson-01-classification.html" class="nav-btn nav-prev">← 01 Data Classification</a>
+    <a href="d2-lesson-03-data-lifecycle.html" class="nav-btn nav-next">03 Data Lifecycle &amp; States →</a>
+  </div>
+
+</div>
+</main>
+</body></html>

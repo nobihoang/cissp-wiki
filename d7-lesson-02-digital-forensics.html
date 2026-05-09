@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D7 L2: Digital Forensics &amp; Investigations | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+    .volatility-row{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:.4rem;margin-bottom:.35rem}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D7: Security Operations</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 6 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">06 Physical &amp; Environmental</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <a href="domain-7-security-operations.html" class="hover:text-orange-600">Domain 7</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 2: Digital Forensics</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 · Lesson 2 of 6</p>
+        <h1 class="text-2xl font-extrabold mb-1">Digital Forensics &amp; Investigations</h1>
+        <p class="text-orange-200 font-medium">Pháp y Kỹ thuật số &amp; Điều tra</p>
+      </div>
+
+      <!-- Order of volatility -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Order of Volatility — Collect Most Volatile FIRST</h2>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+          <p class="text-sm font-bold text-red-700">Critical Rule: RAM is lost when the system powers off</p>
+          <p class="text-xs text-red-600 mt-1">Never collect disk first. Start with what disappears — CPU registers, RAM, network state — then move to persistent storage.</p>
+        </div>
+        <div>
+          <div class="volatility-row" style="background:#fef2f2;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <div><p class="text-sm font-bold text-slate-700">CPU Registers &amp; Cache</p><p class="text-xs text-slate-500">Lost immediately on power off — most volatile of all</p></div>
+          </div>
+          <div class="volatility-row" style="background:#fff7ed;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-orange-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <div><p class="text-sm font-bold text-slate-700">RAM / Main Memory</p><p class="text-xs text-slate-500">Running processes, network connections, decryption keys in memory, user sessions</p></div>
+          </div>
+          <div class="volatility-row" style="background:#fffbeb;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <div><p class="text-sm font-bold text-slate-700">Virtual Memory / Swap File</p><p class="text-xs text-slate-500">RAM overflow paged to disk — may contain sensitive data</p></div>
+          </div>
+          <div class="volatility-row" style="background:#fefce8;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-yellow-500 text-white text-xs font-bold flex items-center justify-center">4</span>
+            <div><p class="text-sm font-bold text-slate-700">Network State</p><p class="text-xs text-slate-500">ARP cache, routing table, open connections, active sessions</p></div>
+          </div>
+          <div class="volatility-row" style="background:#f0fdf4;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+            <div><p class="text-sm font-bold text-slate-700">Running Processes &amp; System State</p><p class="text-xs text-slate-500">Process list, open file handles, loaded kernel modules</p></div>
+          </div>
+          <div class="volatility-row" style="background:#eff6ff;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+            <div><p class="text-sm font-bold text-slate-700">Disk / SSD Storage</p><p class="text-xs text-slate-500">Survives power off — file system, logs, application data, artifacts</p></div>
+          </div>
+          <div class="volatility-row" style="background:#f5f3ff;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">7</span>
+            <div><p class="text-sm font-bold text-slate-700">Removable Media</p><p class="text-xs text-slate-500">USB drives, backup tapes</p></div>
+          </div>
+          <div class="volatility-row" style="background:#f8fafc;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-slate-600 text-white text-xs font-bold flex items-center justify-center">8</span>
+            <div><p class="text-sm font-bold text-slate-700">Remote Logs &amp; Monitoring Data</p><p class="text-xs text-slate-500">Datadog, GCP Audit Logs, CloudTrail — least volatile, stored externally</p></div>
+          </div>
+          <div class="volatility-row" style="background:#f8fafc;">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-slate-400 text-white text-xs font-bold flex items-center justify-center">9</span>
+            <div><p class="text-sm font-bold text-slate-700">Physical Configuration &amp; Network Topology</p><p class="text-xs text-slate-500">Static documentation — architecture diagrams, hardware inventory</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forensic principles -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Forensic Principles &amp; Process</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="font-bold text-red-700 text-sm mb-2">Never Touch the Original</p>
+            <p class="text-xs text-slate-600">Always create a forensic copy (image) first. Analyze the copy. Any modification to original evidence — even opening a file — changes metadata timestamps and may make it inadmissible.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="font-bold text-blue-700 text-sm mb-2">Write Blockers</p>
+            <p class="text-xs text-slate-600">Hardware device placed between storage media and investigation machine. Allows reading but prevents any writes — ensures the original is not modified during imaging. Required for court-admissible evidence.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="font-bold text-green-700 text-sm mb-2">Forensic Imaging</p>
+            <p class="text-xs text-slate-600">Bit-for-bit copy of all data including deleted files and unallocated space. Tools: <code class="bg-white px-1 rounded">dd</code>, FTK Imager, EnCase. Every bit is copied — not just visible files.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="font-bold text-amber-700 text-sm mb-2">Hash Verification</p>
+            <p class="text-xs text-slate-600">Calculate MD5/SHA-256 of original BEFORE imaging, then hash the copy. Both hashes must match exactly. Proves the copy is identical to the original and has not been tampered with.</p>
+          </div>
+        </div>
+        <div class="mt-4 bg-slate-800 text-slate-100 rounded-lg p-4">
+          <p class="text-sm font-bold text-orange-300 mb-2">Chain of Custody</p>
+          <p class="text-sm">Document every person who handled the evidence: who, when, why, and what they did. A complete, unbroken chain of custody is required for evidence to be admissible in court.</p>
+          <p class="text-sm mt-2 text-red-300 font-semibold">Broken chain = evidence potentially inadmissible. The case may fail because of this single failure, regardless of technical findings.</p>
+        </div>
+      </div>
+
+      <!-- Investigation types -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Investigation Types &amp; Standards of Proof</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Standard of Proof</th>
+                <th>Who Investigates</th>
+                <th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Administrative</strong></td>
+                <td>Preponderance of evidence (51%+ likely)</td>
+                <td>HR / Security team</td>
+                <td>Discipline, termination</td>
+              </tr>
+              <tr>
+                <td><strong>Criminal</strong></td>
+                <td>Beyond reasonable doubt (~99%)</td>
+                <td>Law enforcement (Police, FBI)</td>
+                <td>Prosecution, imprisonment</td>
+              </tr>
+              <tr>
+                <td><strong>Civil</strong></td>
+                <td>Preponderance of evidence (51%+ likely)</td>
+                <td>Attorneys / Court</td>
+                <td>Lawsuit, monetary damages</td>
+              </tr>
+              <tr>
+                <td><strong>Regulatory</strong></td>
+                <td>Varies by regulator</td>
+                <td>Government agency (BSP, SBV, NPC)</td>
+                <td>Fines, license sanctions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-amber-700">E-discovery &amp; Legal Hold</p>
+          <p class="text-xs text-amber-700 mt-1"><strong>E-discovery:</strong> Legal process of identifying, preserving, and collecting electronic evidence for litigation. <strong>Legal hold:</strong> Directive to preserve all potentially relevant data — must be applied BEFORE e-discovery begins. Destroying data after a legal hold is issued = spoliation (serious legal offense).</p>
+        </div>
+      </div>
+
+      <!-- Anti-forensics + Cloud -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Anti-Forensics &amp; Cloud Forensics Challenges</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <p class="text-sm font-bold text-red-700 mb-2">Anti-Forensics Techniques</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li><strong>Log deletion:</strong> removing evidence of activity from system logs</li>
+              <li><strong>Timestomping:</strong> modifying file timestamps to confuse timeline analysis</li>
+              <li><strong>Steganography:</strong> hiding data inside innocent-looking files (images)</li>
+              <li><strong>Encryption:</strong> making data unreadable without the key</li>
+              <li><strong>Secure deletion:</strong> overwriting data so recovery tools can't recover it</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-blue-700 mb-2">Cloud Forensics Challenges</p>
+            <ul class="text-xs text-slate-600 space-y-1">
+              <li>Shared infrastructure — you don't own the hardware</li>
+              <li>Multi-tenancy — physical media shared with other customers</li>
+              <li>Data spread across multiple geographic regions</li>
+              <li>Limited physical access — can't image a cloud server directly</li>
+              <li><strong>Solution:</strong> GCP Audit Logs, AWS CloudTrail + contractual forensic access rights in cloud SLA</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="text-sm font-bold text-slate-700 mb-2">Key Terms</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Order of Volatility</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Write Blocker</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Forensic Image</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Hash Verification</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Chain of Custody</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">E-discovery</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Legal Hold</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Spoliation</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Anti-Forensics</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Timestomping</span>
+        </div>
+      </div>
+
+      <!-- Exam tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>Collect evidence in ORDER OF VOLATILITY — RAM before disk. RAM is lost when the system powers off.</li>
+          <li>Chain of custody broken = evidence potentially inadmissible in court. Document every hand-off.</li>
+          <li>NEVER analyze the original evidence — always create a forensic copy and work from that.</li>
+          <li>Hash before AND after imaging — both hashes must match. This proves no tampering during the copy process.</li>
+          <li>Legal hold must be in place BEFORE any deletion or modification of potentially relevant data. Violating a legal hold = spoliation.</li>
+          <li>Timestomping = modifying file timestamps to hide when files were created/modified — a key anti-forensics technique.</li>
+        </ol>
+      </div>
+
+      <!-- Work application -->
+      <div class="callout-action">
+        <span class="ct">Work Application — Platform C Forensics for PII Incident</span>
+        <div class="text-sm space-y-2">
+          <p><strong>If law enforcement involved:</strong> Follow chain of custody for all logs, Datadog exports, and ArgoCD deployment records. Every piece of evidence needs documentation of who handled it, when, and what they did.</p>
+          <p><strong>Evidence to preserve (in order of volatility):</strong></p>
+          <ul class="list-disc list-inside ml-4 space-y-1 text-sm">
+            <li>Kubernetes pod logs from time of incident (container stdout — volatile if pods restarted)</li>
+            <li>PostgreSQL WAL (Write-Ahead Log) from affected tables — shows all data changes</li>
+            <li>Vault audit logs — who accessed which secrets, when, from where</li>
+            <li>ArgoCD deployment history — what was deployed and when (immutable Git history)</li>
+            <li>GCP Audit Logs — available for 400 days — configure export to BigQuery for long-term retention</li>
+          </ul>
+          <p><strong>Cloud forensics note:</strong> Container stdout logs in RAM may be lost if pods were restarted during containment. This is why runbooks should specify: <em>collect logs BEFORE stopping pods</em>.</p>
+          <p><strong>Legal hold trigger:</strong> If regulators (NPC Philippines, SBV Vietnam) request records, issue an immediate legal hold on all Platform C data from the incident window. Do NOT rotate logs or archive according to normal retention policy until the hold is lifted.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. You arrive at a running server involved in a potential breach. Why should you collect RAM before disk?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">RAM is volatile — its contents are completely lost when the system powers off or restarts. Disk storage persists. By collecting RAM first, you capture running processes, active network connections, decryption keys in memory, and user session data that would otherwise be permanently destroyed.</span>
+            <div class="quiz-rationale">Order of volatility is about collecting what you'll lose first. RAM may contain the malware process, a decryption key that unlocks evidence, or an attacker's active session. If you power down the machine to image the disk "safely," you permanently lose all RAM evidence. The correct approach: image RAM first (live acquisition), then power off for disk imaging with a write blocker.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. During a forensic investigation, the chain of custody is broken. What is the consequence?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">The evidence may be ruled inadmissible in court. A broken chain of custody means there is no documented proof that the evidence wasn't tampered with between collection and courtroom presentation. Defense attorneys will argue the evidence could have been modified.</span>
+            <div class="quiz-rationale">Chain of custody is a legal requirement for evidence admissibility. Every person who touches the evidence must be documented: who, when, why, and what they did. Even one undocumented transfer breaks the chain. This is why forensic investigators use evidence bags, tamper-evident seals, and detailed logs. For FinTech Company X, any evidence intended for regulatory proceedings (BSP, NPC) must follow chain of custody from the moment of collection.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. What is a write blocker and why is it required during evidence collection?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">A write blocker is a hardware device placed between storage media and the investigation system that allows reading data but prevents any writes. It ensures the original evidence is not modified during imaging — even by the operating system writing timestamps or metadata.</span>
+            <div class="quiz-rationale">When you connect a storage device to a computer, the OS may write to it automatically (updating last-access timestamps, creating hidden files). Without a write blocker, you inadvertently modify the evidence you're trying to preserve. Even if the modification is minor, it can compromise the integrity of the forensic image and break chain of custody. Hardware write blockers are preferred over software write blockers for court-admissible evidence.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. After imaging a disk, the hash of the original is SHA-256: abc123. The hash of the forensic copy is SHA-256: abc123. What does matching hashes prove?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Matching hashes prove that the forensic copy is a bit-for-bit identical replica of the original — not a single bit has been changed. This demonstrates the integrity of the copy and confirms the imaging process introduced no modifications.</span>
+            <div class="quiz-rationale">SHA-256 is cryptographically collision-resistant — it is computationally infeasible for two different pieces of data to produce the same hash. If both hashes match, the copy is provably identical to the original. This is calculated BEFORE imaging (hash of original) and AFTER imaging (hash of copy). Any single bit difference would produce a completely different hash — making tampering immediately detectable. This is what allows forensic copies to be used in court instead of originals.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. An attacker modifies the created/modified timestamps on malware files to match innocent system files. What is this technique called?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Timestomping. It is an anti-forensics technique used to confuse timeline analysis by making malicious files appear to have been created or modified at an innocent time (e.g., months before the attack began).</span>
+            <div class="quiz-rationale">Forensic timeline analysis relies on file system timestamps (MACE: Modified, Accessed, Created, Entry) to reconstruct attacker activity. Timestomping corrupts this analysis — a malware file created during the attack might appear to have been created years earlier. Forensic examiners counter this with multiple timestamp sources: the $MFT (NTFS Master File Table), Windows event logs, and external log sources like Datadog or GCP Audit Logs which cannot be modified by the attacker.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d7-lesson-01-incident-response.html" class="nav-btn nav-prev">← Lesson 1: Incident Response</a>
+        <a href="d7-lesson-03-monitoring-siem.html" class="nav-btn nav-next">Lesson 3: Monitoring &amp; SIEM →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

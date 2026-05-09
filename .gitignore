@@ -1,0 +1,19 @@
+# Exclude private company reference file
+work-context.md
+
+# Exclude the anonymization script (not needed in public repo)
+anonymize.py
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V7
+.Trashes
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/

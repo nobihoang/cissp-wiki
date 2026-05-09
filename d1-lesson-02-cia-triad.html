@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>CIA Triad &amp; Security Concepts | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        CIA Triad &amp; Security Concepts
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 2 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">CIA Triad &amp; Security Concepts</h1>
+        <p class="text-indigo-200 text-sm">Tam giác CIA &amp; Khái niệm Bảo mật</p>
+      </div>
+
+      <!-- CIA Triad -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">The CIA Triad</h2>
+        <p class="text-slate-600 text-sm mb-4">The CIA Triad is the foundational model of information security. All security controls, policies, and decisions map back to one or more of these three properties.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <div class="p-4 rounded-lg text-center" style="background:#eef2ff;border:1px solid #c7d2fe">
+            <div class="text-2xl font-black text-indigo-700 mb-1">C</div>
+            <div class="font-bold text-indigo-900 text-sm mb-1">Confidentiality</div>
+            <div class="text-indigo-600 text-xs">Bảo mật</div>
+            <div class="text-indigo-700 text-xs mt-2">Prevent unauthorized disclosure</div>
+          </div>
+          <div class="p-4 rounded-lg text-center" style="background:#f0fdf4;border:1px solid #bbf7d0">
+            <div class="text-2xl font-black text-green-700 mb-1">I</div>
+            <div class="font-bold text-green-900 text-sm mb-1">Integrity</div>
+            <div class="text-green-600 text-xs">Toàn vẹn</div>
+            <div class="text-green-700 text-xs mt-2">Ensure data accuracy &amp; completeness</div>
+          </div>
+          <div class="p-4 rounded-lg text-center" style="background:#fffbeb;border:1px solid #fde68a">
+            <div class="text-2xl font-black text-yellow-700 mb-1">A</div>
+            <div class="font-bold text-yellow-900 text-sm mb-1">Availability</div>
+            <div class="text-yellow-600 text-xs">Sẵn sàng</div>
+            <div class="text-yellow-700 text-xs mt-2">Systems accessible when needed</div>
+          </div>
+        </div>
+
+        <table>
+          <thead><tr><th>Property</th><th>Threat Example</th><th>Controls</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Confidentiality</strong></td>
+              <td>Unauthorized user reads loan applicant PII</td>
+              <td>AES-256-CTR encryption, access control, data classification, mTLS</td>
+            </tr>
+            <tr>
+              <td><strong>Integrity</strong></td>
+              <td>Attacker modifies loan amount in transit</td>
+              <td>Hashing (SHA-256), digital signatures, checksums, input validation, HMAC</td>
+            </tr>
+            <tr>
+              <td><strong>Availability</strong></td>
+              <td>DDoS attack takes down KYC service</td>
+              <td>Redundancy, load balancing, backups, DDoS protection, multi-AZ deployment</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-4 p-3 rounded-lg text-sm" style="background:#fef9c3;border:1px solid #fde047">
+          <strong>CIA Trade-off:</strong> More security controls often reduce availability (e.g., adding MFA adds friction and latency). Security decisions must balance all three properties based on business context.
+        </div>
+      </div>
+
+      <!-- Beyond CIA -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Beyond CIA — Additional Security Properties</h2>
+
+        <table>
+          <thead><tr><th>Property</th><th>Tiếng Việt</th><th>Definition</th><th>Mechanism</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Authenticity</strong></td>
+              <td>Tính xác thực</td>
+              <td>Data is genuine and from the claimed source</td>
+              <td>Digital signatures, certificates</td>
+            </tr>
+            <tr>
+              <td><strong>Non-repudiation</strong></td>
+              <td>Không thể phủ nhận</td>
+              <td>Cannot deny having performed an action</td>
+              <td>Asymmetric digital signatures + audit logs</td>
+            </tr>
+            <tr>
+              <td><strong>Accountability</strong></td>
+              <td>Trách nhiệm giải trình</td>
+              <td>Actions can be traced to a specific individual</td>
+              <td>Audit trail, logging, identity management</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-bold text-slate-800 mt-4 mb-2">AAA Framework</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 text-sm">Authentication</div>
+            <div class="text-slate-500 text-xs">Xác thực danh tính</div>
+            <div class="text-slate-600 text-xs mt-1">"Who are you?" — password, biometric, MFA</div>
+          </div>
+          <div class="p-3 rounded-lg" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 text-sm">Authorization</div>
+            <div class="text-slate-500 text-xs">Phân quyền</div>
+            <div class="text-slate-600 text-xs mt-1">"What can you do?" — RBAC, ACL, policies</div>
+          </div>
+          <div class="p-3 rounded-lg" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 text-sm">Accountability</div>
+            <div class="text-slate-500 text-xs">Trách nhiệm</div>
+            <div class="text-slate-600 text-xs mt-1">"What did you do?" — logs, audit trail</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Core Idea</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Confidentiality</strong></td><td>Bảo mật / Tính riêng tư</td><td>Only authorized users can access information</td></tr>
+            <tr><td><strong>Integrity</strong></td><td>Toàn vẹn dữ liệu</td><td>Data has not been altered in an unauthorized way</td></tr>
+            <tr><td><strong>Availability</strong></td><td>Tính sẵn sàng</td><td>Authorized users can access systems when needed</td></tr>
+            <tr><td><strong>Non-repudiation</strong></td><td>Không thể phủ nhận</td><td>Proof of action that cannot be denied — requires asymmetric crypto</td></tr>
+            <tr><td><strong>Authenticity</strong></td><td>Tính xác thực</td><td>Verified that data or identity is genuine, not forged</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. Availability for financial systems:</strong> For banks and fintech, availability is often the most critical CIA property. A 99.9% SLA means at most 8.7 hours of downtime per year — exam questions about banking systems usually prioritize availability.</li>
+          <li><strong>2. Non-repudiation requires ASYMMETRIC crypto:</strong> Symmetric keys are shared — either party could have generated the signature, so it cannot prove who acted. Only a private key (held by one party) can produce non-repudiable signatures. This is a common exam trap.</li>
+          <li><strong>3. CIA is a triad, not a hierarchy:</strong> All three matter equally. The exam asks "which is MOST important in this context" — read the scenario carefully (confidentiality for medical data, availability for emergency services, integrity for financial transactions).</li>
+          <li><strong>4. Encryption protects Confidentiality primarily</strong> — not integrity (use hashing) and not availability (use redundancy).</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — FinTech Company X</span>
+        <p class="text-sm mb-2"><strong>Mapping CIA to Platform C platform:</strong></p>
+        <ul class="text-sm space-y-2">
+          <li><strong>Confidentiality:</strong> AES-256-CTR encryption for all PII at rest (loan applications, ID documents, biometric references); mTLS for all service-to-service communication; Vault for secrets management — no plaintext credentials in code.</li>
+          <li><strong>Integrity:</strong> HMAC-SHA256 on Partner D B2B API requests to detect tampering; parameterized SQL queries to prevent injection; eSign Vendor eSign ensures document integrity with legally binding signatures for Partner A loan contracts.</li>
+          <li><strong>Availability:</strong> 99.9% SLA commitment with Bank A means &lt;8.7hr downtime/year; Kafka async processing ensures loan disbursement events survive temporary outages; GCP multi-AZ deployment for Partner A VN (live production).</li>
+          <li><strong>Non-repudiation:</strong> JWT RSA signing (RS256) means only the server's private key could have issued a token — the customer cannot claim they never authenticated. eSign Vendor creates non-repudiable loan agreements.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A PostgreSQL database hosting Platform C loan records goes completely offline due to a hardware failure. No data was accessed or modified. Which CIA property was violated?</p>
+          <span class="quiz-correct">A) Availability — authorized users cannot access the system when needed</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> No unauthorized disclosure (Confidentiality intact) and no data modification (Integrity intact). Only the ability to access the system was compromised, which is an Availability violation. This is a classic exam scenario that tests whether you can distinguish the three properties.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A Partner A loan agreement is signed via eSign Vendor using digital signatures. Which two security properties does this primarily provide?</p>
+          <span class="quiz-correct">A) Integrity (document has not been altered) and Non-repudiation (signer cannot deny signing)</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> A digital signature uses the signer's private key, creating a cryptographic binding between the signer and the document. This ensures the document hasn't changed (Integrity) and proves who signed it in a way that cannot be denied (Non-repudiation). Note: Non-repudiation requires asymmetric cryptography — the private key is unique to the signer.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. AES-256-CTR is used to protect customer PII stored in the Platform A database. Which CIA property does this primarily protect?</p>
+          <span class="quiz-correct">A) Confidentiality — encryption prevents unauthorized parties from reading the data</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Encryption transforms readable data into ciphertext, preventing unauthorized disclosure — which is the definition of Confidentiality. AES-256-CTR does not verify that the data is unmodified (Integrity requires hashing/HMAC) and does not ensure the system is online (Availability requires redundancy).</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. A system requires non-repudiation for loan disbursement authorization. Which type of cryptography is required?</p>
+          <span class="quiz-correct">A) Asymmetric cryptography — only the private key holder can generate the signature, proving identity</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Symmetric keys are shared between parties, meaning either party could have created the message — you cannot prove which one acted. Non-repudiation requires a private key known only to one party (asymmetric crypto). The public key allows anyone to verify the signature, but only the private key holder could have created it.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. Adding mandatory MFA for all Platform C users improves security but increases login time by 15 seconds. Which CIA trade-off does this represent?</p>
+          <span class="quiz-correct">A) Confidentiality improved at the cost of some Availability (user friction/accessibility)</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> MFA prevents unauthorized access by verifying identity more strongly — this is a Confidentiality control. However, requiring an extra step reduces ease of access, which is an Availability consideration (systems should be accessible when needed, without excessive friction). Security is always a balance between the three CIA properties.</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="d1-lesson-01-ethics.html" class="nav-btn nav-prev">← 01 ISC2 Ethics</a>
+        <a href="d1-lesson-03-governance.html" class="nav-btn nav-next">03 Governance &amp; Policy →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Threat Modeling &amp; Threat Intelligence | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        Threat Modeling &amp; Threat Intelligence
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 9 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">Threat Modeling &amp; Threat Intelligence</h1>
+        <p class="text-indigo-200 text-sm">Mô hình Mối đe dọa &amp; Tình báo Bảo mật</p>
+      </div>
+
+      <!-- Threat Modeling -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">What is Threat Modeling?</h2>
+        <p class="text-slate-600 text-sm mb-4">Threat modeling is the process of systematically identifying potential threats to a system and designing countermeasures — ideally done <strong>before</strong> building the system, not after. It answers: "What could go wrong? Who would attack? How?"</p>
+
+        <h3 class="font-bold text-slate-800 mb-3">STRIDE Framework (Microsoft)</h3>
+        <p class="text-slate-500 text-xs mb-3">STRIDE is an asset/system-centric framework that categorizes threats into 6 types. Each letter represents a threat category.</p>
+
+        <table>
+          <thead><tr><th>Letter</th><th>Threat</th><th>Tiếng Việt</th><th>Violates</th><th>Platform C Example</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-indigo-700">S</td>
+              <td><strong>Spoofing</strong></td>
+              <td>Giả mạo danh tính</td>
+              <td>Authenticity</td>
+              <td>Fake Partner D API call without valid HMAC signature — attacker impersonates Partner D</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-green-700">T</td>
+              <td><strong>Tampering</strong></td>
+              <td>Giả mạo dữ liệu</td>
+              <td>Integrity</td>
+              <td>Attacker modifies loan disbursement amount in transit between Platform C and Bank A H2H</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-yellow-700">R</td>
+              <td><strong>Repudiation</strong></td>
+              <td>Phủ nhận hành động</td>
+              <td>Non-repudiation</td>
+              <td>Customer denies signing Partner A loan contract — mitigated by eSign Vendor eSign audit trail</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-red-700">I</td>
+              <td><strong>Information Disclosure</strong></td>
+              <td>Tiết lộ thông tin</td>
+              <td>Confidentiality</td>
+              <td>PII (NRIC, income data) exposed via misconfigured API endpoint without auth</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-orange-700">D</td>
+              <td><strong>Denial of Service</strong></td>
+              <td>Từ chối dịch vụ</td>
+              <td>Availability</td>
+              <td>Flood of fake KYC initiation requests exhausts eKYC Vendor API quota, blocking real users</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-purple-700">E</td>
+              <td><strong>Elevation of Privilege</strong></td>
+              <td>Leo thang đặc quyền</td>
+              <td>Authorization</td>
+              <td>Bypass credit check stage in Temporal workflow — client sends "approved" status without server validation</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">DREAD — Risk Rating Framework</h3>
+<p class="text-slate-700 mb-3">DREAD is a risk <strong>scoring</strong> framework (not threat categorization like STRIDE). Used to RATE the severity of identified threats. Each category scored 1-10; total = priority score.</p>
+<table>
+  <thead><tr><th>Letter</th><th>Category</th><th>Tiếng Việt</th><th>Question to Ask</th><th>Score Guide</th></tr></thead>
+  <tbody>
+    <tr><td><strong>D</strong></td><td>Damage Potential</td><td>Mức độ thiệt hại</td><td>How severe if exploited?</td><td>1=minimal, 10=full system compromise</td></tr>
+    <tr><td><strong>R</strong></td><td>Reproducibility</td><td>Khả năng tái tạo</td><td>How easy to reproduce the attack?</td><td>1=very hard, 10=always works</td></tr>
+    <tr><td><strong>E</strong></td><td>Exploitability</td><td>Khả năng khai thác</td><td>How much skill needed?</td><td>1=expert only, 10=automated tool available</td></tr>
+    <tr><td><strong>A</strong></td><td>Affected Users</td><td>Số người dùng bị ảnh hưởng</td><td>How many users impacted?</td><td>1=single user, 10=all users</td></tr>
+    <tr><td><strong>D</strong></td><td>Discoverability</td><td>Khả năng phát hiện bởi kẻ tấn công</td><td>How easy to find the vulnerability?</td><td>1=very hard, 10=publicly known</td></tr>
+  </tbody>
+</table>
+<p class="text-slate-600 text-sm mt-3">DREAD vs STRIDE: <strong>STRIDE = categorizes threat types</strong> (what kind of attack?); <strong>DREAD = rates risk severity</strong> (how bad is this threat?). Use both together: STRIDE to identify, DREAD to prioritize.</p>
+<div class="bg-slate-50 border border-slate-200 rounded-lg p-4 mt-3">
+  <p class="text-sm font-semibold text-slate-700 mb-2">Example: OTP brute-force on Platform C login endpoint</p>
+  <p class="text-sm text-slate-600">D=8 (account takeover), R=9 (automated tool), E=7 (scripting skill), A=10 (all users), D=10 (publicly known endpoint) → DREAD score = 44/50 → HIGH priority to fix</p>
+  <p class="text-sm text-slate-500 mt-1">Mitigation: 5/hr OTP rate limit + sliding window → reduces R=2, E=2 → new score = 29/50 → much lower priority</p>
+</div>
+
+        <h3 class="font-bold text-slate-800 mt-5 mb-2">Other Threat Modeling Methods</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 text-sm">PASTA</div>
+            <div class="text-slate-500 text-xs mb-1">Process for Attack Simulation and Threat Analysis</div>
+            <div class="text-slate-600 text-xs">7-stage, <strong>attacker-centric</strong> method. Focuses on attacker goals and business risk. More comprehensive but complex.</div>
+          </div>
+          <div class="p-3 rounded" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 text-sm">Attack Trees</div>
+            <div class="text-slate-500 text-xs mb-1">Hierarchical threat diagrams</div>
+            <div class="text-slate-600 text-xs">Tree structure mapping all possible ways to achieve an attack goal. Root = goal; branches = attack paths.</div>
+          </div>
+          <div class="p-3 rounded" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 text-sm">DREAD</div>
+            <div class="text-slate-500 text-xs mb-1">Risk scoring model</div>
+            <div class="text-slate-600 text-xs">Rates threats: Damage + Reproducibility + Exploitability + Affected users + Discoverability. Scores help prioritize fixes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Threat Intelligence -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Threat Intelligence</h2>
+
+        <h3 class="font-bold text-slate-800 mb-2">Intelligence Types by Audience</h3>
+        <table>
+          <thead><tr><th>Type</th><th>Audience</th><th>Content</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Strategic</strong></td><td>Executives, Board</td><td>High-level trends, adversary motivations, business risk context</td><td>"Nation-state actors increasingly targeting fintech in SEA"</td></tr>
+            <tr><td><strong>Tactical</strong></td><td>Security architects, CISOs</td><td>Adversary TTPs (Tactics, Techniques, Procedures)</td><td>"APT group uses spear phishing followed by Cobalt Strike lateral movement"</td></tr>
+            <tr><td><strong>Operational</strong></td><td>SOC, incident response</td><td>Specific ongoing campaigns and threat actor activity</td><td>"Campaign targeting PH fintech loan apps via fake SMS OTP links this week"</td></tr>
+            <tr><td><strong>Technical</strong></td><td>Engineers, security tools</td><td>IOCs: IPs, domains, file hashes, YARA rules</td><td>Blocklist of known malicious IPs targeting eKYC APIs</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-bold text-slate-800 mt-4 mb-2">IOC vs IOA</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg" style="background:#eef2ff;border:1px solid #c7d2fe">
+            <div class="font-bold text-indigo-900 mb-1">IOC — Indicators of Compromise</div>
+            <div class="text-indigo-600 text-xs font-semibold mb-2">Evidence of past/present breach</div>
+            <p class="text-indigo-800 text-sm">Known artifacts from previous attacks: IP addresses, file hashes, domain names, registry keys, email addresses. Used to detect known threats.</p>
+            <div class="text-indigo-600 text-xs mt-2">Reactive: requires knowing what the attack looks like</div>
+          </div>
+          <div class="p-4 rounded-lg" style="background:#f0fdf4;border:1px solid #bbf7d0">
+            <div class="font-bold text-green-900 mb-1">IOA — Indicators of Attack</div>
+            <div class="text-green-600 text-xs font-semibold mb-2">Behavioral signals of active attack</div>
+            <p class="text-green-800 text-sm">Behavioral patterns suggesting an attack is in progress: unusual privilege escalation, mass file access, beaconing patterns, lateral movement. Detects unknown attacks.</p>
+            <div class="text-green-600 text-xs mt-2">Proactive: detects behavior even if attacker is new/unknown</div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mt-4 mb-2">APT vs Opportunistic Attacker</h3>
+        <table>
+          <thead><tr><th>Characteristic</th><th>APT (Advanced Persistent Threat)</th><th>Script Kiddie / Opportunistic</th></tr></thead>
+          <tbody>
+            <tr><td>Motivation</td><td>Strategic (espionage, disruption, financial theft at scale)</td><td>Notoriety, quick gain, experimentation</td></tr>
+            <tr><td>Resources</td><td>Nation-state level — well-funded, skilled teams</td><td>Low skill; uses pre-built tools</td></tr>
+            <tr><td>Patience</td><td>Long dwell time — months to years in network</td><td>Hit-and-run; quick scans</td></tr>
+            <tr><td>Targeting</td><td>Specific high-value targets</td><td>Opportunistic — targets whoever is vulnerable</td></tr>
+            <tr><td>Stealth</td><td>Highly stealthy; designed to evade detection</td><td>Noisy; often detected quickly</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="font-bold text-slate-800 mt-4 mb-2">MITRE ATT&amp;CK Framework</h3>
+        <p class="text-slate-600 text-sm mb-2">A publicly available knowledge base of adversary tactics and techniques observed in real-world attacks. Used for threat hunting, detection rule development, and security gap analysis.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Reconnaissance</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Resource Development</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Initial Access</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Execution</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Persistence</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Privilege Escalation</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Defense Evasion</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Lateral Movement</span>
+          <span class="bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded">Exfiltration</span>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>STRIDE</strong></td><td>Mô hình STRIDE</td><td>Microsoft threat categorization: Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation</td></tr>
+            <tr><td><strong>PASTA</strong></td><td>Phân tích PASTA</td><td>7-stage attacker-centric threat modeling focused on business risk and attack simulation</td></tr>
+            <tr><td><strong>Threat Modeling</strong></td><td>Mô hình hóa mối đe dọa</td><td>Systematic process to identify threats and design countermeasures before building systems</td></tr>
+            <tr><td><strong>IOC</strong></td><td>Chỉ số xâm phạm</td><td>Artifacts from known attacks: IPs, hashes, domains — used for detection</td></tr>
+            <tr><td><strong>IOA</strong></td><td>Chỉ số tấn công</td><td>Behavioral patterns indicating an attack is in progress — detects unknowns</td></tr>
+            <tr><td><strong>APT</strong></td><td>Mối đe dọa dai dẳng nâng cao</td><td>Sophisticated, patient, well-funded threat actor (typically nation-state sponsored)</td></tr>
+            <tr><td><strong>TTP</strong></td><td>Chiến thuật, kỹ thuật, quy trình</td><td>Tactics, Techniques, Procedures — the how and why of adversary behavior</td></tr>
+            <tr><td><strong>MITRE ATT&amp;CK</strong></td><td>Ma trận ATT&amp;CK</td><td>Public knowledge base of adversary tactics and techniques for threat hunting</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. STRIDE mnemonic:</strong> Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege. Each maps to a CIA/security property violation.</li>
+          <li><strong>2. STRIDE vs PASTA:</strong> STRIDE is <em>asset-centric</em> (what can happen to this component?); PASTA is <em>attacker-centric</em> (what does the attacker want to achieve?). PASTA is more comprehensive but more complex.</li>
+          <li><strong>3. IOC = past/present evidence of compromise</strong> (file hash, IP) — backward-looking. IOA = behavioral indicators of active attack — forward-looking. "Detecting known malware by hash" = IOC. "Detecting unusual privilege escalation pattern" = IOA.</li>
+          <li><strong>4. APT = patient + stealthy + targeted</strong> — opposite of noisy opportunistic attackers. APT dwell time may be months before detection. Nation-state actors are typically APTs.</li>
+          <li><strong>5. MITRE ATT&amp;CK is used for threat hunting and detection rule building,</strong> not for vulnerability assessment (that's more CVSS/CVE territory).</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — STRIDE on Platform C eKYC Flow</span>
+        <p class="text-sm mb-3">Running STRIDE against the Platform C eKYC Vendor eKYC integration:</p>
+        <table style="font-size:.75rem">
+          <thead><tr><th>STRIDE</th><th>Threat in Platform C eKYC</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Spoofing</strong></td><td>Attacker submits fake liveness video to pass biometric check</td><td>eKYC Vendor liveness detection; certificate pinning on SDK</td></tr>
+            <tr><td><strong>Tampering</strong></td><td>Modify eKYC result (PASS→FAIL or vice versa) in transit from eKYC Vendor to Platform C</td><td>mTLS channel + result payload signed by eKYC Vendor private key</td></tr>
+            <tr><td><strong>Repudiation</strong></td><td>Customer denies submitting selfie for eKYC; claims it was forged</td><td>Audit trail: timestamp + OTP authorization at KYC step; eSign Vendor consent record</td></tr>
+            <tr><td><strong>Info Disclosure</strong></td><td>Biometric data (face scan, NRIC) exposed in transit or in logs</td><td>mTLS; no PII in application logs; encrypted payload storage</td></tr>
+            <tr><td><strong>DoS</strong></td><td>Bulk fake KYC requests exhaust eKYC Vendor API quota, blocking real users</td><td>Rate limiting per user/IP; per-customer KYC session tokens with TTL</td></tr>
+            <tr><td><strong>EoP</strong></td><td>Skip KYC stage in Temporal workflow — client signals "KYC complete" without server validation</td><td>Server-side stage enforcement; Temporal activities validate KYC result from eKYC Vendor directly, never trusting client payload</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. An attacker steals a user's valid session token and makes requests as that user without knowing their password. Which STRIDE category does this represent?</p>
+          <span class="quiz-correct">A) Spoofing — the attacker is impersonating the legitimate user using stolen credentials/tokens</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Spoofing is about impersonating another entity — pretending to be someone or something you are not. Using a stolen session token to act as a legitimate user is spoofing. It violates Authenticity — the system cannot trust that the request is from the real user. Mitigations: short-lived tokens, session binding, re-authentication for sensitive actions.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A security team needs to model threats based on what an attacker is trying to achieve (their goals and motivations) rather than what could happen to specific system components. Which framework is most appropriate?</p>
+          <span class="quiz-correct">A) PASTA — Process for Attack Simulation and Threat Analysis; attacker-centric, focuses on attacker goals and business risk</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> PASTA is an attacker-centric framework that asks "What does the attacker want?" and works backward from attack goals. STRIDE is asset-centric — it asks "What could happen to this component?" For a mature threat modeling program that incorporates threat actor motivation, PASTA is the right choice. STRIDE is often used for component-level threat enumeration.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. The Platform C security team is told that a known malware campaign uses a specific file hash (SHA256: abc123...). They add this to their EDR blocklist. What type of intelligence indicator is the file hash?</p>
+          <span class="quiz-correct">A) IOC (Indicator of Compromise) — a known artifact from a previous/current attack used to detect known threats</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> File hashes are a classic IOC — they are specific artifacts (SHA256 of a known malicious file) from confirmed malware campaigns. IOCs are reactive: they help detect threats that have already been identified. IOAs, by contrast, are behavioral indicators (unusual privilege escalation, anomalous login patterns) that detect attacks even if the specific tools are unknown.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. A threat actor targeting FinTech Company X's Platform C platform maintains access for 8 months without detection, slowly exfiltrating loan applicant data. Which threat actor type does this describe?</p>
+          <span class="quiz-correct">A) APT (Advanced Persistent Threat) — patient, stealthy, targeted, and resourced for long-duration operations</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> APT characteristics: (1) Advanced — sophisticated techniques, custom tools; (2) Persistent — long dwell time, not hit-and-run; (3) Targeted — specific organization or data. An 8-month undetected presence with systematic data exfiltration is the hallmark of a nation-state or well-funded criminal APT. Script kiddies and opportunistic attackers are detected quickly due to their noisy methods.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. Which primary use case is the MITRE ATT&amp;CK framework designed for?</p>
+          <span class="quiz-correct">A) Threat hunting and detection engineering — mapping attacker TTPs to detection rules and coverage gaps</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> MITRE ATT&amp;CK is a knowledge base of adversary TTPs observed in real attacks, organized by tactic (what they want to achieve) and technique (how they do it). Its primary use cases are: (1) threat hunting — searching for adversary behavior in logs; (2) detection engineering — building SIEM rules; (3) red team/purple team exercises; (4) measuring security coverage gaps. It is not a vulnerability assessment framework (that's CVSS/NVD).</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="d1-lesson-08-personnel-security.html" class="nav-btn nav-prev">← 08 Personnel Security</a>
+        <a href="d1-lesson-10-scrm-awareness.html" class="nav-btn nav-next">10 SCRM &amp; Awareness →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

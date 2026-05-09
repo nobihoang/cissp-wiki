@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Risk Treatment, Frameworks &amp; Residual Risk | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        Risk Treatment, Frameworks &amp; Residual Risk
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 6 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">Risk Treatment, Frameworks &amp; Residual Risk</h1>
+        <p class="text-indigo-200 text-sm">Xử lý Rủi ro &amp; Khung Quản lý</p>
+      </div>
+
+      <!-- 4 Risk Treatment Options -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">4 Risk Treatment Options</h2>
+        <p class="text-slate-600 text-sm mb-4">After identifying and assessing a risk, the organization must decide how to respond. There are exactly four options — the exam will test all of them.</p>
+
+        <div class="space-y-3 mb-4">
+          <div class="p-4 rounded-lg" style="background:#eef2ff;border-left:4px solid #6366f1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-indigo-700 text-white text-xs font-bold px-2 py-1 rounded">MITIGATE</span>
+              <span class="text-indigo-600 text-xs">Giảm thiểu · Reduce risk by implementing controls</span>
+            </div>
+            <p class="text-indigo-800 text-sm">Implement security controls to reduce the likelihood or impact of a risk occurring.</p>
+            <div class="text-indigo-600 text-xs mt-2"><strong>TS Example:</strong> AES-256-CTR encryption for PII storage; WAF in front of Platform C web layer; OTP rate limiting to prevent brute force</div>
+          </div>
+
+          <div class="p-4 rounded-lg" style="background:#f0fdf4;border-left:4px solid #10b981">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-green-700 text-white text-xs font-bold px-2 py-1 rounded">ACCEPT</span>
+              <span class="text-green-600 text-xs">Chấp nhận · Acknowledge risk and take no action</span>
+            </div>
+            <p class="text-green-800 text-sm">Formally acknowledge the risk, document it, and accept the potential consequences. No additional controls are implemented.</p>
+            <div class="text-green-600 text-xs mt-2"><strong>TS Example:</strong> Accept eKYC Vendor single-vendor eKYC risk (cost of running dual KYC vendors exceeds expected loss); document in risk register with management signature</div>
+          </div>
+
+          <div class="p-4 rounded-lg" style="background:#fff7ed;border-left:4px solid #f97316">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-orange-600 text-white text-xs font-bold px-2 py-1 rounded">AVOID</span>
+              <span class="text-orange-600 text-xs">Né tránh · Stop the activity that creates the risk</span>
+            </div>
+            <p class="text-orange-800 text-sm">Eliminate the risk by ceasing the activity that creates it. The most effective but sometimes not practical.</p>
+            <div class="text-orange-600 text-xs mt-2"><strong>TS Example:</strong> Don't store card PANs at all — use tokenization via Card Processor (card processor) so Platform C never touches raw PAN data, eliminating PCI-DSS scope</div>
+          </div>
+
+          <div class="p-4 rounded-lg" style="background:#fdf2f8;border-left:4px solid #a855f7">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-purple-700 text-white text-xs font-bold px-2 py-1 rounded">TRANSFER</span>
+              <span class="text-purple-600 text-xs">Chuyển giao · Move financial impact to another party</span>
+            </div>
+            <p class="text-purple-800 text-sm">Move the financial consequences of risk to a third party (insurance, contractual liability). Risk still exists — only the financial impact is shifted.</p>
+            <div class="text-purple-600 text-xs mt-2"><strong>TS Example:</strong> Cyber insurance policy covering data breach costs; contractual indemnification clause with bank partners for data handling; SLA penalties covered by vendor contracts</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded text-sm mt-2" style="background:#fef2f2;border:1px solid #fecaca">
+          <strong>Critical principle:</strong> Risk <em>cannot be eliminated</em> — even after treatment, Residual Risk always remains. "Eliminate risk" is always a wrong answer on CISSP.
+        </div>
+      </div>
+
+      <!-- Total vs Residual Risk -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Total Risk vs Residual Risk</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+          <div class="p-4 rounded-lg" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 mb-1">Total Risk</div>
+            <div class="text-slate-600 text-sm">Risk level before any controls are applied. Theoretical maximum exposure.</div>
+            <div class="mt-2 font-mono text-xs" style="color:#6366f1">Total Risk = Threat × Vulnerability × AV</div>
+          </div>
+          <div class="p-4 rounded-lg" style="background:#f8fafc;border:1px solid #e2e8f0">
+            <div class="font-bold text-slate-800 mb-1">Residual Risk</div>
+            <div class="text-slate-600 text-sm">Risk remaining after controls are applied. Management must formally accept this.</div>
+            <div class="mt-2 font-mono text-xs" style="color:#10b981">Residual Risk = Total Risk × (1 − Control Effectiveness)</div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mb-2">Risk Register</h3>
+        <p class="text-slate-600 text-sm mb-2">A risk register documents all identified risks, their assessment, treatment decisions, owners, and current status. It is a living document — updated regularly.</p>
+        <table>
+          <thead><tr><th>Field</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Risk ID &amp; Description</td><td>Unique identifier and clear description of the risk</td></tr>
+            <tr><td>Likelihood &amp; Impact</td><td>Qualitative or quantitative risk rating</td></tr>
+            <tr><td>Treatment Decision</td><td>Mitigate / Accept / Avoid / Transfer — with rationale</td></tr>
+            <tr><td>Risk Owner</td><td>Named individual accountable for managing this risk</td></tr>
+            <tr><td>Status</td><td>Open / In Progress / Mitigated / Accepted</td></tr>
+            <tr><td>Review Date</td><td>When this risk will be reassessed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Risk Frameworks -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Risk Management Frameworks</h2>
+        <table>
+          <thead><tr><th>Framework</th><th>Full Name</th><th>Key Feature</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>NIST RMF</strong></td>
+              <td>Risk Management Framework</td>
+              <td>7 steps: <strong>Prepare → Categorize → Select → Implement → Assess → Authorize → Monitor</strong></td>
+            </tr>
+            <tr>
+              <td><strong>ISO 31000</strong></td>
+              <td>Risk Management — Guidelines</td>
+              <td>International standard for risk management across all types of organizations</td>
+            </tr>
+            <tr>
+              <td><strong>OCTAVE</strong></td>
+              <td>Operationally Critical Threat, Asset, and Vulnerability Evaluation</td>
+              <td>Organization-driven; focuses on operational risks; good for smaller organizations</td>
+            </tr>
+            <tr>
+              <td><strong>FAIR</strong></td>
+              <td>Factor Analysis of Information Risk</td>
+              <td>Quantitative model; decomposes risk into factors to produce financial estimates</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-3 p-3 rounded text-sm" style="background:#eef2ff;border:1px solid #c7d2fe">
+          <strong>NIST RMF 7 Steps (memorize the order):</strong>
+          <div class="mt-2 flex flex-wrap gap-1">
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">1. Prepare</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">2. Categorize</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">3. Select</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">4. Implement</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">5. Assess</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">6. Authorize</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">7. Monitor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Risk Mitigation</strong></td><td>Giảm thiểu rủi ro</td><td>Implement controls to reduce risk likelihood or impact</td></tr>
+            <tr><td><strong>Risk Acceptance</strong></td><td>Chấp nhận rủi ro</td><td>Formally acknowledge and document risk; no additional controls</td></tr>
+            <tr><td><strong>Risk Avoidance</strong></td><td>Né tránh rủi ro</td><td>Stop the activity that creates the risk</td></tr>
+            <tr><td><strong>Risk Transfer</strong></td><td>Chuyển giao rủi ro</td><td>Move financial impact to third party (insurance, contract)</td></tr>
+            <tr><td><strong>Residual Risk</strong></td><td>Rủi ro còn lại</td><td>Risk remaining after controls; must be formally accepted by management</td></tr>
+            <tr><td><strong>Risk Register</strong></td><td>Sổ đăng ký rủi ro</td><td>Living document tracking all identified risks, treatments, owners</td></tr>
+            <tr><td><strong>NIST RMF</strong></td><td>Khung Quản lý Rủi ro NIST</td><td>7-step federal risk management framework</td></tr>
+            <tr><td><strong>Cyber Insurance</strong></td><td>Bảo hiểm mạng</td><td>Risk transfer mechanism covering financial impact of cyber incidents</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. Risk cannot be "eliminated"</strong> — this is always wrong on CISSP. Residual risk is a permanent concept. Even the best controls leave residual risk.</li>
+          <li><strong>2. Risk acceptance must be formally documented and approved by management</strong> — not by IT. IT can recommend acceptance, but a named manager must sign off. Undocumented acceptance = negligence.</li>
+          <li><strong>3. Insurance = risk transfer</strong> (moves financial impact only — the risk itself still exists). Insurance does not prevent incidents; it just pays for them.</li>
+          <li><strong>4. NIST RMF step order:</strong> Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor. The exam tests "what comes after Select?" → Implement.</li>
+          <li><strong>5. Risk avoidance</strong> = most effective (eliminates risk entirely by stopping the activity), but may not be practical for core business functions.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — FinTech Company X Risk Register</span>
+        <p class="text-sm mb-3">Build a sample risk register entry for each Platform C risk:</p>
+        <div class="overflow-x-auto">
+          <table style="font-size:.75rem">
+            <thead><tr><th>Risk ID</th><th>Description</th><th>Treatment</th><th>Action</th><th>Owner</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>R-01</td>
+                <td>Unencrypted PII in Platform A legacy DB</td>
+                <td><strong>Mitigate</strong></td>
+                <td>Encrypt with AES-256-CTR; migrate legacy data</td>
+                <td>Hoa (EM)</td>
+                <td>In Progress</td>
+              </tr>
+              <tr>
+                <td>R-02</td>
+                <td>eKYC Vendor single-vendor eKYC outage</td>
+                <td><strong>Accept</strong></td>
+                <td>Manual fallback KYC flow documented; dual vendor cost prohibitive</td>
+                <td>Product</td>
+                <td>Accepted (signed)</td>
+              </tr>
+              <tr>
+                <td>R-03</td>
+                <td>Card Processor card processor breach impacting Partner E</td>
+                <td><strong>Transfer</strong></td>
+                <td>Cyber insurance + contractual liability clause in Card Processor contract</td>
+                <td>Legal</td>
+                <td>Open</td>
+              </tr>
+              <tr>
+                <td>R-04</td>
+                <td>OTP brute force on Platform C login</td>
+                <td><strong>Mitigate</strong></td>
+                <td>5 attempts/hr rate limit + 15-min account lockout</td>
+                <td>Engineering</td>
+                <td>Done</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. FinTech Company X decides to stop storing card PANs entirely, routing all card transactions through Card Processor tokenization. Which risk treatment does this represent?</p>
+          <span class="quiz-correct">A) Risk Avoidance — eliminating the risk by stopping the activity (PAN storage) that creates it</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Risk Avoidance means ceasing the activity that creates the risk. By not storing PANs at all, FinTech Company X eliminates the PCI-DSS risk associated with PAN storage entirely. This is the most effective treatment but requires architectural changes. It's different from mitigation (which would encrypt the PANs) — avoidance removes the data entirely.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. After implementing AES-256-CTR encryption and access controls on the Platform A database, what is the correct term for the remaining risk?</p>
+          <span class="quiz-correct">A) Residual Risk — the risk that remains after controls are applied; cannot be completely eliminated</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Even the best controls leave some residual risk. After implementing encryption and access controls, there is still residual risk (e.g., insider threat, key management failure, zero-day exploits). The organization must formally accept this residual risk — it cannot be driven to zero.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. The CTO identifies a risk and decides no additional controls are needed, but wants to ensure this decision is recorded. What must happen?</p>
+          <span class="quiz-correct">A) The risk acceptance must be formally documented and signed by the appropriate management authority</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Risk acceptance is valid — but only if it is formally documented with the accepting manager named and signing off. Undocumented acceptance is effectively negligence. The risk register should capture: the risk description, why it's being accepted, who accepted it, and when it will be reviewed.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. In the NIST Risk Management Framework, which step follows "Select" (selecting security controls)?</p>
+          <span class="quiz-correct">A) Implement — after selecting controls, they must be implemented in the system</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> NIST RMF order: Prepare → Categorize → Select → Implement → Assess → Authorize → Monitor. After "Select" (choosing which controls to apply based on categorization), the next step is "Implement" (actually putting those controls in place). "Assess" comes later — it evaluates whether the implemented controls are working.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. FinTech Company X purchases cyber insurance to cover the financial cost of a potential data breach. What type of risk treatment is this?</p>
+          <span class="quiz-correct">A) Risk Transfer — moves the financial impact of the risk to the insurance company; the risk itself still exists</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Cyber insurance is risk transfer (also called risk sharing). It moves the financial consequence of a breach to the insurer. Critically: the risk still exists — a breach can still happen. Insurance does not prevent incidents; it compensates for them. The organization must still maintain security controls to qualify for insurance and to actually prevent incidents.</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="d1-lesson-05-risk-quantitative.html" class="nav-btn nav-prev">← 05 Risk Analysis</a>
+        <a href="d1-lesson-07-bcp-bia.html" class="nav-btn nav-next">07 BCP &amp; BIA →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

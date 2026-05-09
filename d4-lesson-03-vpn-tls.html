@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>VPN, TLS &amp; Encrypted Channels | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        VPN, TLS &amp; Encrypted Channels
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 3 of 6</div>
+        <h1 class="text-2xl font-bold mb-1">VPN, TLS &amp; Encrypted Channels</h1>
+        <p class="text-sky-200 text-sm">VPN, TLS &amp; Kênh Mã hóa</p>
+      </div>
+
+      <!-- IPSec -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">IPSec — Components &amp; Modes</h2>
+        <p class="text-slate-600 text-sm mb-4">IPSec is a suite of protocols that secures IP communications. The exam heavily tests the distinction between AH vs ESP and tunnel vs transport mode. Get these four concepts perfectly clear.</p>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">AH vs ESP</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-slate-600 text-white text-xs font-bold px-2 py-1 rounded">AH — Protocol 51</span>
+            </div>
+            <div class="text-slate-700 text-sm font-semibold mb-1">Authentication Header</div>
+            <ul class="text-slate-600 text-xs space-y-1">
+              <li>✓ Provides integrity (data not modified)</li>
+              <li>✓ Provides authentication (source verified)</li>
+              <li class="text-red-600 font-semibold">✗ NO ENCRYPTION — data is still readable</li>
+              <li>• Useful when integrity matters but NAT traversal is needed (AH breaks NAT)</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg border border-green-200 bg-green-50">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="bg-green-700 text-white text-xs font-bold px-2 py-1 rounded">ESP — Protocol 50</span>
+            </div>
+            <div class="text-green-800 text-sm font-semibold mb-1">Encapsulating Security Payload</div>
+            <ul class="text-green-700 text-xs space-y-1">
+              <li>✓ Provides integrity + authentication</li>
+              <li>✓ Provides ENCRYPTION — data is confidential</li>
+              <li>✓ Works with NAT traversal (NAT-T)</li>
+              <li class="font-semibold">→ Use ESP. It is always preferred over AH.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">Tunnel Mode vs Transport Mode</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>What Is Encrypted</th>
+                <th>Use Case</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Tunnel Mode</td>
+                <td>Entire original packet (original IP header + payload) — new IP header added for routing</td>
+                <td>Site-to-site VPN between gateways. Hides both source/destination IPs of original packet.</td>
+                <td>TS ↔ Bank A H2H VPN; Corporate HQ ↔ Branch VPN</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Transport Mode</td>
+                <td>Payload only — original IP header remains in plaintext</td>
+                <td>Host-to-host communication where both endpoints run IPSec natively</td>
+                <td>Two servers communicating directly; end-to-end host security</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg mt-3">
+          <span class="font-semibold text-blue-800 text-sm">IKE (Internet Key Exchange):</span>
+          <p class="text-blue-700 text-xs mt-1">IKE negotiates IPSec security associations (SAs) and exchanges session keys. IKEv2 is current standard — faster, more reliable, supports MOBIKE for mobile devices. IKE runs on UDP port 500 (IKEv1/v2) or UDP 4500 (NAT traversal).</p>
+        </div>
+      </div>
+
+      <!-- TLS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">TLS — Version History &amp; Key Features</h2>
+        <p class="text-slate-600 text-sm mb-4">TLS secures application-layer communications. Version matters enormously for CISSP — deprecated versions represent real attack surface. Know which versions are acceptable and why.</p>
+
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th>Status</th>
+                <th>Key Issues / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-red-700">SSL 2.0 / SSL 3.0</td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded">BROKEN</span></td>
+                <td>POODLE (SSLv3), DROWN attacks. Never use. These are SSL, not TLS.</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-red-600">TLS 1.0</td>
+                <td><span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded">DEPRECATED</span></td>
+                <td>BEAST, POODLE variant. Prohibited by PCI-DSS 3.2+ since 2018. Never use.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-red-600">TLS 1.1</td>
+                <td><span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded">DEPRECATED</span></td>
+                <td>Deprecated by RFC 8996 (2021). No meaningful improvements over 1.0. Never use.</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-yellow-700">TLS 1.2</td>
+                <td><span class="bg-yellow-100 text-yellow-700 text-xs font-bold px-2 py-0.5 rounded">ACCEPTABLE</span></td>
+                <td>Widely deployed. PFS is optional (depends on cipher suite). Acceptable minimum if TLS 1.3 not yet supported.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-green-700">TLS 1.3</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded">CURRENT BEST</span></td>
+                <td>PFS mandatory (ECDHE only). Removed weak ciphers. Faster handshake (1-RTT, 0-RTT resumption). Use this.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">Critical TLS Concepts</h3>
+        <div class="space-y-3">
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <div class="font-semibold text-slate-700 text-sm">PFS (Perfect Forward Secrecy)</div>
+            <p class="text-slate-600 text-xs mt-1">Uses ephemeral (temporary) session keys generated fresh for each session. Even if the server's long-term private key is later stolen, recorded past sessions cannot be decrypted — because the ephemeral keys are never stored. Requires ECDHE (Elliptic Curve Diffie-Hellman Ephemeral) or DHE key exchange. Mandatory in TLS 1.3.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <div class="font-semibold text-slate-700 text-sm">HSTS (HTTP Strict Transport Security)</div>
+            <p class="text-slate-600 text-xs mt-1">HTTP response header: <code class="bg-slate-200 px-1 rounded text-xs">Strict-Transport-Security: max-age=31536000; includeSubDomains</code>. Tells browsers to ALWAYS use HTTPS for the specified period. Prevents SSL stripping attacks and protocol downgrade. HSTS preloading adds the domain to browser's built-in HTTPS-only list — protects even on first visit.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <div class="font-semibold text-slate-700 text-sm">mTLS (Mutual TLS)</div>
+            <p class="text-slate-600 text-xs mt-1">Standard TLS: only the SERVER presents a certificate (client verifies server). mTLS: BOTH client AND server present certificates — bidirectional authentication. Used for service-to-service authentication where both parties must prove identity. Used in all Platform C microservices via Istio.</p>
+          </div>
+          <div class="p-3 bg-amber-50 rounded-lg border border-amber-200">
+            <div class="font-semibold text-amber-800 text-sm">Split Tunneling — Security Risk</div>
+            <p class="text-amber-700 text-xs mt-1">When split tunneling is enabled, only corporate-destined traffic goes through the VPN. All other traffic (internet browsing, cloud services) goes directly to the internet without VPN protection. Risk: if the device is compromised through the non-VPN path (e.g., visiting a malicious site), the attacker has access to corporate resources through the VPN tunnel from the same device. Best practice: disable split tunneling for production access. Use full tunnel VPN.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">IPSec</span><p class="text-slate-600 text-xs mt-1">Suite of protocols providing authentication, integrity, and optional confidentiality for IP packets. Uses AH and/or ESP.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">AH (Authentication Header)</span><p class="text-slate-600 text-xs mt-1">IPSec protocol providing integrity and authentication but NO encryption. Protocol 51. Breaks NAT.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">ESP (Encapsulating Security Payload)</span><p class="text-slate-600 text-xs mt-1">IPSec protocol providing integrity, authentication, AND encryption. Protocol 50. Always preferred over AH.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Tunnel Mode</span><p class="text-slate-600 text-xs mt-1">IPSec mode that encrypts the entire original packet including IP header. Used for site-to-site VPNs between gateways.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Transport Mode</span><p class="text-slate-600 text-xs mt-1">IPSec mode that encrypts only the payload, leaving the original IP header intact. Used for host-to-host communication.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">IKE (Internet Key Exchange)</span><p class="text-slate-600 text-xs mt-1">Negotiates IPSec security associations and exchanges cryptographic keys. IKEv2 is current standard.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">TLS 1.3</span><p class="text-slate-600 text-xs mt-1">Current TLS standard. Mandates PFS via ECDHE. Removed weak cipher suites. 1-RTT handshake. Best practice.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">PFS (Perfect Forward Secrecy)</span><p class="text-slate-600 text-xs mt-1">Ephemeral session keys ensure past sessions cannot be decrypted even if long-term private key is compromised.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">ECDHE</span><p class="text-slate-600 text-xs mt-1">Elliptic Curve Diffie-Hellman Ephemeral — the key exchange algorithm providing PFS in TLS 1.3.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">HSTS</span><p class="text-slate-600 text-xs mt-1">HTTP Strict Transport Security — forces browsers to always use HTTPS. Prevents SSL stripping and protocol downgrade.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">mTLS</span><p class="text-slate-600 text-xs mt-1">Mutual TLS — both client and server authenticate with certificates. Used for service-to-service auth.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Split Tunneling</span><p class="text-slate-600 text-xs mt-1">VPN configuration where only corporate traffic goes through tunnel. Security risk — compromised device can pivot into corporate network.</p></div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — VPN &amp; TLS</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>IPSec tunnel mode = entire packet</strong> (for VPN gateways — hides original IP headers); <strong>transport mode = payload only</strong> (host-to-host — original headers visible). Site-to-site VPN always uses tunnel mode.</li>
+          <li><strong>AH = NO encryption; ESP = encryption included.</strong> For any question asking which provides confidentiality, the answer is always ESP. AH only provides integrity and authentication.</li>
+          <li><strong>TLS 1.3 mandates PFS via ECDHE; TLS 1.2 makes it optional</strong> (depends on which cipher suite is negotiated). ECDHE cipher suites in TLS 1.2 provide PFS; RSA key exchange does not.</li>
+          <li><strong>mTLS = BOTH parties authenticate with certificates; standard TLS = server only.</strong> In mTLS, the client also presents a certificate — used for service mesh (Istio), B2B APIs, and machine-to-machine auth.</li>
+          <li><strong>Split tunneling is a security risk</strong> — an infected device can attack corporate resources through the VPN tunnel while its internet traffic bypasses all corporate controls.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X VPN &amp; TLS Architecture</span>
+        <ul class="text-sm space-y-2 pl-3">
+          <li><strong>Bank A H2H VPN:</strong> Uses IPSec tunnel mode — site-to-site between FinTech Company X GCP and Bank A datacenter. Full packet encryption (ESP). Both original IP headers are hidden in transit. Verify IKEv2 (not IKEv1) and ESP with AES-256 cipher suite.</li>
+          <li><strong>Partner A H2H VPN:</strong> Same pattern — IPSec tunnel mode. Verify the security association negotiation uses strong ciphers and PFS in IKEv2 (DH group 14 or higher).</li>
+          <li><strong>All Platform C microservices — mTLS via Istio:</strong> Every pod has a client certificate issued by Istio's certificate authority. All service-to-service calls require mutual authentication. Verify Istio PeerAuthentication policies are set to <code class="bg-green-100 px-1 rounded">STRICT</code> mode in all namespaces — not PERMISSIVE (which allows unauthenticated traffic).</li>
+          <li><strong>Public APIs — TLS 1.3 + HSTS:</strong> CloudFlare enforces TLS at the edge. Configure minimum TLS 1.2 with TLS 1.3 preferred on CloudFlare SSL/TLS settings. HSTS must be enabled with minimum max-age of 1 year for all public domains.</li>
+          <li><strong>Action — Split tunneling:</strong> Verify remote engineers accessing production Vault and GCP resources use full-tunnel VPN. No split tunneling for privileged access.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — VPN &amp; TLS</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. FinTech Company X connects to Bank A via a site-to-site VPN. Which IPSec mode should be used?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <span class="quiz-correct">A. Tunnel mode — encrypts the entire original packet ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Transport mode — encrypts payload only</div>
+            <div class="px-3 py-1 rounded bg-slate-100">C. AH mode — provides authentication without encryption</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Hybrid mode — alternates between tunnel and transport</div>
+          </div>
+          <div class="quiz-rationale">Tunnel mode is used for site-to-site VPNs between gateways. It encrypts the entire original packet (including original IP headers showing internal network addresses), then adds a new IP header for routing across the internet. Transport mode is for host-to-host connections where both endpoints run IPSec.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. Which IPSec protocol provides encryption (confidentiality)?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. AH (Authentication Header)</div>
+            <span class="quiz-correct">B. ESP (Encapsulating Security Payload) ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. IKE (Internet Key Exchange)</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Both AH and ESP provide encryption equally</div>
+          </div>
+          <div class="quiz-rationale">AH provides only integrity and authentication — it does NOT encrypt the payload. ESP provides integrity, authentication, AND encryption. ESP (Protocol 50) should always be used in preference to AH when confidentiality is required, which is almost always.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. How does TLS 1.3 improve on TLS 1.2 regarding Perfect Forward Secrecy?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. TLS 1.3 uses RSA key exchange for PFS</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. TLS 1.3 optionally supports PFS via DHE</div>
+            <span class="quiz-correct">C. TLS 1.3 makes PFS mandatory — ECDHE only key exchange ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. TLS 1.3 and TLS 1.2 have identical PFS support</div>
+          </div>
+          <div class="quiz-rationale">TLS 1.3 completely removed RSA and DH key exchange (which do not provide PFS). Only ECDHE is supported — making PFS mandatory for all TLS 1.3 sessions. In TLS 1.2, PFS depends on the cipher suite selected: ECDHE cipher suites provide PFS, RSA key exchange does not.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. How does mTLS differ from standard TLS?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. mTLS uses a different encryption algorithm than TLS</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. mTLS only the client presents a certificate</div>
+            <span class="quiz-correct">C. mTLS requires BOTH client and server to present certificates ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. mTLS does not require a Certificate Authority</div>
+          </div>
+          <div class="quiz-rationale">In standard TLS, only the server presents a certificate (client verifies server identity). In mTLS, both parties present certificates — the server authenticates to the client AND the client authenticates to the server. This provides bidirectional proof of identity, essential for service-to-service authentication in microservices architectures.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. A remote engineer uses split tunneling VPN for production access. What is the primary security risk?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. VPN tunnel performance is degraded by split tunneling</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Split tunneling prevents TLS 1.3 from functioning</div>
+            <span class="quiz-correct">C. A compromised device can pivot into corporate resources via the VPN tunnel ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Split tunneling breaks IPSec AH authentication</div>
+          </div>
+          <div class="quiz-rationale">With split tunneling, internet traffic bypasses corporate security controls. If the device is infected through the unsecured internet path, the malware has direct access to corporate resources via the VPN tunnel — from a device that appears trusted. Full-tunnel VPN routes all traffic through corporate infrastructure, providing consistent security monitoring and control.</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="d4-lesson-02-network-devices.html" class="nav-btn nav-prev">← Lesson 02: Firewalls &amp; IDS/IPS</a>
+        <a href="d4-lesson-04-wireless.html" class="nav-btn nav-next">Lesson 04: Wireless Security →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

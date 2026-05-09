@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Email Security: SPF, DKIM, DMARC &amp; DNS Security | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        Email Security: SPF, DKIM, DMARC &amp; DNS Security
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 5 of 6</div>
+        <h1 class="text-2xl font-bold mb-1">Email Security: SPF, DKIM, DMARC &amp; DNS Security</h1>
+        <p class="text-sky-200 text-sm">Bảo mật Email &amp; DNS</p>
+      </div>
+
+      <!-- Email Security Protocols -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Email Authentication — SPF, DKIM, DMARC</h2>
+        <p class="text-slate-600 text-sm mb-4">Email was designed without authentication — any server can claim to send email from any domain. SPF, DKIM, and DMARC work together to close this gap. None of them alone is sufficient — all three are needed for complete email protection.</p>
+
+        <div class="overflow-x-auto mb-5">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>What It Does</th>
+                <th>DNS Record Type</th>
+                <th>Protects Against</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-blue-700">SPF</td>
+                <td>Specifies which IP addresses are authorized to send email for your domain. Receiving server checks if the sending IP is in the SPF record.</td>
+                <td>TXT record on sender's domain</td>
+                <td>Email sent from unauthorized servers (server-level spoofing)</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-purple-700">DKIM</td>
+                <td>Cryptographically signs email headers and body with the sender's private key. Receiving server verifies the signature using the public key in DNS.</td>
+                <td>TXT record (public key at <code>selector._domainkey.domain</code>)</td>
+                <td>Email tampering in transit; confirms email was not modified after signing</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-green-700">DMARC</td>
+                <td>Policy that defines what to do when SPF and/or DKIM checks fail. Three policies: none (monitor), quarantine (spam folder), reject (drop). Also provides aggregate reporting.</td>
+                <td>TXT record at <code>_dmarc.domain</code></td>
+                <td>Domain spoofing — enforces SPF+DKIM and defines failure consequences</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">How They Work Together</h3>
+        <div class="space-y-2 mb-4">
+          <div class="flex gap-3 items-start p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded min-w-[35px] text-center">1</span>
+            <div class="text-blue-800 text-sm"><strong>SPF check:</strong> Receiving server looks up SPF TXT record — "Is this sending IP authorized for company-x.com?" If not, SPF fails.</div>
+          </div>
+          <div class="flex gap-3 items-start p-3 bg-purple-50 rounded-lg border border-purple-200">
+            <span class="bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded min-w-[35px] text-center">2</span>
+            <div class="text-purple-800 text-sm"><strong>DKIM check:</strong> Receiving server verifies the DKIM signature in the email header against the public key in DNS — "Was this email signed by company-x.com and has it been tampered with?"</div>
+          </div>
+          <div class="flex gap-3 items-start p-3 bg-green-50 rounded-lg border border-green-200">
+            <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded min-w-[35px] text-center">3</span>
+            <div class="text-green-800 text-sm"><strong>DMARC enforcement:</strong> If either SPF or DKIM fails (and doesn't align with the From: domain), DMARC policy applies — none/quarantine/reject. DMARC reports aggregate data back to domain owners.</div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+          <span class="font-semibold text-amber-800 text-sm">Critical Insight:</span>
+          <p class="text-amber-700 text-xs mt-1">Without DMARC, SPF and DKIM results have no policy consequence — receiving servers may note the failure but still deliver the email. DMARC is what gives teeth to SPF and DKIM. The most protective setting is <code class="bg-amber-100 px-1 rounded">p=reject</code>. Phase in from <code>p=none</code> (monitor) → <code>p=quarantine</code> → <code>p=reject</code> to avoid accidentally blocking legitimate email.</p>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">Other Email Security Technologies</h3>
+        <div class="space-y-3">
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <div class="font-semibold text-slate-700 text-sm">S/MIME (Secure/Multipurpose Internet Mail Extensions)</div>
+            <p class="text-slate-600 text-xs mt-1">End-to-end email encryption and digital signatures using X.509 certificates. Two separate operations:</p>
+            <ul class="text-slate-600 text-xs mt-2 pl-4 space-y-1 list-disc">
+              <li><strong>Encrypt:</strong> Use the RECIPIENT's PUBLIC key — only the recipient (with their private key) can decrypt</li>
+              <li><strong>Sign:</strong> Use the SENDER's PRIVATE key — recipient verifies with sender's public key to confirm authenticity</li>
+            </ul>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <div class="font-semibold text-slate-700 text-sm">PGP/GPG (Pretty Good Privacy / GNU Privacy Guard)</div>
+            <p class="text-slate-600 text-xs mt-1">Alternative to S/MIME. Uses a "web of trust" model — no central CA. Users vouch for each other's public keys. Less common in enterprise (no central management), more common in open source and high-privacy communities. Same encryption/signing logic as S/MIME (public key to encrypt, private key to sign).</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <div class="font-semibold text-slate-700 text-sm">Email Security Gateway</div>
+            <p class="text-slate-600 text-xs mt-1">Sits in front of email infrastructure. Performs: spam filtering (content analysis), antivirus scanning (attachment inspection), DLP (data loss prevention — detects PII, credit card numbers in outbound email), and SPF/DKIM/DMARC validation for inbound email.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DNS Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">DNS Security — Attacks &amp; Mitigations</h2>
+        <p class="text-slate-600 text-sm mb-4">DNS is a critical infrastructure service — poisoning it can redirect users to attacker-controlled servers without any visible indication to the user. DNS security has two separate concerns: integrity (DNSSEC) and privacy (DoH/DoT).</p>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">DNS Attacks</h3>
+        <div class="space-y-2 mb-4">
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[130px]">DNS Cache Poisoning</span>
+            <p class="text-slate-600 text-xs">Inject false DNS records into a resolver's cache. Users querying that resolver receive the false IP and are redirected to an attacker's site — without knowing. DNSSEC mitigates this by signing DNS records.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[130px]">DNS Hijacking</span>
+            <p class="text-slate-600 text-xs">Attacker modifies DNS records at the authoritative server level (e.g., by compromising registrar credentials). More severe than cache poisoning — affects all resolvers. Mitigated by registry lock, multi-factor auth on registrar accounts, and DNSSEC.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[130px]">DNS Amplification DDoS</span>
+            <p class="text-slate-600 text-xs">Attacker sends small DNS queries with a spoofed victim IP. DNS server sends large responses to the victim. Amplification factor up to 70x. Mitigated by BCP38 (anti-spoofing) and Response Rate Limiting (RRL) on DNS servers.</p>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">DNS Security Controls</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>What It Provides</th>
+                <th>Port</th>
+                <th>Does NOT Provide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-blue-700">DNSSEC</td>
+                <td>Cryptographic signatures on DNS records — verifies records have not been tampered with. Provides INTEGRITY.</td>
+                <td>UDP/TCP 53 (same as DNS)</td>
+                <td>Privacy — DNS queries are still visible to ISPs and network observers</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-purple-700">DoH (DNS over HTTPS)</td>
+                <td>Encrypts DNS queries inside HTTPS traffic. Prevents ISP/network snooping on which domains you query. Provides PRIVACY.</td>
+                <td>TCP 443 (same as HTTPS)</td>
+                <td>Integrity — does not sign DNS record contents (DNSSEC does that)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-green-700">DoT (DNS over TLS)</td>
+                <td>Encrypts DNS queries with TLS. Similar privacy protection to DoH but on a dedicated port. Easier to monitor/block at network level.</td>
+                <td>TCP 853</td>
+                <td>Integrity — same limitation as DoH for record integrity</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg mt-3">
+          <span class="font-semibold text-blue-800 text-sm">Key Distinction for Exam:</span>
+          <p class="text-blue-700 text-xs mt-1"><strong>DNSSEC = integrity</strong> (records cannot be forged/modified — cryptographic proof). <strong>DoH/DoT = privacy</strong> (queries cannot be observed in transit). They solve different problems. A complete DNS security strategy uses DNSSEC (at authoritative server) + DoH or DoT (at resolver client).</p>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SPF</span><p class="text-slate-600 text-xs mt-1">Sender Policy Framework — TXT record that lists authorized sending IPs for a domain. Prevents unauthorized server spoofing.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DKIM</span><p class="text-slate-600 text-xs mt-1">DomainKeys Identified Mail — cryptographic signature on email to verify it was sent and not modified. Uses public/private key pair.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DMARC</span><p class="text-slate-600 text-xs mt-1">Domain-based Message Authentication, Reporting &amp; Conformance — policy for SPF/DKIM failures (none/quarantine/reject). Required to complete email protection.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">S/MIME</span><p class="text-slate-600 text-xs mt-1">End-to-end email encryption/signing using X.509 certificates. Encrypt with recipient's public key; sign with sender's private key.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">PGP</span><p class="text-slate-600 text-xs mt-1">Pretty Good Privacy — web of trust email encryption. No central CA. Same crypto principles as S/MIME.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DNS Poisoning</span><p class="text-slate-600 text-xs mt-1">Inject false DNS records into a resolver cache to redirect users to attacker-controlled sites.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DNSSEC</span><p class="text-slate-600 text-xs mt-1">DNS Security Extensions — cryptographic signatures on DNS records. Provides integrity (not privacy).</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DoH (DNS over HTTPS)</span><p class="text-slate-600 text-xs mt-1">Encrypts DNS queries inside HTTPS on port 443. Provides privacy (not integrity). Harder for network admins to inspect/block.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DoT (DNS over TLS)</span><p class="text-slate-600 text-xs mt-1">Encrypts DNS queries with TLS on port 853. Provides privacy (not integrity). Easier to monitor at network level than DoH.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Email Security Gateway</span><p class="text-slate-600 text-xs mt-1">Inline email filtering: spam, AV scanning, DLP, SPF/DKIM/DMARC validation. Sits in front of mail server.</p></div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Email &amp; DNS Security</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>DMARC builds on SPF + DKIM</strong> — all three are needed for complete email domain protection. DMARC alone does nothing without SPF and/or DKIM configured and passing.</li>
+          <li><strong>SPF = authorized sending IPs; DKIM = email signature (integrity); DMARC = policy enforcement</strong> (what happens when checks fail). Three separate but complementary mechanisms.</li>
+          <li><strong>DNSSEC = DNS record integrity (not privacy); DoH/DoT = DNS privacy (not integrity).</strong> These solve different problems. Don't confuse them on exam questions about "preventing DNS cache poisoning" (DNSSEC) vs "hiding DNS queries from ISP" (DoH/DoT).</li>
+          <li><strong>S/MIME: encrypt with recipient's PUBLIC key; sign with sender's PRIVATE key.</strong> This is a classic trick question. Encryption uses public key (anyone can encrypt to you, only you can decrypt). Signing uses private key (proves it came from you, anyone can verify).</li>
+          <li><strong>Without DMARC, SPF and DKIM failures have no policy consequence.</strong> A receiving server might note the failure in headers but still deliver the email. DMARC is what enforces rejection.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Email &amp; DNS Security Actions</span>
+        <ul class="text-sm space-y-2 pl-3">
+          <li><strong>SPF — Verify TXT record exists</strong> for company-x.com (and ts.finance, any subdomain used for email). Record must list all authorized mail servers: Google Workspace, Amazon SES (if used), any partner mail relay. Check with: <code class="bg-green-100 px-1 rounded text-xs">dig TXT company-x.com</code>. Ensure SPF ends with <code>-all</code> (hard fail) not <code>~all</code> (soft fail).</li>
+          <li><strong>DKIM — Verify signing on all outbound paths.</strong> Google Workspace DKIM signing must be enabled in Admin Console → Gmail → Authenticate Email. If Amazon SES is used for transactional email, verify DKIM is configured there too. DKIM must cover ALL outbound email paths, not just the primary mail server.</li>
+          <li><strong>DMARC — Phase in policy toward reject.</strong> Start with <code>p=none; rua=mailto:dmarc-reports@company-x.com</code> to collect reports for 4 weeks. Review reports for legitimate email sources missing from SPF/DKIM. Then move to <code>p=quarantine</code>, then <code>p=reject</code>.</li>
+          <li><strong>Customer-facing emails (loan approval, eSign, Partner C notifications):</strong> These must have DMARC=reject — phishing using company-x.com domain against loan customers is a critical fraud risk. High urgency.</li>
+          <li><strong>OTP delivery via SMS/Notification Vendor:</strong> SMS-based OTP bypasses email security entirely — no SPF/DKIM needed. But any fallback email OTP channel must go through secured mail paths with DMARC enforcement.</li>
+          <li><strong>DNS:</strong> Verify DNSSEC is enabled for all TS-owned domains. CloudFlare manages DNS for most TS domains — enable DNSSEC in CloudFlare dashboard (one click). This prevents DNS cache poisoning attacks against TS domains.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — Email &amp; DNS Security</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. DMARC policy is set to 'reject'. What happens to an email that fails both SPF and DKIM alignment?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. The email is delivered but flagged in headers</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. The email is placed in the spam folder</div>
+            <span class="quiz-correct">C. The email is rejected and not delivered ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. The email is quarantined for admin review</div>
+          </div>
+          <div class="quiz-rationale">DMARC p=reject instructs the receiving server to reject (not deliver) emails that fail SPF/DKIM alignment. The email is typically bounced back or silently dropped. p=quarantine sends to spam folder. p=none delivers but logs for reporting purposes only.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. DKIM signs an email. What does it sign, and what does it verify?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Signs the SMTP envelope; verifies the receiving server identity</div>
+            <span class="quiz-correct">B. Signs email headers and body with sender's private key; verifies the email was not modified in transit ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. Signs only the From: header; verifies the sender IP address</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Signs with the receiving server's private key; verifies sender domain reputation</div>
+          </div>
+          <div class="quiz-rationale">DKIM signs selected email headers (including From, Subject, To) and the email body using the sender's private key. The signature is added as a DKIM-Signature header. The receiving server retrieves the public key from DNS and verifies: (1) the email came from an authorized sender for that domain, and (2) the signed portions were not modified in transit.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. What does SPF specifically protect against (its primary threat model)?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <span class="quiz-correct">A. Email sent from unauthorized/rogue servers claiming to be your domain ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Email content being modified during transit</div>
+            <div class="px-3 py-1 rounded bg-slate-100">C. DNS cache poisoning of email MX records</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Phishing emails with lookalike domain names</div>
+          </div>
+          <div class="quiz-rationale">SPF (Sender Policy Framework) lists which IP addresses are authorized to send email for your domain. It protects against an attacker setting up a rogue mail server and claiming to send from company-x.com — the receiving server checks if the sending IP is in the SPF record and can reject if it is not. SPF does not protect against content modification (DKIM does) or lookalike domains.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. DNSSEC vs DoH — which technology provides DNS record integrity vs DNS query privacy?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. DNSSEC = privacy; DoH = integrity</div>
+            <span class="quiz-correct">B. DNSSEC = integrity; DoH = privacy ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. Both DNSSEC and DoH provide integrity</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Both DNSSEC and DoH provide privacy</div>
+          </div>
+          <div class="quiz-rationale">DNSSEC adds cryptographic signatures to DNS records — it proves that the record content has not been tampered with (integrity). It does NOT hide the fact that a query was made or what was queried. DoH (DNS over HTTPS) encrypts DNS queries inside HTTPS traffic — it hides the query content from network observers (privacy). It does NOT sign record content.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. A user wants to send a confidential email to a colleague using S/MIME. Which key should they use to encrypt the message?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. The sender's private key</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. The sender's public key</div>
+            <span class="quiz-correct">C. The recipient's public key ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. The recipient's private key</div>
+          </div>
+          <div class="quiz-rationale">To encrypt an email, use the RECIPIENT's PUBLIC key. Only the recipient (who holds the corresponding private key) can decrypt the message. This is asymmetric encryption. For signing (proving authenticity), use the SENDER's PRIVATE key — recipients verify with the sender's public key. Encryption = recipient's public key. Signing = sender's private key.</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="d4-lesson-04-wireless.html" class="nav-btn nav-prev">← Lesson 04: Wireless Security</a>
+        <a href="d4-lesson-06-network-attacks.html" class="nav-btn nav-next">Lesson 06: Network Attacks →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

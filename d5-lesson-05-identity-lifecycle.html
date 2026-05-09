@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D5 L5: Identity Lifecycle &amp; Directory Services | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-5-iam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D5: IAM Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-teal-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D5: IAM · 5 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d5-lesson-01-authentication.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Authentication &amp; MFA</a></li>
+        <li><a href="d5-lesson-02-sso-federation.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 SSO &amp; Federation</a></li>
+        <li><a href="d5-lesson-03-access-control-models.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Access Control Models</a></li>
+        <li><a href="d5-lesson-04-pam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Privileged Access Mgmt</a></li>
+        <li><a href="d5-lesson-05-identity-lifecycle.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#0f766e;">05 Identity Lifecycle</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-teal-600">Home</a>
+        <span>›</span>
+        <a href="domain-5-iam.html" class="hover:text-teal-600">Domain 5: IAM</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 5: Identity Lifecycle</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%);">
+        <p class="text-teal-300 text-sm font-semibold mb-1">Domain 5 · Lesson 5 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">Identity Lifecycle (JML) &amp; Directory Services</h1>
+        <p class="text-teal-200 font-medium">Vòng đời Danh tính (JML) &amp; Dịch vụ Thư mục</p>
+      </div>
+
+      <!-- JML Table -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">JML — Joiners, Movers, Leavers</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Event</th>
+                <th>Security Actions</th>
+                <th>Timing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-green-700">Joiner</strong></td>
+                <td>New employee starts</td>
+                <td>Background check → NDA → Role assignment → Access provisioning → Security training</td>
+                <td class="font-semibold text-green-700">Before first day</td>
+              </tr>
+              <tr>
+                <td><strong class="text-yellow-700">Mover</strong></td>
+                <td>Role / team change</td>
+                <td>Remove OLD access FIRST → Add new access → Re-certify → Update manager in system</td>
+                <td class="font-semibold text-yellow-700">Day of change</td>
+              </tr>
+              <tr>
+                <td><strong class="text-red-700">Leaver</strong></td>
+                <td>Termination (any reason)</td>
+                <td>DISABLE all accounts → Revoke all access → Hardware return → Badge deactivation</td>
+                <td class="font-semibold text-red-700">IMMEDIATELY on decision</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-red-700">Critical: Leaver timing</p>
+          <p class="text-sm text-red-600 mt-1">Access must be disabled <strong>IMMEDIATELY upon the termination decision</strong> — not at end of notice period, not on last working day. This applies equally to voluntary resignations. Disgruntled employees cause the most insider threat incidents during their notice period.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-amber-700">Mover: Remove BEFORE Add</p>
+          <p class="text-sm text-amber-600 mt-1">When an employee changes roles, remove their old access BEFORE granting new access. This prevents privilege accumulation during the transition window.</p>
+        </div>
+      </div>
+
+      <!-- Directory Services -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Directory Services</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Purpose</th>
+                <th>Protocol / Port</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-teal-700">LDAP</strong></td>
+                <td>Lightweight directory — query and modify directory data</td>
+                <td>TCP 389 (LDAP), TCP 636 (LDAPS — encrypted)</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">Active Directory</strong></td>
+                <td>Microsoft directory service — Kerberos-based authentication for Windows domains</td>
+                <td>Kerberos (TCP/UDP 88), LDAP (TCP 389/636)</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">RADIUS</strong></td>
+                <td>Centralized AAA for network access — VPN, WiFi, remote access</td>
+                <td>UDP 1812 (authentication), UDP 1813 (accounting)</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">TACACS+</strong></td>
+                <td>Cisco device admin AAA — separates AuthN/AuthZ/Accounting for granular control</td>
+                <td>TCP 49 — encrypts ENTIRE packet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RADIUS vs TACACS+ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">RADIUS vs TACACS+ — Critical Differences</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <p class="font-bold text-slate-700 text-sm mb-2">RADIUS</p>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li>• UDP 1812/1813</li>
+              <li>• Encrypts <strong>password only</strong> in packet</li>
+              <li>• Combines AuthN + AuthZ in one exchange</li>
+              <li>• Best for: network access (VPN, WiFi, 802.1X)</li>
+              <li>• Less granular authorization control</li>
+            </ul>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-lg p-4">
+            <p class="font-bold text-teal-700 text-sm mb-2">TACACS+</p>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li>• TCP 49</li>
+              <li>• Encrypts <strong>ENTIRE packet</strong></li>
+              <li>• Separates AuthN, AuthZ, and Accounting</li>
+              <li>• Best for: privileged device admin (Cisco routers/switches)</li>
+              <li>• More granular — different authz per command</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-amber-800">Exam Trap: TACACS+ = more secure for privileged management</p>
+          <p class="text-sm text-amber-700 mt-1">RADIUS only encrypts the password — rest of the packet (username, attributes) is sent in cleartext. TACACS+ encrypts everything. For managing privileged devices (routers, switches, firewalls), TACACS+ is the correct choice.</p>
+        </div>
+      </div>
+
+      <!-- Access Recertification -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Access Recertification</h2>
+        <p class="text-sm text-slate-600 mb-3">The process of periodically reviewing and confirming that users still need the access they have. This is a management responsibility — not the security team's job to certify on behalf of managers.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="font-bold text-slate-700 text-xs mb-1">Privileged Access</p>
+            <p class="text-sm text-slate-600">Quarterly review — admin portals, production system access, break-glass accounts</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="font-bold text-slate-700 text-xs mb-1">Standard Access</p>
+            <p class="text-sm text-slate-600">Annual review — regular application access, shared drives</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 mt-3">Process: manager receives list of their team's current access → confirms "still needed" or "revoke" → uncertified access auto-revoked → evidence stored for auditors.</p>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">JML</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Joiners</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Movers</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Leavers</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Access Recertification</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">LDAP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">LDAPS</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Active Directory</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">RADIUS</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">TACACS+</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Account Disable</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Account Provisioning</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>Leaver = IMMEDIATE disable — not "after notice period." This is the #1 exam trap. Timing of access revocation is the test.</li>
+          <li>TACACS+ encrypts entire packet; RADIUS encrypts password only. TACACS+ is more secure for privileged device management.</li>
+          <li>TACACS+ = TCP 49; RADIUS = UDP 1812 (auth) / 1813 (accounting). Know these port numbers.</li>
+          <li>Access recertification = manager certifies (not security team — manager knows if the person still needs access).</li>
+          <li>Mover: REMOVE old access BEFORE granting new access — prevents privilege accumulation during the transition.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — TS Engineer Offboarding Checklist (2-Hour Target)</span>
+        <p class="text-sm mb-2">Engineer leaving — all steps must complete within 2 hours of termination decision:</p>
+        <ol class="text-sm space-y-1.5 list-decimal list-inside">
+          <li><strong>GitHub:</strong> Remove from all repos and GitHub org (automate via HR trigger to GitHub Org API)</li>
+          <li><strong>Vault:</strong> Revoke all policies and tokens within 1 hour (vault token revoke -accessor)</li>
+          <li><strong>GCP IAM:</strong> Remove all IAM role bindings (gcloud projects remove-iam-policy-binding)</li>
+          <li><strong>Kubernetes RBAC:</strong> Delete ClusterRoleBinding and RoleBinding for the user</li>
+          <li><strong>Datadog:</strong> Deactivate user account (audit trail preserved — do not delete)</li>
+          <li><strong>Slack:</strong> Deactivate (NOT delete — preserve message history for compliance)</li>
+          <li><strong>Partner portals:</strong> Deactivate in eKYC Vendor, AML Vendor, Bank A admin, Card Processor dashboard (each portal separately)</li>
+          <li><strong>Physical:</strong> Badge deactivated, laptop returned and wiped</li>
+        </ol>
+        <p class="text-sm mt-3 font-semibold">Automation gap: steps 1-6 should be triggered automatically by the HR system on the termination record being created. Manual steps 7-8 should be checklisted in the HR ticket.</p>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. An employee resigns with a 2-week notice period. When exactly should their system access be disabled?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Immediately upon the termination decision — not at the end of the 2-week notice period, not on the last day. Access is disabled on day 1 of the notice period (or the day the resignation is accepted).</span>
+            <div class="quiz-rationale">The notice period represents maximum insider threat risk — the employee knows they're leaving and may have motivation (or pressure) to exfiltrate data, sabotage systems, or retain access for future use. CISSP treats voluntary and involuntary termination identically from an access control perspective. The employee can continue working (if needed) under close supervision or with a temporary reduced-access account, but full prior access must be revoked immediately.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. An engineer moves from Platform C team to Platform A team. What should happen to their Platform C access, and in what order relative to Platform A access?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Platform C access should be removed FIRST, then Platform A access granted. Never grant new access before revoking old access — this prevents accumulation of excessive permissions during the transition window.</span>
+            <div class="quiz-rationale">Movers are a common source of privilege creep. If Platform A access is granted before Platform C access is revoked, even for just a few hours, the engineer temporarily has access to both systems — which violates least privilege. The correct sequence: remove old access → update manager in directory → provision new role → grant new access. This should all happen on the day of the role change, not weeks later.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. RADIUS vs TACACS+ — which protocol encrypts the entire packet, and which is preferred for managing Cisco network device access?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">TACACS+ encrypts the entire packet (TCP 49). TACACS+ is preferred for privileged device management (Cisco routers, switches, firewalls) because of full encryption and per-command authorization granularity.</span>
+            <div class="quiz-rationale">RADIUS encrypts only the password field — the rest of the packet (username, attributes, NAS information) is plaintext and can be observed. For VPN and WiFi users (where the password is the main concern), RADIUS is fine. For managing network devices where an admin might run "show running-config" or "no shutdown" on an interface, TACACS+ is required: full packet encryption plus the ability to authorize specific commands per user.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. In an access recertification review, who is responsible for certifying that an employee still needs their current access — the manager or the security team?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">The manager — because the manager knows whether the employee still performs the job function that requires the access. The security team runs the process (sends the lists, tracks completion, enforces revocations) but cannot certify business need on behalf of managers.</span>
+            <div class="quiz-rationale">This is a management control, not a technical one. The security team doesn't know whether Alice still needs access to the loan origination system — her manager does. If the security team certifies on behalf of managers, the recertification is worthless (they'll approve everything they don't know about). Auditors check that the actual manager of record signed off on each access certification, not a security analyst.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. LDAP vs LDAPS — what port numbers are used and what does LDAPS add?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">LDAP uses TCP port 389 (unencrypted). LDAPS uses TCP port 636 — adds TLS encryption to protect directory queries and credentials in transit. Always use LDAPS in production (LDAP sends credentials in cleartext).</span>
+            <div class="quiz-rationale">LDAP (Lightweight Directory Access Protocol) is used to query directories like Active Directory. Plain LDAP on port 389 sends everything including bind (authentication) credentials in cleartext — anyone on the network can read them. LDAPS wraps LDAP in TLS (port 636), protecting credentials and directory data in transit. STARTTLS on port 389 is an alternative that upgrades the connection to TLS after initial connection. For CISSP: LDAP = 389, LDAPS = 636, know that LDAPS is encrypted.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d5-lesson-04-pam.html" class="nav-btn nav-prev">← Lesson 4: PAM</a>
+        <a href="domain-6-security-assessment.html" class="nav-btn" style="background:#d97706;color:white;">Domain 6: Security Assessment →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

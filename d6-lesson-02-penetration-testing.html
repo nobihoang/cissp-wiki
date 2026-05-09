@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D6 L2: Penetration Testing Methodology | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-6-security-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D6: Assessment Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-amber-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D6: Assessment &amp; Testing · 5 Lessons · 12%</p>
+      <ul class="space-y-1">
+        <li><a href="d6-lesson-01-vulnerability-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Vulnerability Assessment</a></li>
+        <li><a href="d6-lesson-02-penetration-testing.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#92400e;">02 Penetration Testing</a></li>
+        <li><a href="d6-lesson-03-owasp-top10.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 OWASP Top 10</a></li>
+        <li><a href="d6-lesson-04-security-testing.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 SAST, DAST &amp; SCA</a></li>
+        <li><a href="d6-lesson-05-audit-compliance.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Audit &amp; SOC 2</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-amber-600">Home</a>
+        <span>›</span>
+        <a href="domain-6-security-assessment.html" class="hover:text-amber-600">Domain 6</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 2: Penetration Testing</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#451a03 0%,#92400e 60%,#b45309 100%);">
+        <p class="text-amber-300 text-sm font-semibold mb-1">Domain 6 · Lesson 2 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">Penetration Testing Methodology</h1>
+        <p class="text-amber-200 font-medium">Kiểm thử Xâm nhập</p>
+      </div>
+
+      <!-- Box types -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Test Types by Knowledge Level</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Knowledge Given</th>
+                <th>Realism</th>
+                <th>Thoroughness</th>
+                <th>BSP Suitability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-slate-700">Black Box</strong></td>
+                <td>None</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">Most realistic</span></td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">Least thorough</span></td>
+                <td>Limited — misses code-level issues</td>
+              </tr>
+              <tr>
+                <td><strong class="text-amber-700">Gray Box</strong> ⭐</td>
+                <td>Partial (architecture, some creds)</td>
+                <td><span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">Balanced</span></td>
+                <td><span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">Balanced</span></td>
+                <td>Most common for compliance; best ROI</td>
+              </tr>
+              <tr>
+                <td><strong class="text-slate-700">White Box</strong></td>
+                <td>Full (source code, DB schema)</td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">Least realistic</span></td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">Most thorough</span></td>
+                <td>Best for audit/compliance; code-level coverage</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7 Phases -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">7 Penetration Test Phases</h2>
+        <div class="space-y-2">
+          <div class="flex gap-4 p-3 border border-red-200 bg-red-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-black flex items-center justify-center">1</div>
+            <div>
+              <p class="font-bold text-red-800 text-sm">Planning &amp; Scoping</p>
+              <p class="text-xs text-slate-600 mt-0.5">Obtain <strong class="text-red-700">WRITTEN AUTHORIZATION</strong> — legally required before any testing. Define scope, Rules of Engagement, prohibited actions (no DoS, no data destruction), time window, emergency stop contacts.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 border border-slate-200 bg-slate-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-black flex items-center justify-center">2</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Reconnaissance</p>
+              <p class="text-xs text-slate-600 mt-0.5"><strong>Passive:</strong> OSINT, WHOIS, LinkedIn, Shodan — no direct contact with target. <strong>Active:</strong> Nmap port scan, DNS enumeration, banner grabbing — direct contact.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 border border-slate-200 bg-slate-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-black flex items-center justify-center">3</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Scanning &amp; Enumeration</p>
+              <p class="text-xs text-slate-600 mt-0.5">Nmap (ports/services), Nessus (vulnerabilities), Nikto (web), dirsearch (web directories), Enum4linux (SMB).</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 border border-slate-200 bg-slate-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-black flex items-center justify-center">4</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Exploitation</p>
+              <p class="text-xs text-slate-600 mt-0.5">Metasploit, manual exploits, custom payloads. Goal: confirm exploitability and demonstrate initial access or impact.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 border border-slate-200 bg-slate-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-black flex items-center justify-center">5</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Post-Exploitation</p>
+              <p class="text-xs text-slate-600 mt-0.5">Lateral movement, privilege escalation, persistence, data exfiltration proof. Shows true blast radius — not just "can we get in" but "what can we do after."</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 border border-slate-200 bg-slate-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-black flex items-center justify-center">6</div>
+            <div>
+              <p class="font-bold text-slate-700 text-sm">Reporting</p>
+              <p class="text-xs text-slate-600 mt-0.5">Executive summary (risk + business impact) + technical findings (CVSS scores, proof-of-exploit, remediation steps). Dual-audience: CISO and engineers.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-3 border border-green-200 bg-green-50 rounded-lg">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full bg-green-600 text-white text-xs font-black flex items-center justify-center">7</div>
+            <div>
+              <p class="font-bold text-green-800 text-sm">Remediation + Retesting</p>
+              <p class="text-xs text-slate-600 mt-0.5">Fix all findings. Retest to confirm closure. BSP requires closure evidence (written confirmation from pen test firm) for regulatory sign-off.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RoE -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Rules of Engagement (RoE)</h2>
+        <p class="text-sm text-slate-600 mb-3">Formal document signed BEFORE testing begins. Defines what is and isn't allowed during the engagement.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-slate-700 mb-2">RoE Must Cover</p>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li>• Scope definition: exact IPs, domains, APIs in-scope vs out-of-scope</li>
+              <li>• Prohibited actions: no DoS, no data destruction, no SE without authorization</li>
+              <li>• Testing time window: avoid peak hours for production systems</li>
+              <li>• Emergency stop contacts: who to call if something breaks</li>
+              <li>• Data handling: how captured data is stored and destroyed post-engagement</li>
+            </ul>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-amber-700 mb-2">Red / Blue / Purple Teams</p>
+            <ul class="text-sm text-amber-900 space-y-2">
+              <li><strong>Red:</strong> Offensive. Simulates a full adversary campaign (weeks/months). Tests stealth, persistence, all kill chain phases.</li>
+              <li><strong>Blue:</strong> Defensive. Detects and responds. Operates SOC, SIEM, incident response.</li>
+              <li><strong>Purple:</strong> Red and Blue work together — Red attacks, Blue observes. Knowledge transfer improves both sides.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Pen Test</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Black Box</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Gray Box</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">White Box</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Rules of Engagement</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Reconnaissance</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Exploitation</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Post-Exploitation</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Red Team</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Blue Team</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Purple Team</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">OSINT</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>WRITTEN AUTHORIZATION required before any pen test — without it, testing is illegal (Computer Fraud and Abuse Act). Verbal okay is not sufficient.</li>
+          <li>Gray box = most common in real world — balances realism and thoroughness; best ROI for time invested.</li>
+          <li>Red team ≠ pen test — red team simulates full adversary campaign (weeks/months); pen test is time-boxed (days/weeks, specific scope).</li>
+          <li>Rules of Engagement must be signed BEFORE testing starts — no exceptions.</li>
+          <li>Post-exploitation shows TRUE impact — not just "can we get in" but "what can we do after initial access" (lateral movement, data exfiltration).</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — BSP VAPT for Partner E</span>
+        <div class="text-sm space-y-2">
+          <p><strong>Recommended test type:</strong> Gray box — provide architecture docs, API specs, and test credentials. Testers can be more efficient while remaining realistic. BSP doesn't prescribe the box type, so gray box maximizes coverage per testing hour.</p>
+          <p><strong>Pre-test checklist:</strong></p>
+          <ol class="list-decimal list-inside space-y-1 ml-2">
+            <li>Written authorization signed by CISO/CTO before tester touches anything</li>
+            <li>Scope defined: Partner E APIs, mobile app, Card Processor integration — explicitly exclude Bank A systems (out of scope)</li>
+            <li>RoE: no DoS attacks, no accessing real customer data, testing window 9am–5pm PHT only</li>
+            <li>NPC compliance: no actual customer PII to be captured by pen test firm — use synthetic test accounts only</li>
+            <li>Retesting explicitly included in scope after remediation — get written closure attestation</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. A penetration tester receives verbal approval from the CISO over a phone call and begins port scanning production servers. What is the legal status of this activity?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">The testing is potentially illegal — verbal authorization is not sufficient. Written authorization (signed Rules of Engagement) is legally required before any penetration testing activity, including reconnaissance and port scanning.</span>
+            <div class="quiz-rationale">Under laws like the US CFAA (Computer Fraud and Abuse Act) and equivalent laws in PH/VN, unauthorized access to computer systems is illegal — even if you believe you have permission. Only signed written authorization provides legal protection for both the tester and the organization. The tester should stop immediately, obtain a signed RoE, and only then begin. "Verbal okay" from even the highest authority provides no legal protection.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. For BSP regulatory compliance in the Philippines, which pen test type (black/gray/white box) provides the best coverage for an audit requirement?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">White box provides the most thorough coverage for compliance. For regulatory audit purposes, you want to confirm that all known attack surfaces have been tested. Gray box is the most common practical choice that BSP typically accepts.</span>
+            <div class="quiz-rationale">The exam distinction: "most realistic" = black box (simulates an external attacker who knows nothing). "Most thorough for compliance" = white box (ensures no stone is left unturned). For BSP VAPT: white box is ideal but gray box is typically accepted and has better ROI. The CISSP exam answer for "best for compliance audit" is white box. The practical answer for "best balance" is gray box.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. How long does a red team engagement typically run compared to a penetration test, and what does a red team test that a pen test typically doesn't?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Red team: weeks to months (simulates a persistent adversary across the full kill chain). Pen test: days to a few weeks (time-boxed, specific scope). A red team tests whether your Blue team (SOC/IR) can detect and respond to an active, stealthy adversary — a pen test focuses on finding and exploiting vulnerabilities, not testing detection capability.</span>
+            <div class="quiz-rationale">Red team = simulates an APT (Advanced Persistent Threat) actor operating over an extended period. They test stealth (can they remain undetected?), persistence (can they maintain access?), and the Blue team's detection and response capability. Pen test = can we exploit these specific vulnerabilities? The key difference: pen test answers "are we vulnerable?" Red team answers "would we catch an attacker exploiting our vulnerabilities?"</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. What must be defined in Rules of Engagement before a pen test of Partner E begins?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Scope (which systems/APIs are in-scope vs out-of-scope), prohibited actions (no DoS, no accessing real customer data), testing time window (business hours vs off-hours), emergency stop contacts (who to call if something breaks), and data handling (how captured data is stored and destroyed post-engagement).</span>
+            <div class="quiz-rationale">The RoE is a contract that protects both the organization and the testers. Without clear scope, testers might accidentally test a third-party system (e.g., Bank A's infrastructure) causing legal liability. Without prohibited actions, a tester might accidentally take down production. Without emergency contacts, a legitimate production issue during testing could be ignored. Without data handling rules, captured customer PII becomes a compliance incident.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. During post-exploitation of Platform C, a tester achieves initial access via a compromised engineer's credentials, then escalates to an admin role and accesses loan records from all lenders. What does this phase demonstrate beyond the initial access?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Post-exploitation demonstrates the true blast radius — that a single compromised engineer account leads not just to entry, but to privilege escalation and cross-tenant data exposure across all lenders. This proves the business impact (mass PII exposure, regulatory violation) that makes the initial vulnerability critical rather than just theoretical.</span>
+            <div class="quiz-rationale">Initial exploitation proves "we can get in." Post-exploitation proves "getting in means getting everything." For management reporting, the difference is critical: a "low-risk" entry point that leads to full database access is actually a Critical finding. Post-exploitation findings drive the severity rating in the final report and the urgency of remediation. This is why pen tests that stop after initial access are less valuable than those that continue to demonstrate the full attack chain.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d6-lesson-01-vulnerability-assessment.html" class="nav-btn nav-prev">← Lesson 1: Vulnerability Assessment</a>
+        <a href="d6-lesson-03-owasp-top10.html" class="nav-btn" style="background:#d97706;color:white;">Lesson 3: OWASP Top 10 →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ISC2 Professional Ethics | CISSP D1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-1-security-risk-management.html" class="block mt-2 font-bold text-indigo-400 text-sm">D1: Security &amp; Risk Mgmt</a>
+      <span class="text-slate-500 text-xs">10 Lessons · 15%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d1-lesson-01-ethics.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">01 ISC2 Ethics</a>
+      <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+      <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+      <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+      <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+      <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+      <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+      <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+      <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+      <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> ›
+        <a href="domain-1-security-risk-management.html" class="hover:text-indigo-600">D1: Security &amp; Risk Mgmt</a> ›
+        ISC2 Professional Ethics
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 1 · Lesson 1 of 10</div>
+        <h1 class="text-2xl font-bold mb-1">ISC2 Professional Ethics</h1>
+        <p class="text-indigo-200 text-sm">Đạo đức Nghề nghiệp ISC2</p>
+      </div>
+
+      <!-- Theory -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">ISC2 Code of Ethics — 4 Canons</h2>
+        <p class="text-slate-600 text-sm mb-4">The ISC2 Code of Ethics governs how CISSP holders must behave. The four canons are listed in <strong>priority order</strong> — when canons conflict, the lower-numbered canon always wins.</p>
+
+        <div class="space-y-3 mb-5">
+          <div class="flex gap-3 p-3 rounded-lg" style="background:#eef2ff">
+            <span class="bg-indigo-700 text-white text-xs font-bold px-2 py-1 rounded h-fit">1</span>
+            <div>
+              <div class="font-semibold text-indigo-900 text-sm">Protect society, the common good, necessary public trust and confidence, and the infrastructure</div>
+              <div class="text-indigo-700 text-xs mt-1">Highest priority. Public welfare supersedes all other obligations.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg" style="background:#f0fdf4">
+            <span class="bg-green-700 text-white text-xs font-bold px-2 py-1 rounded h-fit">2</span>
+            <div>
+              <div class="font-semibold text-green-900 text-sm">Act honorably, honestly, justly, responsibly, and legally</div>
+              <div class="text-green-700 text-xs mt-1">Personal integrity. Even if your employer asks you to act otherwise.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg" style="background:#fffbeb">
+            <span class="bg-yellow-600 text-white text-xs font-bold px-2 py-1 rounded h-fit">3</span>
+            <div>
+              <div class="font-semibold text-yellow-900 text-sm">Provide diligent and competent service to principals</div>
+              <div class="text-yellow-700 text-xs mt-1">Principals = clients and employers. Serve them well, but not above society.</div>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg" style="background:#fdf2f8">
+            <span class="bg-purple-700 text-white text-xs font-bold px-2 py-1 rounded h-fit">4</span>
+            <div>
+              <div class="font-semibold text-purple-900 text-sm">Advance and protect the profession</div>
+              <div class="text-purple-700 text-xs mt-1">Lowest priority. Support ISC2, mentor others, uphold the field's reputation.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mb-2">Key Ethical Principles</h3>
+        <ul class="text-slate-600 text-sm space-y-2 mb-4">
+          <li><strong>Canon priority rule:</strong> When canons conflict, lower-numbered canon wins. Society (1) beats client loyalty (3) every time.</li>
+          <li><strong>Reasonable person standard:</strong> Would a reasonable, competent security professional make the same decision in the same context?</li>
+          <li><strong>Ethics vs legal:</strong> Something can be legal but unethical (e.g., selling user data legally but without consent disclosure). CISSP requires ethical behavior beyond the legal minimum.</li>
+          <li><strong>Organizational code of ethics:</strong> Companies should have their own code of ethics aligned with ISC2's canons — not weaker.</li>
+          <li><strong>Duty to report:</strong> Security professionals must report illegal activity even if it harms their organization or their own employment.</li>
+        </ul>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <table>
+          <thead><tr><th>Term</th><th>Tiếng Việt</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Code of Ethics</strong></td><td>Bộ quy tắc đạo đức</td><td>Principles governing professional behavior for all ISC2 members</td></tr>
+            <tr><td><strong>Canon</strong></td><td>Điều khoản</td><td>Each of the 4 priority-ordered ethical principles in ISC2's code</td></tr>
+            <tr><td><strong>Principal</strong></td><td>Đối tác / Khách hàng</td><td>Clients and employers who rely on the security professional's services</td></tr>
+            <tr><td><strong>Reasonable Person Standard</strong></td><td>Tiêu chuẩn người hợp lý</td><td>Would a typical, competent professional act the same way in this situation?</td></tr>
+            <tr><td><strong>Duty to Report</strong></td><td>Nghĩa vụ báo cáo</td><td>Obligation to disclose illegal or seriously unethical activity — even to authorities</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="space-y-2 text-sm">
+          <li><strong>1. Canon ORDER matters</strong> — Society (Canon 1) always comes before client loyalty (Canon 3). This is the #1 tested concept in ethics questions.</li>
+          <li><strong>2. Classic scenario:</strong> "An ISC2 member discovers their employer is violating privacy laws." The answer is always: member must report/escalate, even if it harms the company. Canon 1 overrides Canon 3.</li>
+          <li><strong>3. "What should a CISSP do first" with an ethical conflict</strong> → protect society, then be honest. Never cover up violations to protect the employer.</li>
+          <li><strong>4. Ethics vs legal trap:</strong> Just because something is legal doesn't make it ethical. CISSP requires the higher ethical standard.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout callout-action">
+        <span class="ct">Work Application — FinTech Company X</span>
+        <p class="text-sm">Apply Canon 1 at FinTech Company X: if you discover a partner integration (e.g., a new data enrichment vendor) leaks customer PII to a third party without consent, you must escalate — even if it disrupts the partnership or delays a product launch. The Decree 13/2023 obligation and customer trust supersede business relationships.</p>
+        <p class="text-sm mt-2"><strong>Practical action:</strong> Document the finding in writing, escalate to CTO and Legal, and require a remediation plan before resuming the integration. Silence or delay would violate Canon 1 (society) and Canon 2 (honesty). If the employer refuses to act, the CISSP's duty to report may extend to regulatory authorities (SBV/MPS for VN, NPC for PH).</p>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A CISSP working at a fintech discovers their company is selling customer transaction data to a marketing firm without user consent — which is technically legal under current contracts but violates user expectations. What should the CISSP do?</p>
+          <span class="quiz-correct">A) Report the practice to management and demand it be stopped, even if it risks the CISSP's employment</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Canon 1 (protect society) takes priority over Canon 3 (serve the employer). Even if the practice is legally permitted, it is ethically wrong. The CISSP must escalate internally and, if not remediated, consider external reporting. The "reasonable person standard" supports this action.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A security engineer discovers the company is violating banking regulations in how it stores transaction logs. The CEO tells the engineer to stay quiet until after the next funding round. What is the engineer's duty?</p>
+          <span class="quiz-correct">A) Must report the violation — Canon 1 and Canon 2 require honesty and societal protection over employer loyalty</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Duty to report illegal activity is explicit in the ISC2 code. Canon 1 (protect society/infrastructure) and Canon 2 (act legally and honestly) both override Canon 3 (serve principals). Staying quiet at the CEO's request violates multiple canons.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. Which ISC2 Canon covers providing skillful and diligent service to clients and employers?</p>
+          <span class="quiz-correct">A) Canon 3 — Provide diligent and competent service to principals</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> Canon 3 covers service to "principals" — a term that includes both clients and employers. It requires competence (being skilled), diligence (working hard), and confidentiality of client information. However, it is subordinate to Canon 1 and Canon 2.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. A CISSP must make a judgment call on whether to disclose a minor security vulnerability to a client. Which standard best guides this decision?</p>
+          <span class="quiz-correct">A) The Reasonable Person Standard — would a typical competent security professional make the same choice?</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> The Reasonable Person Standard asks whether another skilled, prudent security professional would make the same decision in the same context. It is the ethical benchmark when explicit rules don't cover a situation. Generally, disclosure of known vulnerabilities aligns with this standard.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A company's legal team confirms that sharing user behavioral data with advertisers is fully compliant with local law. A CISSP objects. Which of the following best justifies the objection?</p>
+          <span class="quiz-correct">A) Something can be legal but still unethical — ISC2 requires ethical behavior that goes beyond the legal minimum</span>
+          <div class="quiz-rationale"><strong>Rationale:</strong> The ISC2 Code of Ethics explicitly holds members to a higher standard than mere legal compliance. Canon 1 includes protecting "public trust and confidence" — not just obeying the law. A CISSP can and should object to practices that are legal but undermine user trust or societal welfare.</div>
+        </div>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="domain-1-security-risk-management.html" class="nav-btn nav-prev">← D1 Overview</a>
+        <a href="d1-lesson-02-cia-triad.html" class="nav-btn nav-next">02 CIA Triad →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

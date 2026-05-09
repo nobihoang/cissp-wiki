@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CISSP Acronyms — Bilingual Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-track{background:transparent}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    .nav-link{transition:background-color .15s ease,color .15s ease}
+    .nav-link:hover{background-color:#1e293b;color:#e2e8f0}
+    .card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    table{width:100%;border-collapse:collapse;margin:.5rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem;position:sticky;top:0;z-index:10}
+    td{padding:.6rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    tr:hover td{background:#f8fafc}
+    .acronym{font-weight:700;color:#4f46e5;font-family:monospace;font-size:.9rem}
+    .domain-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:.1rem .4rem;border-radius:9999px;margin-left:.3rem;vertical-align:middle}
+    .d1{background:#eef2ff;color:#4338ca}
+    .d2{background:#eff6ff;color:#1d4ed8}
+    .d3{background:#f5f3ff;color:#6d28d9}
+    .d4{background:#f0f9ff;color:#0369a1}
+    .d5{background:#f0fdfa;color:#0f766e}
+    .d6{background:#fffbeb;color:#92400e}
+    .d7{background:#fff7ed;color:#9a3412}
+    .d8{background:#fff1f2;color:#9f1239}
+    .dall{background:#f1f5f9;color:#475569}
+    .filter-btn{padding:.3rem .75rem;border-radius:.4rem;font-size:.8rem;font-weight:600;border:1px solid #e2e8f0;cursor:pointer;background:white;color:#475569}
+    .filter-btn:hover{background:#f1f5f9}
+    .filter-btn.active{background:#4f46e5;color:white;border-color:#4f46e5}
+    .pair-left{background:#eff6ff}
+    .pair-right{background:#f0fdfa}
+    .diff-cell{background:#fffbeb;font-size:.8rem;color:#92400e;font-weight:600}
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- ═══════════════════════════════════════════
+       STICKY LEFT SIDEBAR
+  ════════════════════════════════════════════ -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <!-- Logo -->
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-indigo-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">8 Domains</p>
+      <ul class="space-y-1">
+        <li><a href="domain-1-security-risk-management.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+          <span class="text-sm font-medium leading-tight">Security &amp; Risk Mgmt</span></a></li>
+        <li><a href="domain-2-asset-security.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+          <span class="text-sm font-medium leading-tight">Asset Security</span></a></li>
+        <li><a href="domain-3-security-architecture.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-violet-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+          <span class="text-sm font-medium leading-tight">Architecture &amp; Eng.</span></a></li>
+        <li><a href="domain-4-network-security.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-sky-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+          <span class="text-sm font-medium leading-tight">Network Security</span></a></li>
+        <li><a href="domain-5-iam.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-teal-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+          <span class="text-sm font-medium leading-tight">IAM</span></a></li>
+        <li><a href="domain-6-security-assessment.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+          <span class="text-sm font-medium leading-tight">Assessment &amp; Testing</span></a></li>
+        <li><a href="domain-7-security-operations.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-orange-600 text-white text-xs font-bold flex items-center justify-center">7</span>
+          <span class="text-sm font-medium leading-tight">Security Operations</span></a></li>
+        <li><a href="domain-8-software-development.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 group">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-rose-600 text-white text-xs font-bold flex items-center justify-center">8</span>
+          <span class="text-sm font-medium leading-tight">Software Dev Security</span></a></li>
+      </ul>
+
+      <div class="border-t border-slate-700 my-4"></div>
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">Study Guide</p>
+      <ul class="space-y-1">
+        <li><a href="start-here.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">🚀</span><span>Start Here</span></a></li>
+        <li><a href="cissp-mindset.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">🧠</span><span>ISC2 Mindset</span></a></li>
+        <li><a href="exam-tips.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">⚡</span><span>Exam Tips</span></a></li>
+        <li><a href="acronyms.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold" style="background:#475569;color:white;"><span class="text-base">📋</span><span>Acronyms</span></a></li>
+      </ul>
+
+      <div class="border-t border-slate-700 my-4"></div>
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">Practice Quizzes (100Q)</p>
+      <ul class="space-y-1">
+        <li><a href="quiz-d1-security-risk.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-indigo-700 text-white text-xs font-bold flex items-center justify-center">1</span><span>Quiz D1</span></a></li>
+        <li><a href="quiz-d2-asset-security.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-blue-700 text-white text-xs font-bold flex items-center justify-center">2</span><span>Quiz D2</span></a></li>
+        <li><a href="quiz-d3-architecture.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-violet-700 text-white text-xs font-bold flex items-center justify-center">3</span><span>Quiz D3</span></a></li>
+        <li><a href="quiz-d4-network.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-sky-700 text-white text-xs font-bold flex items-center justify-center">4</span><span>Quiz D4</span></a></li>
+        <li><a href="quiz-d5-iam.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-teal-700 text-white text-xs font-bold flex items-center justify-center">5</span><span>Quiz D5</span></a></li>
+        <li><a href="quiz-d6-assessment.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-amber-700 text-white text-xs font-bold flex items-center justify-center">6</span><span>Quiz D6</span></a></li>
+        <li><a href="quiz-d7-operations.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-orange-700 text-white text-xs font-bold flex items-center justify-center">7</span><span>Quiz D7</span></a></li>
+        <li><a href="quiz-d8-software.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-rose-700 text-white text-xs font-bold flex items-center justify-center">8</span><span>Quiz D8</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- Study Streak -->
+    <div class="px-4 py-4 border-t border-slate-700">
+      <div class="bg-slate-800 rounded-xl px-4 py-3 flex items-center gap-3">
+        <div class="text-2xl">🔥</div>
+        <div>
+          <p class="text-white text-sm font-semibold">Study Streak</p>
+          <p class="text-indigo-400 text-xs font-medium">Keep it going!</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════ -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+
+    <!-- Hero Header -->
+    <header style="background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#0f172a 100%);" class="text-white px-8 py-12">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="bg-indigo-500 bg-opacity-30 rounded-lg p-2">
+            <span class="text-2xl">📋</span>
+          </div>
+          <span class="text-indigo-300 text-sm font-semibold tracking-wide uppercase">CISSP Quick Reference</span>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight mb-2 leading-tight">
+          CISSP Acronyms / Từ điển Viết tắt CISSP
+        </h1>
+        <p class="text-indigo-200 text-lg mb-4">200+ acronyms across all 8 domains with Vietnamese explanations</p>
+        <div class="bg-indigo-900 bg-opacity-50 border border-indigo-600 rounded-lg px-4 py-3 inline-block">
+          <span class="text-indigo-200 text-sm">💡 Dùng <kbd class="bg-indigo-700 px-1.5 py-0.5 rounded text-xs font-mono">Ctrl+F</kbd> để tìm nhanh / Use <kbd class="bg-indigo-700 px-1.5 py-0.5 rounded text-xs font-mono">Ctrl+F</kbd> to search quickly</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+
+      <!-- Domain Filter Buttons -->
+      <div class="card">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-sm font-semibold text-slate-600 mr-2">Filter by Domain:</span>
+          <button class="filter-btn active" onclick="filterDomain('all')">All</button>
+          <button class="filter-btn" onclick="filterDomain('d1')"><span class="d1 domain-badge">D1</span> Risk</button>
+          <button class="filter-btn" onclick="filterDomain('d2')"><span class="d2 domain-badge">D2</span> Asset</button>
+          <button class="filter-btn" onclick="filterDomain('d3')"><span class="d3 domain-badge">D3</span> Arch</button>
+          <button class="filter-btn" onclick="filterDomain('d4')"><span class="d4 domain-badge">D4</span> Network</button>
+          <button class="filter-btn" onclick="filterDomain('d5')"><span class="d5 domain-badge">D5</span> IAM</button>
+          <button class="filter-btn" onclick="filterDomain('d6')"><span class="d6 domain-badge">D6</span> Assess</button>
+          <button class="filter-btn" onclick="filterDomain('d7')"><span class="d7 domain-badge">D7</span> Ops</button>
+          <button class="filter-btn" onclick="filterDomain('d8')"><span class="d8 domain-badge">D8</span> Dev</button>
+          <button class="filter-btn" onclick="filterDomain('d3d4')"><span class="d3 domain-badge">Crypto</span></button>
+          <span class="ml-auto text-xs text-slate-400" id="rowCount"></span>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="card">
+        <div class="flex items-center gap-6 flex-wrap text-sm">
+          <span class="font-semibold text-slate-600">Exam Importance:</span>
+          <span>⭐ Low</span>
+          <span>⭐⭐ Medium</span>
+          <span>⭐⭐⭐ Critical — appears frequently on exam</span>
+          <span class="ml-auto"><span class="d1 domain-badge">D1</span> D1=Risk  <span class="d2 domain-badge">D2</span> D2=Asset  <span class="d3 domain-badge">D3</span> D3=Arch  <span class="d4 domain-badge">D4</span> D4=Net  <span class="d5 domain-badge">D5</span> D5=IAM  <span class="d6 domain-badge">D6</span> D6=Assess  <span class="d7 domain-badge">D7</span> D7=Ops  <span class="d8 domain-badge">D8</span> D8=Dev</span>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+           SECTION 1: ALPHABETICAL TABLE
+      ═══════════════════════════════════ -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div style="padding:1.25rem 1.75rem 0.75rem;border-bottom:1px solid #e2e8f0;">
+          <h2 class="text-xl font-bold text-slate-800">Alphabetical Acronym Reference</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Sorted A–Z · All CISSP domains · Bilingual English/Vietnamese</p>
+        </div>
+        <div style="overflow-x:auto;">
+        <table id="acronymTable">
+          <thead>
+            <tr>
+              <th style="width:90px;">Acronym</th>
+              <th style="width:220px;">Full Name</th>
+              <th>Tiếng Việt (Vietnamese Explanation)</th>
+              <th style="width:80px;">Domain</th>
+              <th style="width:90px;">Importance</th>
+            </tr>
+          </thead>
+          <tbody id="acronymBody">
+            <!-- A -->
+            <tr data-domain="d5"><td class="acronym">AAA</td><td>Authentication, Authorization, Accounting</td><td>Ba trụ cột kiểm soát truy cập: xác thực danh tính, cấp quyền truy cập, và ghi lại nhật ký hoạt động.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">ABAC</td><td>Attribute-Based Access Control</td><td>Mô hình kiểm soát truy cập dựa trên thuộc tính của người dùng, tài nguyên và môi trường — linh hoạt hơn RBAC.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">ACL</td><td>Access Control List</td><td>Danh sách quy tắc xác định ai được phép truy cập tài nguyên nào và với quyền gì (đọc, ghi, thực thi).</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">AES</td><td>Advanced Encryption Standard</td><td>Thuật toán mã hóa đối xứng chuẩn toàn cầu với độ dài khóa 128/192/256-bit — nền tảng của bảo mật hiện đại.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">AH</td><td>Authentication Header (IPSec)</td><td>Giao thức IPSec cung cấp xác thực và toàn vẹn dữ liệu nhưng KHÔNG mã hóa nội dung gói tin.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">ALE</td><td>Annualized Loss Expectancy</td><td>Tổn thất tài chính kỳ vọng mỗi năm = SLE × ARO; công thức trung tâm của phân tích rủi ro định lượng CISSP.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">APT</td><td>Advanced Persistent Threat</td><td>Mối đe dọa tinh vi, có tổ chức (thường là nhà nước bảo trợ) xâm nhập mạng dài hạn để đánh cắp dữ liệu.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">ARP</td><td>Address Resolution Protocol</td><td>Giao thức dịch địa chỉ IP sang MAC; dễ bị tấn công ARP Spoofing/Poisoning trong mạng nội bộ.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">ARO</td><td>Annualized Rate of Occurrence</td><td>Tần suất ước tính một sự cố xảy ra trong một năm; kết hợp với SLE để tính ALE.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">ATAM</td><td>Architecture Tradeoff Analysis Method</td><td>Phương pháp đánh giá kiến trúc phần mềm để xác định đánh đổi giữa các thuộc tính chất lượng như bảo mật và hiệu suất.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">AUP</td><td>Acceptable Use Policy</td><td>Chính sách quy định cách người dùng được phép sử dụng tài sản CNTT của tổ chức một cách hợp lệ.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">AV</td><td>Asset Value</td><td>Giá trị tài sản — đầu vào để tính SLE và cuối cùng là ALE trong phân tích rủi ro định lượng.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <!-- B -->
+            <tr data-domain="d1"><td class="acronym">BCP</td><td>Business Continuity Plan</td><td>Kế hoạch tổng thể đảm bảo hoạt động kinh doanh tiếp tục trong và sau thảm họa; là kế hoạch cha của DRP.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">BIA</td><td>Business Impact Analysis</td><td>Phân tích xác định tác động của sự gián đoạn lên từng chức năng kinh doanh; cơ sở để thiết lập RTO và RPO.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">BFLA</td><td>Broken Function Level Authorization</td><td>Lỗ hổng API khi người dùng thấp quyền gọi được các API chức năng dành cho admin — top lỗi OWASP API.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">BOLA</td><td>Broken Object Level Authorization</td><td>Lỗ hổng API phổ biến nhất: người dùng A truy cập dữ liệu của người dùng B bằng cách thay ID đối tượng.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐⭐</td></tr>
+            <!-- C -->
+            <tr data-domain="d3"><td class="acronym">CA</td><td>Certificate Authority</td><td>Tổ chức tin cậy phát hành và quản lý chứng chỉ số X.509 trong hạ tầng PKI.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CAB</td><td>Change Advisory Board</td><td>Hội đồng xem xét và phê duyệt các thay đổi hệ thống để đảm bảo không gây rủi ro không kiểm soát.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">CAC</td><td>Common Access Card</td><td>Thẻ thông minh PIV của chính phủ Mỹ dùng để xác thực đa yếu tố cả vật lý lẫn kỹ thuật số.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐</td></tr>
+            <tr data-domain="dall"><td class="acronym">CAT</td><td>Computerized Adaptive Testing</td><td>Định dạng thi CISSP 2024+: câu hỏi thích nghi theo năng lực người thi (125–175 câu); không có điểm cố định.</td><td><span class="dall domain-badge">All</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">CCM</td><td>Counter with CBC-MAC (AES mode)</td><td>Chế độ AES kết hợp mã hóa (CTR) và xác thực (CBC-MAC); dùng trong Wi-Fi WPA2/CCMP.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">CER</td><td>Crossover Error Rate</td><td>Điểm giao FAR=FRR trong sinh trắc học — tiêu chuẩn so sánh độ chính xác giữa các hệ thống xác thực.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CERT</td><td>Computer Emergency Response Team</td><td>Đội phản ứng khẩn cấp máy tính; xử lý và phối hợp ứng phó sự cố an ninh mạng ở cấp độ tổ chức/quốc gia.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">CFAA</td><td>Computer Fraud and Abuse Act</td><td>Luật liên bang Mỹ cấm truy cập trái phép vào máy tính và mạng; cơ sở pháp lý cho nhiều vụ truy tố tội phạm mạng.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">CIA</td><td>Confidentiality, Integrity, Availability (Triad)</td><td>Tam giác bảo mật cốt lõi của CISSP: Bảo mật (ngăn lộ thông tin), Toàn vẹn (ngăn sửa đổi), Sẵn sàng (đảm bảo truy cập).</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CI</td><td>Configuration Item</td><td>Bất kỳ thành phần nào được quản lý trong CMDB — phần cứng, phần mềm, tài liệu — theo quy trình ITIL.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CIRT</td><td>Computer Incident Response Team</td><td>Đội nội bộ chuyên xử lý sự cố bảo mật; tương tự CSIRT nhưng thường dùng trong phạm vi công ty.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">CISO</td><td>Chief Information Security Officer</td><td>Giám đốc An toàn Thông tin — chịu trách nhiệm chiến lược bảo mật tổng thể và báo cáo với Ban giám đốc.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CKL</td><td>STIG Checklist (formerly)</td><td>Danh sách kiểm tra cấu hình bảo mật theo DISA STIG; thường dùng trong môi trường chính phủ Mỹ.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CMDB</td><td>Configuration Management Database</td><td>Cơ sở dữ liệu lưu trữ tất cả CI và mối quan hệ giữa chúng; nền tảng cho quản lý thay đổi và sự cố.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">CRL</td><td>Certificate Revocation List</td><td>Danh sách chứng chỉ số đã bị thu hồi trước hạn do CA phát hành; có thể cũ hơn OCSP.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">CSIRT</td><td>Computer Security Incident Response Team</td><td>Đội chuyên trách phản ứng sự cố an toàn thông tin; có thể hoạt động nội bộ hoặc theo thuê ngoài.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">CSP</td><td>Cloud Service Provider</td><td>Nhà cung cấp dịch vụ đám mây (AWS, Azure, GCP); trách nhiệm bảo mật được chia sẻ theo mô hình Shared Responsibility.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">CSPM</td><td>Cloud Security Posture Management</td><td>Công cụ tự động kiểm tra cấu hình đám mây để phát hiện sai lệch bảo mật (S3 bucket công khai, IAM quá rộng…).</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">CTR</td><td>Counter Mode (AES cipher mode)</td><td>Chế độ mã hóa AES dùng bộ đếm để tạo keystream; cho phép xử lý song song và không cần padding.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d6"><td class="acronym">CVE</td><td>Common Vulnerabilities and Exposures</td><td>Hệ thống định danh chuẩn cho các lỗ hổng bảo mật đã biết (VD: CVE-2021-44228 là Log4Shell).</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d6"><td class="acronym">CVSS</td><td>Common Vulnerability Scoring System</td><td>Hệ thống chấm điểm 0-10 cho mức độ nghiêm trọng của lỗ hổng; giúp ưu tiên vá lỗi trong quản lý lỗ hổng.</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">CWPP</td><td>Cloud Workload Protection Platform</td><td>Nền tảng bảo vệ workload đám mây (VM, container, serverless) khỏi các mối đe dọa runtime.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <!-- D -->
+            <tr data-domain="d5"><td class="acronym">DAC</td><td>Discretionary Access Control</td><td>Mô hình kiểm soát truy cập tùy quyết: chủ sở hữu tài nguyên tự quyết định ai được truy cập (VD: file permissions Unix).</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DAI</td><td>Dynamic ARP Inspection</td><td>Tính năng switch ngăn ARP Spoofing bằng cách kiểm tra bảng DHCP Snooping trước khi chấp nhận ARP reply.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d6"><td class="acronym">DAST</td><td>Dynamic Application Security Testing</td><td>Kiểm thử bảo mật ứng dụng đang chạy từ bên ngoài (black-box); mô phỏng hacker tấn công ứng dụng thực tế.</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DDoS</td><td>Distributed Denial of Service</td><td>Tấn công làm ngập hệ thống bằng lưu lượng từ nhiều nguồn phân tán; nhắm vào thuộc tính Availability của CIA.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">DEP</td><td>Data Execution Prevention</td><td>Cơ chế phần cứng/phần mềm ngăn thực thi code trong vùng nhớ chỉ-dữ-liệu; chống buffer overflow exploit.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DKIM</td><td>DomainKeys Identified Mail</td><td>Cơ chế email ký số nội dung thư bằng private key của domain; người nhận xác minh bằng public key DNS.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d2"><td class="acronym">DLP</td><td>Data Loss Prevention</td><td>Giải pháp phát hiện và ngăn chặn dữ liệu nhạy cảm bị rò rỉ qua email, USB, upload web hoặc in ấn.</td><td><span class="d2 domain-badge">D2</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DMARC</td><td>Domain-based Message Authentication, Reporting &amp; Conformance</td><td>Chính sách email kết hợp SPF và DKIM để xác định hành động khi email fail (none/quarantine/reject).</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DMZ</td><td>Demilitarized Zone</td><td>Vùng mạng trung gian giữa Internet và mạng nội bộ; đặt các server công khai (web, email) để cô lập rủi ro.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DNS</td><td>Domain Name System</td><td>Hệ thống phân giải tên miền thành địa chỉ IP; mục tiêu của tấn công DNS Poisoning và DNS Hijacking.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DNSSEC</td><td>DNS Security Extensions</td><td>Bộ mở rộng DNS thêm chữ ký số vào bản ghi DNS để ngăn giả mạo dữ liệu DNS (DNS Spoofing).</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DoH</td><td>DNS over HTTPS</td><td>Truy vấn DNS được mã hóa trong HTTPS (port 443); tăng quyền riêng tư nhưng khó monitor hơn cho SOC.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DoS</td><td>Denial of Service</td><td>Tấn công từ một nguồn nhằm làm hệ thống không thể phục vụ người dùng hợp lệ; vi phạm Availability.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DoT</td><td>DNS over TLS</td><td>Truy vấn DNS được mã hóa bằng TLS (port 853); thay thế DNS thường văn để bảo vệ quyền riêng tư.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d2"><td class="acronym">DPA</td><td>Data Protection Authority / Data Processing Agreement</td><td>Cơ quan bảo vệ dữ liệu (GDPR) hoặc thỏa thuận xử lý dữ liệu giữa controller và processor.</td><td><span class="d2 domain-badge">D2</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">DRP</td><td>Disaster Recovery Plan</td><td>Kế hoạch kỹ thuật để khôi phục hệ thống IT sau thảm họa; là phần con của BCP tập trung vào công nghệ.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">DTP</td><td>Dynamic Trunking Protocol</td><td>Giao thức Cisco tự động thương lượng VLAN trunk; nên tắt để ngăn tấn công VLAN hopping.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <!-- E -->
+            <tr data-domain="d3"><td class="acronym">EAL</td><td>Evaluation Assurance Level</td><td>Mức độ đảm bảo (EAL1-EAL7) trong Common Criteria đánh giá độ tin cậy của sản phẩm bảo mật.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">ECC</td><td>Elliptic Curve Cryptography</td><td>Mật mã học đường cong elliptic — khóa ngắn hơn RSA nhưng bảo mật tương đương; lý tưởng cho thiết bị di động.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">EDR</td><td>Endpoint Detection and Response</td><td>Giải pháp bảo vệ endpoint real-time: phát hiện, điều tra và phản ứng tự động với mối đe dọa trên thiết bị đầu cuối.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">EF</td><td>Exposure Factor</td><td>Tỷ lệ phần trăm giá trị tài sản bị mất khi sự cố xảy ra; EF × AV = SLE trong tính toán rủi ro.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">ESP</td><td>Encapsulating Security Payload (IPSec)</td><td>Giao thức IPSec cung cấp mã hóa, xác thực và toàn vẹn; phổ biến hơn AH vì bảo vệ toàn diện hơn.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">EV Certificate</td><td>Extended Validation Certificate</td><td>Chứng chỉ SSL/TLS với quy trình xác minh danh tính tổ chức nghiêm ngặt nhất; hiển thị tên công ty trong browser.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <!-- F -->
+            <tr data-domain="d5"><td class="acronym">FAR</td><td>False Acceptance Rate</td><td>Tỷ lệ sinh trắc học chấp nhận nhầm người không hợp lệ — FAR thấp = bảo mật cao hơn nhưng FRR tăng.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">FIDO2</td><td>Fast Identity Online 2</td><td>Chuẩn xác thực không mật khẩu dùng khóa công khai; nền tảng của WebAuthn và passkey hiện đại.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">FIPS</td><td>Federal Information Processing Standards</td><td>Chuẩn xử lý thông tin liên bang Mỹ (NIST); FIPS 140-2/3 đánh giá mô-đun mật mã cho môi trường chính phủ.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">FRR</td><td>False Rejection Rate</td><td>Tỷ lệ sinh trắc học từ chối nhầm người hợp lệ — FRR cao = bất tiện người dùng nhưng FRR thấp tăng FAR.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <!-- G -->
+            <tr data-domain="d3"><td class="acronym">GCM</td><td>Galois/Counter Mode (AES)</td><td>Chế độ AES-GCM cung cấp cả mã hóa (CTR) và xác thực (GHASH); dùng trong TLS 1.3 và WPA3.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d2"><td class="acronym">GDPR</td><td>General Data Protection Regulation</td><td>Quy định bảo vệ dữ liệu cá nhân của EU; áp dụng cho mọi tổ chức xử lý dữ liệu công dân EU toàn cầu.</td><td><span class="d2 domain-badge">D2</span></td><td>⭐⭐⭐</td></tr>
+            <!-- H -->
+            <tr data-domain="d7"><td class="acronym">HIDS</td><td>Host-based Intrusion Detection System</td><td>Hệ thống phát hiện xâm nhập cài trên từng host; phân tích log, file system và system call cục bộ.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">HMAC</td><td>Hash-based Message Authentication Code</td><td>Mã xác thực thông điệp dùng hàm hash + khóa bí mật; đảm bảo toàn vẹn VÀ xác thực nguồn gốc.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">HSM</td><td>Hardware Security Module</td><td>Thiết bị phần cứng chuyên dụng lưu trữ và xử lý khóa mật mã an toàn; không thể trích xuất khóa ra ngoài.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">HSTS</td><td>HTTP Strict Transport Security</td><td>Header HTTP bắt buộc trình duyệt chỉ kết nối HTTPS; ngăn SSL stripping và downgrade attacks.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">HVAC</td><td>Heating, Ventilation, Air Conditioning</td><td>Hệ thống điều hòa không khí datacenter; kiểm soát nhiệt độ và độ ẩm là yếu tố bảo mật vật lý quan trọng.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <!-- I -->
+            <tr data-domain="d5"><td class="acronym">IAM</td><td>Identity and Access Management</td><td>Khung quản lý danh tính và quyền truy cập: ai là ai, được phép làm gì, và ghi nhận mọi hoạt động.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d6"><td class="acronym">IAST</td><td>Interactive Application Security Testing</td><td>Kiểm thử bảo mật ứng dụng kết hợp: agent cài trong app phân tích real-time khi chạy test thông thường.</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">IaaS</td><td>Infrastructure as a Service</td><td>Mô hình đám mây cung cấp hạ tầng ảo (VM, storage, network); khách hàng chịu trách nhiệm OS và trên.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">ICFR</td><td>Internal Controls over Financial Reporting</td><td>Kiểm soát nội bộ báo cáo tài chính theo SOX; CISO phải đảm bảo hệ thống IT không thể bị thao túng.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">ICS</td><td>Industrial Control System</td><td>Hệ thống điều khiển công nghiệp (SCADA, PLC, DCS); bảo mật OT khác với IT — availability ưu tiên nhất.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">IDS</td><td>Intrusion Detection System</td><td>Hệ thống phát hiện xâm nhập: theo dõi thụ động và cảnh báo — KHÔNG tự động chặn; IPS mới chặn.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">IKE</td><td>Internet Key Exchange</td><td>Giao thức thương lượng khóa cho IPSec (IKEv2 là phiên bản hiện đại); thiết lập SA (Security Association).</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">IoA</td><td>Indicators of Attack</td><td>Dấu hiệu hành vi tấn công đang xảy ra (TTPs); chủ động hơn IoC vì phát hiện sớm trước khi có thiệt hại.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">IoC</td><td>Indicators of Compromise</td><td>Bằng chứng kỹ thuật số cho thấy hệ thống đã bị xâm phạm (hash file độc, IP C2, domain…).</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">IP</td><td>Internet Protocol</td><td>Giao thức tầng mạng (Layer 3) định tuyến gói tin; IPv4 (32-bit) và IPv6 (128-bit) là hai phiên bản chính.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">IPS</td><td>Intrusion Prevention System</td><td>Hệ thống phòng chống xâm nhập: đặt inline trong luồng mạng, tự động chặn lưu lượng độc hại.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">IPSec</td><td>Internet Protocol Security</td><td>Bộ giao thức bảo mật tầng mạng (L3); mã hóa và xác thực gói IP — nền tảng của VPN site-to-site.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">IRM</td><td>Information Risk Management</td><td>Quy trình quản lý rủi ro thông tin: nhận diện, đánh giá, xử lý và giám sát rủi ro liên quan đến thông tin.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <!-- J -->
+            <tr data-domain="d5"><td class="acronym">JIT</td><td>Just-In-Time Access</td><td>Cấp quyền truy cập đặc quyền tạm thời theo yêu cầu và tự động thu hồi sau khi hoàn thành nhiệm vụ.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">JML</td><td>Joiners, Movers, Leavers</td><td>Chu kỳ quản lý danh tính nhân viên: cấp quyền khi vào (J), điều chỉnh khi chuyển vị trí (M), thu hồi khi nghỉ (L).</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">JWT</td><td>JSON Web Token</td><td>Token JSON được ký (hoặc mã hóa) dùng để xác thực và truyền claims giữa các dịch vụ trong kiến trúc microservices.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <!-- K -->
+            <tr data-domain="d5"><td class="acronym">KDC</td><td>Key Distribution Center</td><td>Thành phần trung tâm của Kerberos phát hành TGT và Service Ticket; cả AS và TGS đều chạy trong KDC.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">KPI</td><td>Key Performance Indicator</td><td>Chỉ số đo lường hiệu quả hoạt động bảo mật; ví dụ: MTTD, MTTR, số lỗ hổng nghiêm trọng chưa vá.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <!-- L -->
+            <tr data-domain="d5"><td class="acronym">LDAP</td><td>Lightweight Directory Access Protocol</td><td>Giao thức truy cập dịch vụ thư mục (port 389); thường kết nối ứng dụng với Active Directory để xác thực.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">LDAPS</td><td>LDAP over SSL/TLS</td><td>LDAP được mã hóa TLS (port 636); bắt buộc dùng thay LDAP thường để bảo vệ thông tin xác thực.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <!-- M -->
+            <tr data-domain="d5"><td class="acronym">MAC</td><td>Mandatory Access Control</td><td>Hệ thống kiểm soát truy cập bắt buộc dựa trên nhãn bảo mật (label); hệ thống — không phải chủ sở hữu — ra quyết định.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">MAC (crypto)</td><td>Message Authentication Code</td><td>Giá trị mật mã đảm bảo toàn vẹn và xác thực nguồn gốc thông điệp; HMAC là triển khai phổ biến nhất.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">MFA</td><td>Multi-Factor Authentication</td><td>Xác thực đa yếu tố kết hợp ít nhất 2 trong 3 loại: điều bạn biết, điều bạn có, điều bạn là.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">MITRE ATT&amp;CK</td><td>Adversarial Tactics, Techniques &amp; Common Knowledge</td><td>Khung tri thức mô tả chiến thuật và kỹ thuật tấn công thực tế; dùng để threat hunt và đánh giá phòng thủ.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">mTLS</td><td>Mutual TLS</td><td>TLS xác thực hai chiều: cả client và server đều xuất trình chứng chỉ; tiêu chuẩn trong zero-trust và microservices.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">MTD</td><td>Maximum Tolerable Downtime</td><td>Thời gian gián đoạn tối đa một chức năng kinh doanh có thể chịu đựng trước khi gây thiệt hại không thể phục hồi; MTD &gt; RTO.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">MTTD</td><td>Mean Time to Detect</td><td>Thời gian trung bình từ khi sự cố bắt đầu đến khi được phát hiện; MTTD thấp = phát hiện nhanh hơn.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">MTTR</td><td>Mean Time to Recover / Repair</td><td>Thời gian trung bình từ khi phát hiện đến khi khôi phục xong; MTTR thấp = phản ứng và phục hồi hiệu quả.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <!-- N -->
+            <tr data-domain="d4"><td class="acronym">NAC</td><td>Network Access Control</td><td>Hệ thống kiểm tra thiết bị trước khi cho vào mạng (patch level, antivirus, certificate); cách ly thiết bị không tuân thủ.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">NAT</td><td>Network Address Translation</td><td>Dịch địa chỉ IP private sang public; che giấu cấu trúc mạng nội bộ nhưng không phải biện pháp bảo mật thực sự.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">NDA</td><td>Non-Disclosure Agreement</td><td>Thỏa thuận bảo mật thông tin giữa các bên; kiểm soát pháp lý quan trọng khi chia sẻ thông tin nhạy cảm.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">NGFW</td><td>Next-Generation Firewall</td><td>Tường lửa thế hệ mới: lọc L7, phân tích ứng dụng, IPS tích hợp, TLS inspection và user identity awareness.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">NIDS</td><td>Network-based Intrusion Detection System</td><td>IDS đặt tại điểm chiến lược trong mạng; phân tích lưu lượng mạng thụ động để phát hiện dấu hiệu tấn công.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="dall"><td class="acronym">NIST</td><td>National Institute of Standards and Technology</td><td>Cơ quan tiêu chuẩn Mỹ ban hành các framework bảo mật quan trọng: CSF, RMF, SP 800-53, FIPS.</td><td><span class="dall domain-badge">All</span></td><td>⭐⭐⭐</td></tr>
+            <!-- O -->
+            <tr data-domain="d3"><td class="acronym">OCSP</td><td>Online Certificate Status Protocol</td><td>Giao thức kiểm tra real-time trạng thái thu hồi của một chứng chỉ số; nhanh hơn và mới hơn CRL.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">OIDC</td><td>OpenID Connect</td><td>Lớp identity xây dựng trên OAuth 2.0; chuẩn xác thực hiện đại cho web/mobile dùng JWT ID Token.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">OAuth</td><td>Open Authorization (OAuth 2.0)</td><td>Framework ủy quyền (authorization) cho phép ứng dụng thứ ba truy cập tài nguyên thay mặt người dùng.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">OTP</td><td>One-Time Password</td><td>Mật khẩu dùng một lần (TOTP hoặc HOTP); yếu tố xác thực "điều bạn có" trong MFA.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">OWASP</td><td>Open Worldwide Application Security Project</td><td>Tổ chức phi lợi nhuận cung cấp OWASP Top 10 (lỗ hổng web phổ biến), ASVS và nhiều tài nguyên bảo mật ứng dụng.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐⭐</td></tr>
+            <!-- P -->
+            <tr data-domain="d3"><td class="acronym">PaaS</td><td>Platform as a Service</td><td>Đám mây cung cấp nền tảng phát triển (runtime, DB, middleware); khách hàng chịu trách nhiệm code và dữ liệu.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">PAM</td><td>Privileged Access Management</td><td>Quản lý tài khoản đặc quyền: vault mật khẩu, ghi phiên (session recording), JIT access — ngăn lạm dụng quyền admin.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">PAW</td><td>Privileged Access Workstation</td><td>Máy trạm chuyên dụng chỉ dùng cho các tác vụ admin — không lướt web hay email để giảm attack surface.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">PBAC</td><td>Policy-Based Access Control</td><td>Kiểm soát truy cập dựa trên chính sách tập trung; linh hoạt nhất, thường kết hợp RBAC và ABAC.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">PCI-DSS</td><td>Payment Card Industry Data Security Standard</td><td>Tiêu chuẩn bảo mật thẻ thanh toán của Visa/Mastercard; bắt buộc cho mọi tổ chức xử lý dữ liệu thẻ.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">PFS</td><td>Perfect Forward Secrecy</td><td>Tính chất mật mã đảm bảo mỗi phiên dùng khóa độc lập; lộ khóa dài hạn không giải mã được phiên cũ.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d2"><td class="acronym">PHI</td><td>Protected Health Information</td><td>Thông tin sức khỏe được bảo vệ theo HIPAA; bao gồm hồ sơ y tế, kế hoạch điều trị và thông tin thanh toán.</td><td><span class="d2 domain-badge">D2</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d2"><td class="acronym">PII</td><td>Personally Identifiable Information</td><td>Thông tin nhận dạng cá nhân (tên, CCCD, email, địa chỉ); đối tượng bảo vệ của GDPR, CCPA và nhiều luật khác.</td><td><span class="d2 domain-badge">D2</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">PIV</td><td>Personal Identity Verification</td><td>Chuẩn thẻ thông minh FIPS 201 của chính phủ Mỹ cho xác thực đa yếu tố vật lý và kỹ thuật số.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">PKI</td><td>Public Key Infrastructure</td><td>Hạ tầng khóa công khai: CA, chứng chỉ X.509, CRL/OCSP — nền tảng tin cậy cho TLS, email ký số và code signing.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">PMF</td><td>Privacy Management Framework</td><td>Khung quản lý quyền riêng tư (ISC2/NIST); hướng dẫn tích hợp privacy vào chu kỳ sống thông tin.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <!-- R -->
+            <tr data-domain="d5"><td class="acronym">RA</td><td>Registration Authority</td><td>Thực thể xác minh danh tính người yêu cầu chứng chỉ trước khi CA phát hành; phân tách nhiệm vụ với CA.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">RADIUS</td><td>Remote Authentication Dial-In User Service</td><td>Giao thức AAA trung tập hóa xác thực mạng; dùng cho Wi-Fi 802.1X, VPN và quản lý thiết bị mạng.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">RBAC</td><td>Role-Based Access Control</td><td>Kiểm soát truy cập theo vai trò: quyền gắn với role, không gắn với người dùng — dễ quản lý theo chức năng công việc.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="dall"><td class="acronym">RFC</td><td>Request for Comments</td><td>Tài liệu kỹ thuật chuẩn hóa các giao thức Internet (IETF); TLS, HTTPS, OAuth đều được định nghĩa qua RFC.</td><td><span class="dall domain-badge">All</span></td><td>⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">RPO</td><td>Recovery Point Objective</td><td>Lượng dữ liệu tối đa có thể mất sau thảm họa (tính bằng thời gian); quyết định tần suất backup.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">RPKI</td><td>Resource Public Key Infrastructure</td><td>Hạ tầng PKI cho định tuyến Internet: ký và xác thực BGP route announcements để ngăn BGP hijacking.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">RSA</td><td>Rivest–Shamir–Adleman</td><td>Thuật toán mã hóa bất đối xứng dựa trên bài toán phân tích số nguyên tố; dùng để trao đổi khóa và chữ ký số.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">RTO</td><td>Recovery Time Objective</td><td>Thời gian tối đa cho phép hệ thống ngừng hoạt động sau thảm họa; quyết định loại giải pháp DR cần thiết.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <!-- S -->
+            <tr data-domain="d3"><td class="acronym">SaaS</td><td>Software as a Service</td><td>Phần mềm như dịch vụ (Gmail, Salesforce); CSP quản lý tất cả, khách hàng chỉ chịu trách nhiệm dữ liệu và cấu hình.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">SAML</td><td>Security Assertion Markup Language</td><td>Chuẩn XML-based cho SSO doanh nghiệp qua browser; identity provider xác thực và gửi assertion cho service provider.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d6"><td class="acronym">SAST</td><td>Static Application Security Testing</td><td>Phân tích mã nguồn tĩnh tìm lỗ hổng mà không chạy code; phát hiện sớm nhất trong SDLC (shift-left).</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d6"><td class="acronym">SCA</td><td>Software Composition Analysis</td><td>Phân tích thư viện và dependency mã nguồn mở để phát hiện lỗ hổng đã biết (CVE) trong supply chain.</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">SCIM</td><td>System for Cross-domain Identity Management</td><td>Chuẩn REST API tự động đồng bộ danh tính giữa IdP và ứng dụng; tự động hóa JML lifecycle.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">SCRM</td><td>Supply Chain Risk Management</td><td>Quản lý rủi ro chuỗi cung ứng: đánh giá nhà cung cấp, phần mềm bên thứ ba và phần cứng từ nhà sản xuất.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">SDE</td><td>Secure Development Environment</td><td>Môi trường phát triển phần mềm được bảo mật: kiểm soát truy cập, scan tự động và cô lập từ môi trường production.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">SIEM</td><td>Security Information and Event Management</td><td>Nền tảng thu thập, tương quan và phân tích log từ nhiều nguồn để phát hiện mối đe dọa và hỗ trợ tuân thủ.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">SLA</td><td>Service Level Agreement</td><td>Thỏa thuận mức dịch vụ quy định uptime, RTO/RPO cam kết và trách nhiệm giữa nhà cung cấp và khách hàng.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">SLE</td><td>Single Loss Expectancy</td><td>Tổn thất tài chính kỳ vọng từ một sự cố đơn lẻ = AV × EF; thành phần trong tính toán ALE.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">SLSA</td><td>Supply-chain Levels for Software Artifacts</td><td>Framework Google đánh giá độ tin cậy chuỗi cung ứng phần mềm (4 mức); đảm bảo tính toàn vẹn artifact.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">SOC</td><td>Security Operations Center</td><td>Trung tâm vận hành bảo mật: đội ngũ và hệ thống giám sát 24/7, phát hiện và phản ứng sự cố.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">SOC 1/2/3</td><td>Service Organization Control Reports</td><td>SOC 1: kiểm soát tài chính. SOC 2: bảo mật/availability (Type I=thiết kế, Type II=vận hành). SOC 3: tóm tắt công khai.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d1"><td class="acronym">SoD</td><td>Separation of Duties</td><td>Nguyên tắc phân tách nhiệm vụ: không một người nào kiểm soát toàn bộ quy trình nhạy cảm — ngăn gian lận.</td><td><span class="d1 domain-badge">D1</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">SPF</td><td>Sender Policy Framework</td><td>Bản ghi DNS liệt kê máy chủ được phép gửi email cho domain; ngăn giả mạo địa chỉ gửi (email spoofing).</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d2"><td class="acronym">SPI</td><td>Sensitive Personal Information</td><td>Thông tin cá nhân nhạy cảm cao (y tế, tôn giáo, tình dục, sinh trắc học); cần bảo vệ đặc biệt theo GDPR/CCPA.</td><td><span class="d2 domain-badge">D2</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">SSO</td><td>Single Sign-On</td><td>Đăng nhập một lần để truy cập nhiều ứng dụng; SAML và OIDC là hai giao thức SSO phổ biến nhất.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">SSRF</td><td>Server-Side Request Forgery</td><td>Tấn công buộc server gửi request nội bộ đến tài nguyên tùy ý; thường dùng để truy cập metadata cloud (AWS IMDSv1).</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">STRIDE</td><td>Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege</td><td>Framework Microsoft phân loại 6 loại mối đe dọa trong threat modeling — mỗi chữ cái là một danh mục đe dọa.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐⭐</td></tr>
+            <!-- T -->
+            <tr data-domain="d4"><td class="acronym">TACACS+</td><td>Terminal Access Controller Access-Control System Plus</td><td>Giao thức AAA của Cisco mã hóa toàn bộ gói tin (khác RADIUS chỉ mã hóa password); dùng cho quản lý thiết bị mạng.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">TCB</td><td>Trusted Computing Base</td><td>Tổng hợp tất cả phần cứng, firmware và phần mềm thi hành chính sách bảo mật của hệ thống — càng nhỏ càng an toàn.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">TGT</td><td>Ticket-Granting Ticket (Kerberos)</td><td>Vé Kerberos do AS cấp sau khi xác thực thành công; dùng để yêu cầu service ticket mà không cần nhập lại mật khẩu.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">TLS</td><td>Transport Layer Security</td><td>Giao thức mã hóa tầng vận chuyển (thay SSL); TLS 1.3 là phiên bản hiện tại — nền tảng của HTTPS, LDAPS, SMTPS.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">TOTP</td><td>Time-based One-Time Password</td><td>Mật khẩu một lần dựa trên thời gian (RFC 6238); thay đổi mỗi 30 giây — nền tảng của ứng dụng authenticator.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d3"><td class="acronym">TPM</td><td>Trusted Platform Module</td><td>Chip bảo mật trên bo mạch chủ lưu trữ khóa mật mã và đo lường tính toàn vẹn hệ thống; nền tảng của BitLocker.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">TTP</td><td>Tactics, Techniques and Procedures</td><td>Cách thức hoạt động của kẻ tấn công; MITRE ATT&amp;CK là thư viện TTP toàn diện nhất hiện nay.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d8"><td class="acronym">TOCTOU</td><td>Time of Check / Time of Use</td><td>Lỗ hổng race condition: điều kiện kiểm tra thay đổi trong khoảng thời gian giữa check và use — loại lỗi đặc biệt khó phát hiện.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐⭐</td></tr>
+            <!-- U -->
+            <tr data-domain="d3"><td class="acronym">UDI</td><td>Unconstrained Data Item (Clark-Wilson)</td><td>Dữ liệu không có ràng buộc trong mô hình Clark-Wilson; đối lập với CDI (Constrained Data Item) được kiểm soát chặt.</td><td><span class="d3 domain-badge">D3</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">UPS</td><td>Uninterruptible Power Supply</td><td>Nguồn điện dự phòng tức thời bảo vệ thiết bị khỏi mất điện đột ngột; thiết yếu cho datacenter và ICS.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">UTM</td><td>Unified Threat Management</td><td>Thiết bị bảo mật tích hợp: firewall + IPS + antivirus + VPN + content filter trong một hộp; phù hợp SME.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐</td></tr>
+            <!-- V -->
+            <tr data-domain="d6"><td class="acronym">VAPT</td><td>Vulnerability Assessment and Penetration Testing</td><td>Kết hợp đánh giá lỗ hổng (tìm và phân loại) với kiểm thử xâm nhập (khai thác thực tế) để đánh giá toàn diện.</td><td><span class="d6 domain-badge">D6</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">VLAN</td><td>Virtual Local Area Network</td><td>Phân đoạn mạng logic trên switch; cô lập lưu lượng giữa các nhóm người dùng mà không cần tách vật lý.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">VPN</td><td>Virtual Private Network</td><td>Kênh mạng riêng ảo mã hóa lưu lượng qua mạng công cộng; IPSec cho site-to-site, TLS cho remote access.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <!-- W -->
+            <tr data-domain="d4"><td class="acronym">WAF</td><td>Web Application Firewall</td><td>Tường lửa ứng dụng web lọc và chặn lưu lượng HTTP/S độc hại (SQLi, XSS, CSRF); hoạt động ở Layer 7.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d5"><td class="acronym">WebAuthn</td><td>Web Authentication API</td><td>API W3C cho phép xác thực không mật khẩu bằng passkey/khóa bảo mật phần cứng; triển khai FIDO2 trên web.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">WPA2</td><td>Wi-Fi Protected Access 2</td><td>Chuẩn bảo mật Wi-Fi dùng AES-CCMP; WPA2-Enterprise dùng 802.1X/RADIUS, Personal dùng PSK.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d4"><td class="acronym">WPA3</td><td>Wi-Fi Protected Access 3</td><td>Chuẩn Wi-Fi mới nhất với SAE (Simultaneous Authentication of Equals) — thay PSK để ngăn offline dictionary attacks.</td><td><span class="d4 domain-badge">D4</span></td><td>⭐⭐⭐</td></tr>
+            <tr data-domain="d7"><td class="acronym">WRT</td><td>Work Recovery Time</td><td>Thời gian cần để xử lý backlog công việc tích lũy sau khi hệ thống phục hồi; WRT + RTO ≤ MTD.</td><td><span class="d7 domain-badge">D7</span></td><td>⭐⭐</td></tr>
+            <!-- X -->
+            <tr data-domain="d5"><td class="acronym">XACML</td><td>eXtensible Access Control Markup Language</td><td>Ngôn ngữ XML chuẩn OASIS định nghĩa chính sách kiểm soát truy cập mịn (fine-grained) cho ABAC/PBAC.</td><td><span class="d5 domain-badge">D5</span></td><td>⭐⭐</td></tr>
+            <!-- Additional -->
+            <tr data-domain="d8"><td class="acronym">SBOM</td><td>Software Bill of Materials</td><td>Danh sách thành phần phần mềm (thư viện, dependency, phiên bản) — thiết yếu cho quản lý lỗ hổng supply chain.</td><td><span class="d8 domain-badge">D8</span></td><td>⭐⭐⭐</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+           SECTION 2: CONFUSED PAIRS
+      ═══════════════════════════════════ -->
+      <div class="card" style="padding:0;overflow:hidden;margin-top:2rem;">
+        <div style="padding:1.25rem 1.75rem 0.75rem;border-bottom:1px solid #e2e8f0;">
+          <h2 class="text-xl font-bold text-slate-800">⚡ Quick Cheat Table — Most Confused Pairs</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Side-by-side comparison of commonly confused acronyms on the CISSP exam</p>
+        </div>
+        <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:160px;">Pair</th>
+              <th style="width:260px;">Left Term</th>
+              <th style="width:260px;">Right Term</th>
+              <th>Key Difference (Điểm phân biệt)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="acronym">IDS vs IPS</td>
+              <td class="pair-left"><strong>IDS</strong> — Detect only (passive, out-of-band)<br><span class="text-slate-500 text-xs">Phát hiện và cảnh báo, KHÔNG chặn</span></td>
+              <td class="pair-right"><strong>IPS</strong> — Detect + Block (inline, active)<br><span class="text-slate-500 text-xs">Đặt inline, tự động chặn lưu lượng độc hại</span></td>
+              <td class="diff-cell">IPS là active — đặt inline trong luồng mạng. IDS chỉ nghe thụ động. Nếu bị bypass → chọn IDS.</td>
+            </tr>
+            <tr>
+              <td class="acronym">BCP vs DRP</td>
+              <td class="pair-left"><strong>BCP</strong> — Business focus (toàn bộ tổ chức)<br><span class="text-slate-500 text-xs">Kế hoạch cha, bao gồm con người, quy trình</span></td>
+              <td class="pair-right"><strong>DRP</strong> — IT/Technical focus (khôi phục hệ thống)<br><span class="text-slate-500 text-xs">Kế hoạch con, tập trung khôi phục công nghệ</span></td>
+              <td class="diff-cell">BCP là kế hoạch cha tổng thể. DRP là tập con kỹ thuật bên trong BCP. BCP &gt; DRP.</td>
+            </tr>
+            <tr>
+              <td class="acronym">FAR vs FRR</td>
+              <td class="pair-left"><strong>FAR</strong> — False Acceptance (wrong person IN)<br><span class="text-slate-500 text-xs">Rủi ro bảo mật — kẻ xấu được vào</span></td>
+              <td class="pair-right"><strong>FRR</strong> — False Rejection (right person OUT)<br><span class="text-slate-500 text-xs">Rủi ro khả dụng — người dùng hợp lệ bị chặn</span></td>
+              <td class="diff-cell">FAR = vấn đề bảo mật (tệ hơn). FRR = vấn đề trải nghiệm. CER là điểm cân bằng FAR=FRR.</td>
+            </tr>
+            <tr>
+              <td class="acronym">MTTD vs MTTR</td>
+              <td class="pair-left"><strong>MTTD</strong> — Time to Detect (từ khi bắt đầu)<br><span class="text-slate-500 text-xs">Đo khả năng phát hiện sớm của SOC</span></td>
+              <td class="pair-right"><strong>MTTR</strong> — Time to Recover (từ khi phát hiện)<br><span class="text-slate-500 text-xs">Đo tốc độ xử lý và khôi phục sự cố</span></td>
+              <td class="diff-cell">MTTD bắt đầu từ khi sự cố xảy ra. MTTR bắt đầu từ khi phát hiện. Cả hai đều muốn thấp.</td>
+            </tr>
+            <tr>
+              <td class="acronym">SOC 2 T1 vs T2</td>
+              <td class="pair-left"><strong>Type I</strong> — Point-in-time design check<br><span class="text-slate-500 text-xs">Kiểm tra thiết kế kiểm soát tại một thời điểm</span></td>
+              <td class="pair-right"><strong>Type II</strong> — Operating over 6–12 months<br><span class="text-slate-500 text-xs">Kiểm tra vận hành thực tế theo thời gian</span></td>
+              <td class="diff-cell">Type II = đảm bảo cao hơn vì kiểm tra vận hành thực tế, không chỉ thiết kế. Khách hàng thích T2.</td>
+            </tr>
+            <tr>
+              <td class="acronym">SAST vs DAST</td>
+              <td class="pair-left"><strong>SAST</strong> — Source code, static (white-box)<br><span class="text-slate-500 text-xs">Phân tích mã nguồn khi không chạy — sớm trong SDLC</span></td>
+              <td class="pair-right"><strong>DAST</strong> — Running app, dynamic (black-box)<br><span class="text-slate-500 text-xs">Kiểm thử khi app đang chạy — gần production</span></td>
+              <td class="diff-cell">SAST = shift-left, phát hiện sớm hơn. DAST = phát hiện runtime issues. IAST kết hợp cả hai.</td>
+            </tr>
+            <tr>
+              <td class="acronym">Due Care vs Due Diligence</td>
+              <td class="pair-left"><strong>Due Care</strong> — Ongoing action (doing the right thing)<br><span class="text-slate-500 text-xs">Hành động liên tục: vá lỗi, monitor, train nhân viên</span></td>
+              <td class="pair-right"><strong>Due Diligence</strong> — Research before decision<br><span class="text-slate-500 text-xs">Nghiên cứu trước khi quyết định: đánh giá vendor</span></td>
+              <td class="diff-cell">Diligence = trước (research/investigate). Care = sau (implement/maintain). Diligence → Care.</td>
+            </tr>
+            <tr>
+              <td class="acronym">DAC vs MAC</td>
+              <td class="pair-left"><strong>DAC</strong> — Owner controls (flexible, Unix-like)<br><span class="text-slate-500 text-xs">Chủ sở hữu quyết định — linh hoạt nhất</span></td>
+              <td class="pair-right"><strong>MAC</strong> — System enforces labels (rigid)<br><span class="text-slate-500 text-xs">Hệ thống áp dụng nhãn — nghiêm ngặt nhất (SE Linux)</span></td>
+              <td class="diff-cell">MAC = hệ thống kiểm soát, không phải người dùng. MAC nghiêm ngặt nhất, DAC linh hoạt nhất.</td>
+            </tr>
+            <tr>
+              <td class="acronym">SAML vs OIDC</td>
+              <td class="pair-left"><strong>SAML</strong> — Enterprise browser SSO (XML-based)<br><span class="text-slate-500 text-xs">Dành cho doanh nghiệp qua browser — phức tạp hơn</span></td>
+              <td class="pair-right"><strong>OIDC</strong> — Modern API/mobile (JWT-based)<br><span class="text-slate-500 text-xs">Xây trên OAuth 2.0 — cho mobile và API hiện đại</span></td>
+              <td class="diff-cell">OIDC được xây dựng trên OAuth 2.0, dùng JWT. SAML dùng XML assertions. OIDC = hiện đại hơn.</td>
+            </tr>
+            <tr>
+              <td class="acronym">Anonymization vs Pseudonymization</td>
+              <td class="pair-left"><strong>Anonymization</strong> — Irreversible, no longer PII<br><span class="text-slate-500 text-xs">Không thể khôi phục danh tính — không còn là PII</span></td>
+              <td class="pair-right"><strong>Pseudonymization</strong> — Reversible, still PII<br><span class="text-slate-500 text-xs">Thay thế định danh — vẫn là PII dưới GDPR</span></td>
+              <td class="diff-cell">Tính có thể đảo ngược (reversibility) là điểm phân biệt. Anonymization = loại bỏ hoàn toàn. Pseudo = còn key.</td>
+            </tr>
+            <tr>
+              <td class="acronym">CRL vs OCSP</td>
+              <td class="pair-left"><strong>CRL</strong> — Batch list (có thể cũ)<br><span class="text-slate-500 text-xs">Tải về toàn bộ danh sách — có thể stale nhiều giờ</span></td>
+              <td class="pair-right"><strong>OCSP</strong> — Real-time single check<br><span class="text-slate-500 text-xs">Truy vấn real-time cho một chứng chỉ — mới hơn</span></td>
+              <td class="diff-cell">OCSP tươi hơn và nhanh hơn. OCSP Stapling cải thiện thêm. CRL = download toàn bộ list, có thể cũ.</td>
+            </tr>
+            <tr>
+              <td class="acronym">RTO vs RPO</td>
+              <td class="pair-left"><strong>RTO</strong> — Downtime tolerance (time)<br><span class="text-slate-500 text-xs">Hệ thống được phép ngừng bao lâu? → quyết định DR tier</span></td>
+              <td class="pair-right"><strong>RPO</strong> — Data loss tolerance (data)<br><span class="text-slate-500 text-xs">Mất bao nhiêu dữ liệu là chấp nhận được? → tần suất backup</span></td>
+              <td class="diff-cell">RTO = thời gian ngừng hệ thống. RPO = lượng dữ liệu mất. RTO → DR solution. RPO → backup frequency.</td>
+            </tr>
+            <tr>
+              <td class="acronym">IoC vs IoA</td>
+              <td class="pair-left"><strong>IoC</strong> — Evidence of past/present compromise<br><span class="text-slate-500 text-xs">Bằng chứng sau sự kiện: hash, IP, domain độc</span></td>
+              <td class="pair-right"><strong>IoA</strong> — Active behavioral indicators<br><span class="text-slate-500 text-xs">Dấu hiệu hành vi đang tấn công — phát hiện sớm hơn</span></td>
+              <td class="diff-cell">IoA chủ động hơn — phát hiện attack đang diễn ra. IoC phản ứng sau khi đã bị xâm phạm.</td>
+            </tr>
+            <tr>
+              <td class="acronym">IPSec Tunnel vs Transport</td>
+              <td class="pair-left"><strong>Tunnel Mode</strong> — Full packet encrypted<br><span class="text-slate-500 text-xs">Mã hóa toàn bộ IP gốc, thêm IP header mới — VPN gateway</span></td>
+              <td class="pair-right"><strong>Transport Mode</strong> — Payload only<br><span class="text-slate-500 text-xs">Chỉ mã hóa payload, giữ IP header gốc — host-to-host</span></td>
+              <td class="diff-cell">Tunnel = che giấu địa chỉ IP gốc, dùng cho VPN site-to-site. Transport = host-to-host trực tiếp.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center py-8 text-slate-400 text-sm">
+        <p>CISSP Acronym Reference · 200+ terms · All 8 Domains · Bilingual EN/VI</p>
+        <p class="mt-1">ISC2 CISSP Exam Prep 2026 · <a href="index.html" class="text-indigo-400 hover:underline">Back to Wiki Home</a></p>
+      </div>
+
+    </div><!-- /max-w-6xl -->
+  </main>
+
+  <script>
+    // Domain filter
+    function filterDomain(domain) {
+      const rows = document.querySelectorAll('#acronymBody tr');
+      let count = 0;
+      rows.forEach(row => {
+        const d = row.getAttribute('data-domain');
+        if (domain === 'all' || d === domain || (domain === 'd3d4' && (d === 'd3' || d === 'd4'))) {
+          row.style.display = '';
+          count++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+      document.getElementById('rowCount').textContent = count + ' acronyms shown';
+      // Update button styles
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Show total count on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const total = document.querySelectorAll('#acronymBody tr').length;
+      document.getElementById('rowCount').textContent = total + ' acronyms shown';
+    });
+  </script>
+
+</body>
+</html>

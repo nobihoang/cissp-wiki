@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D5 L2: SSO, Federation &amp; Identity Protocols | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+    code{background:#1e293b;color:#e2e8f0;padding:.1rem .4rem;border-radius:.25rem;font-family:monospace;font-size:.85rem}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-5-iam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D5: IAM Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-teal-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D5: IAM · 5 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d5-lesson-01-authentication.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Authentication &amp; MFA</a></li>
+        <li><a href="d5-lesson-02-sso-federation.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#0f766e;">02 SSO &amp; Federation</a></li>
+        <li><a href="d5-lesson-03-access-control-models.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Access Control Models</a></li>
+        <li><a href="d5-lesson-04-pam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Privileged Access Mgmt</a></li>
+        <li><a href="d5-lesson-05-identity-lifecycle.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Identity Lifecycle</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-teal-600">Home</a>
+        <span>›</span>
+        <a href="domain-5-iam.html" class="hover:text-teal-600">Domain 5: IAM</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 2: SSO &amp; Federation</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%);">
+        <p class="text-teal-300 text-sm font-semibold mb-1">Domain 5 · Lesson 2 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">SSO, Federation &amp; Identity Protocols</h1>
+        <p class="text-teal-200 font-medium">Đăng nhập Một lần &amp; Giao thức Danh tính</p>
+      </div>
+
+      <!-- SSO Protocols -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">SSO Protocol Comparison</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>Purpose</th>
+                <th>Format</th>
+                <th>Use Case</th>
+                <th>TS Relevance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-teal-700">Kerberos</strong></td>
+                <td>AuthN — ticket-based</td>
+                <td>Proprietary tickets</td>
+                <td>Windows Active Directory</td>
+                <td>Internal service (rare)</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">SAML 2.0</strong></td>
+                <td>AuthN — browser SSO</td>
+                <td>XML assertions</td>
+                <td>Enterprise web apps</td>
+                <td>Admin portal SSO potential</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">OAuth 2.0</strong></td>
+                <td>AuthZ delegation</td>
+                <td>JSON + HTTP</td>
+                <td>API access grants</td>
+                <td>Platform C uses JWT Bearer tokens</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">OIDC</strong></td>
+                <td>AuthN (on top of OAuth)</td>
+                <td>JWT (ID Token)</td>
+                <td>Modern app SSO</td>
+                <td>"Login with Google" pattern</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kerberos -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Kerberos Flow</h2>
+        <div class="flex flex-wrap gap-2 items-center text-sm mb-4">
+          <div class="bg-slate-100 rounded-lg px-3 py-2 text-center">
+            <p class="font-bold text-slate-700">Client</p>
+          </div>
+          <span class="text-slate-400">→ AS →</span>
+          <div class="bg-teal-50 border border-teal-300 rounded-lg px-3 py-2 text-center">
+            <p class="font-bold text-teal-700">TGT</p>
+            <p class="text-xs text-slate-500">Ticket Granting Ticket</p>
+          </div>
+          <span class="text-slate-400">→ TGS →</span>
+          <div class="bg-teal-50 border border-teal-300 rounded-lg px-3 py-2 text-center">
+            <p class="font-bold text-teal-700">Service Ticket</p>
+          </div>
+          <span class="text-slate-400">→</span>
+          <div class="bg-slate-100 rounded-lg px-3 py-2 text-center">
+            <p class="font-bold text-slate-700">Service</p>
+          </div>
+        </div>
+        <ul class="text-sm text-slate-600 space-y-1">
+          <li><strong>KDC</strong> (Key Distribution Center) = AS (Authentication Server) + TGS (Ticket Granting Server)</li>
+          <li><strong>Single point of failure:</strong> if KDC goes down, all Kerberos authentication fails</li>
+          <li><strong>Tickets are time-limited</strong> (default 10 hours) — prevents replay attacks but requires clock sync (NTP)</li>
+        </ul>
+      </div>
+
+      <!-- OAuth vs OIDC -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">OAuth 2.0 vs OIDC — Critical Distinction</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <p class="font-bold text-orange-800 text-sm mb-2">OAuth 2.0 = AUTHORIZATION</p>
+            <p class="text-sm text-slate-600">Answers: <em>"What can this app access?"</em></p>
+            <p class="text-xs text-slate-500 mt-2">Delegates access to resources. Issues access tokens (opaque or JWT). Does NOT tell you who the user is — no identity claims.</p>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-lg p-4">
+            <p class="font-bold text-teal-800 text-sm mb-2">OIDC = AUTHENTICATION (on top of OAuth)</p>
+            <p class="text-sm text-slate-600">Answers: <em>"Who is the user?"</em></p>
+            <p class="text-xs text-slate-500 mt-2">Adds an ID Token (JWT) with user claims: <code class="text-xs">sub</code>, <code class="text-xs">email</code>, <code class="text-xs">name</code>, <code class="text-xs">iss</code>, <code class="text-xs">aud</code>, <code class="text-xs">exp</code>. Used for "Login with Google/GitHub."</p>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <p class="text-sm text-slate-700"><strong>Federated identity:</strong> IdP (Identity Provider) authenticates the user. SP (Service Provider) relies on the IdP's assertion. JIT (Just-In-Time) provisioning: user account is created automatically on first SSO login.</p>
+        </div>
+      </div>
+
+      <!-- JWT -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">JWT Structure &amp; Security Risks</h2>
+        <div class="bg-slate-900 rounded-lg p-4 mb-4 font-mono text-sm">
+          <span class="text-red-400">eyJhbGciOiJSUzI1NiJ9</span>.<span class="text-yellow-400">eyJzdWIiOiJ1c2VyMTIzIiwiZXhwIjoxNjk5OTk5OTk5fQ</span>.<span class="text-green-400">SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</span>
+          <p class="text-slate-400 text-xs mt-2">header (red) . payload (yellow) . signature (green)</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
+          <p class="text-sm font-bold text-amber-800">JWT payload is BASE64-ENCODED — NOT encrypted!</p>
+          <p class="text-sm text-amber-700 mt-1">Anyone can decode the payload. The signature (using the private key) proves integrity, not confidentiality. Never put sensitive secrets in JWT payload.</p>
+        </div>
+        <h3 class="font-bold text-slate-700 text-sm mb-2">JWT Security Attacks</h3>
+        <table>
+          <thead>
+            <tr><th>Attack</th><th>What Happens</th><th>Defense</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-red-700">alg=none</td>
+              <td class="text-xs">Attacker changes <code class="text-xs">alg</code> header to <code class="text-xs">"none"</code> — server accepts unsigned token</td>
+              <td class="text-xs">Hardcode accepted algorithm to RS256; reject any other value</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-red-700">Key Confusion</td>
+              <td class="text-xs">If RS256 server, attacker uses RSA public key as HMAC secret for HS256 signing</td>
+              <td class="text-xs">Never accept HS256 when configured for RSA; validate alg on every request</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-red-700">Missing exp</td>
+              <td class="text-xs">Expired token accepted because server doesn't validate <code class="text-xs">exp</code> claim</td>
+              <td class="text-xs">Always validate <code class="text-xs">exp</code> — reject tokens past expiry</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-red-700">Missing aud</td>
+              <td class="text-xs">Partner A token accepted by Partner D service — cross-tenant token abuse</td>
+              <td class="text-xs">Validate <code class="text-xs">aud</code> claim matches the service receiving the token</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Kerberos</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">KDC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">TGT</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SAML</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">IdP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">OAuth 2.0</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">OIDC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">JWT</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">ID Token</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Federated Identity</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">JIT Provisioning</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">alg=none</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>OAuth 2.0 = AUTHORIZATION (not authentication). OIDC adds authentication on top via the ID Token.</li>
+          <li>SAML = enterprise browser SSO (XML); OIDC = modern API/mobile (JWT). On the exam: mobile app SSO = OIDC.</li>
+          <li>Kerberos KDC = single point of failure — if KDC goes down, authentication fails for entire domain.</li>
+          <li>JWT payload is BASE64-encoded — NOT encrypted — sensitive data should never go in JWT payload.</li>
+          <li>alg=none attack: if server doesn't validate the algorithm header, an attacker can send an unsigned token that gets accepted.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — Platform C JWT Security Checklist</span>
+        <ol class="text-sm space-y-2 list-decimal list-inside">
+          <li>Verify <code class="text-xs bg-green-100 text-green-800 px-1 rounded">alg</code> header is hardcoded to RS256 — reject <code class="text-xs bg-red-100 text-red-800 px-1 rounded">none</code> and HS256 (key confusion risk).</li>
+          <li>Validate <code class="text-xs bg-green-100 text-green-800 px-1 rounded">exp</code> claim on every request — reject tokens past expiry.</li>
+          <li>Validate <code class="text-xs bg-green-100 text-green-800 px-1 rounded">aud</code> claim — Partner A token must be rejected by Partner D service (prevents cross-tenant abuse).</li>
+          <li>Validate <code class="text-xs bg-green-100 text-green-800 px-1 rounded">iss</code> claim — tokens must be from Platform C's own issuer only.</li>
+          <li>Short-lived access tokens (15 min) + refresh token rotation — limits window of token theft exposure.</li>
+          <li>Private RSA signing key stored only in Vault — rotation schedule documented and tested.</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. OAuth 2.0 vs OIDC — which protocol provides authentication (identity), and which provides authorization (access)?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">OIDC provides authentication (adds the ID Token with user identity claims on top of OAuth 2.0). OAuth 2.0 alone provides only authorization — it delegates access but doesn't identify who the user is.</span>
+            <div class="quiz-rationale">Common exam trap: "I used OAuth to log in." No — you used OIDC, which is built on OAuth. OAuth 2.0 gives you an access token to call an API. OIDC adds the ID Token (a JWT) that tells you who the user is (sub, email, name). If an exam question says "which protocol authenticates the user for SSO," the answer is OIDC (or SAML).</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. A developer decodes a JWT and reads the user's email and role from the payload. Should they trust this data for authorization decisions?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Only if the signature is verified. The payload is BASE64-encoded (not encrypted) — anyone can decode and modify it. The RSA signature proves the payload hasn't been tampered with. Always verify signature first before trusting claims.</span>
+            <div class="quiz-rationale">JWT payload is just base64url-encoded JSON — not encrypted, not secret. An attacker can modify the payload and re-encode it. The only thing preventing this is the signature, which requires the private key. Always validate the signature, then validate exp, aud, and iss before using any claims for authorization.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. A Kerberos KDC experiences a hardware failure at 9am on a business day. What is the immediate impact?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">All Kerberos-based authentication fails. Users cannot log in to any system that relies on Kerberos (entire Active Directory domain). This is the single point of failure risk of Kerberos.</span>
+            <div class="quiz-rationale">The KDC is both the AS (Authentication Server) and TGS (Ticket Granting Server). If it fails, no new Kerberos tickets can be issued. Users with existing tickets may continue working until tickets expire (default 10 hours), but no new logins succeed. Mitigate with a secondary (backup) KDC.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. What is the alg=none attack in JWT, and what configuration prevents it?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">The alg=none attack: attacker changes the JWT header to "alg": "none" — if the server accepts any algorithm the token claims, it accepts an unsigned token with no verification. Defense: server must hardcode which algorithm it accepts (e.g., RS256 only) and reject any token claiming a different algorithm.</span>
+            <div class="quiz-rationale">JWT libraries historically had a vulnerability where they would check the alg header first and then use that algorithm — including "none" (no signature). Fix: never let the token dictate the algorithm. The server knows what algorithm it uses; validate only against that hardcoded value. This is a classic JWT implementation flaw tested on CISSP.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. A mobile app needs SSO — the user logs in and the app receives identity information (name, email) plus a token to call APIs. Which protocol combination should be used?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-teal-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">OIDC (for authentication / ID Token with user identity claims) + OAuth 2.0 (for the access token to call APIs). Not SAML — SAML is XML-based and browser-redirect focused, poorly suited to mobile apps.</span>
+            <div class="quiz-rationale">SAML 2.0 relies on browser redirects and XML — it works in enterprise web apps but is difficult to implement in native mobile apps. OIDC was designed for exactly this use case: mobile and API-first applications. OIDC gives an ID Token (who the user is) and an access token (what they can do). On the exam: "mobile SSO" = OIDC; "enterprise web app SSO" = SAML or OIDC.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d5-lesson-01-authentication.html" class="nav-btn nav-prev">← Lesson 1: Authentication</a>
+        <a href="d5-lesson-03-access-control-models.html" class="nav-btn" style="background:#0d9488;color:white;">Lesson 3: Access Control Models →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

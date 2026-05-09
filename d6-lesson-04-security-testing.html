@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D6 L4: SAST, DAST, SCA &amp; Fuzzing | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+    code{background:#1e293b;color:#e2e8f0;padding:.1rem .35rem;border-radius:.25rem;font-family:monospace;font-size:.85rem}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-6-security-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D6: Assessment Overview</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-amber-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D6: Assessment &amp; Testing · 5 Lessons · 12%</p>
+      <ul class="space-y-1">
+        <li><a href="d6-lesson-01-vulnerability-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Vulnerability Assessment</a></li>
+        <li><a href="d6-lesson-02-penetration-testing.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Penetration Testing</a></li>
+        <li><a href="d6-lesson-03-owasp-top10.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 OWASP Top 10</a></li>
+        <li><a href="d6-lesson-04-security-testing.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#92400e;">04 SAST, DAST &amp; SCA</a></li>
+        <li><a href="d6-lesson-05-audit-compliance.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Audit &amp; SOC 2</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-amber-600">Home</a>
+        <span>›</span>
+        <a href="domain-6-security-assessment.html" class="hover:text-amber-600">Domain 6</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 4: SAST, DAST &amp; SCA</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#451a03 0%,#92400e 60%,#b45309 100%);">
+        <p class="text-amber-300 text-sm font-semibold mb-1">Domain 6 · Lesson 4 of 5</p>
+        <h1 class="text-2xl font-extrabold mb-1">SAST, DAST, SCA &amp; Fuzzing</h1>
+        <p class="text-amber-200 font-medium">Kiểm thử Bảo mật Ứng dụng</p>
+      </div>
+
+      <!-- Tool Comparison -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Application Security Testing Tools</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>What it Scans</th>
+                <th>When</th>
+                <th>Go Tools</th>
+                <th>Pros</th>
+                <th>Cons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="text-indigo-700">SAST</strong><br/><span class="text-xs text-slate-400">Static Analysis</span></td>
+                <td class="text-xs">Source code (static) — no running app needed</td>
+                <td class="text-xs">Pre-build, IDE, CI</td>
+                <td class="text-xs"><code class="text-xs">gosec</code>, <code class="text-xs">Semgrep</code></td>
+                <td class="text-xs">Early detection; finds secrets in code; no running app needed</td>
+                <td class="text-xs text-red-600">High false positive rate — needs human triage</td>
+              </tr>
+              <tr>
+                <td><strong class="text-teal-700">DAST</strong><br/><span class="text-xs text-slate-400">Dynamic Analysis</span></td>
+                <td class="text-xs">Running application (black-box from outside)</td>
+                <td class="text-xs">Staging, pre-prod</td>
+                <td class="text-xs">OWASP ZAP, Burp Suite</td>
+                <td class="text-xs">Realistic; finds auth/config/runtime issues</td>
+                <td class="text-xs text-red-600">Needs running app; may miss code-level issues</td>
+              </tr>
+              <tr>
+                <td><strong class="text-amber-700">IAST</strong><br/><span class="text-xs text-slate-400">Interactive Analysis</span></td>
+                <td class="text-xs">Runtime with instrumentation agent inside app</td>
+                <td class="text-xs">Testing phase</td>
+                <td class="text-xs">Contrast Security</td>
+                <td class="text-xs">Most accurate; lowest false positive rate; real-time feedback</td>
+                <td class="text-xs text-red-600">Complex to deploy; performance overhead</td>
+              </tr>
+              <tr>
+                <td><strong class="text-blue-700">SCA</strong><br/><span class="text-xs text-slate-400">Software Composition</span></td>
+                <td class="text-xs">Third-party dependencies and libraries</td>
+                <td class="text-xs">Every build</td>
+                <td class="text-xs"><code class="text-xs">govulncheck</code>, Snyk, Dependabot</td>
+                <td class="text-xs">Finds CVEs in dependencies you didn't write</td>
+                <td class="text-xs text-red-600">Only finds known CVEs — zero-days not covered</td>
+              </tr>
+              <tr>
+                <td><strong class="text-rose-700">Fuzzing</strong><br/><span class="text-xs text-slate-400">Mutation Testing</span></td>
+                <td class="text-xs">Random/malformed/unexpected inputs</td>
+                <td class="text-xs">Development phase</td>
+                <td class="text-xs"><code class="text-xs">go-fuzz</code>, AFL</td>
+                <td class="text-xs">Finds unexpected crashes and potential zero-days</td>
+                <td class="text-xs text-red-600">Time-intensive; requires test harness setup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DevSecOps Pipeline -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">DevSecOps Pipeline Sequence</h2>
+        <div class="space-y-2">
+          <div class="flex gap-3 items-center p-2 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="flex-shrink-0 text-xs font-bold bg-slate-700 text-white px-2 py-1 rounded">pre-commit</span>
+            <span class="text-sm text-slate-600">TruffleHog secrets scan — catch secrets before they enter git history</span>
+          </div>
+          <div class="flex gap-3 items-center p-2 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="flex-shrink-0 text-xs font-bold bg-indigo-700 text-white px-2 py-1 rounded">build</span>
+            <span class="text-sm text-slate-600"><code class="text-xs">gosec</code> SAST + Semgrep OWASP rules — static analysis of source code</span>
+          </div>
+          <div class="flex gap-3 items-center p-2 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="flex-shrink-0 text-xs font-bold bg-blue-700 text-white px-2 py-1 rounded">test</span>
+            <span class="text-sm text-slate-600"><code class="text-xs">govulncheck</code> SCA + <code class="text-xs">go test</code> — dependency CVE scan + unit/integration tests</span>
+          </div>
+          <div class="flex gap-3 items-center p-2 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="flex-shrink-0 text-xs font-bold bg-slate-900 text-white px-2 py-1 rounded">container</span>
+            <span class="text-sm text-slate-600">Trivy image scan — CVEs in base OS + installed packages</span>
+          </div>
+          <div class="flex gap-3 items-center p-2 bg-slate-50 rounded-lg border border-slate-200">
+            <span class="flex-shrink-0 text-xs font-bold bg-teal-700 text-white px-2 py-1 rounded">staging</span>
+            <span class="text-sm text-slate-600">OWASP ZAP DAST — dynamic scan of running staging APIs</span>
+          </div>
+          <div class="flex gap-3 items-center p-2 bg-green-50 rounded-lg border border-green-200">
+            <span class="flex-shrink-0 text-xs font-bold bg-green-700 text-white px-2 py-1 rounded">deploy</span>
+            <span class="text-sm text-slate-600">ArgoCD deploy from approved Git SHA — only signed, scanned images reach production</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Gates -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Security Gates — Block vs Warn</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+            <p class="font-bold text-green-700 text-sm mb-2">Correct: BLOCK on Critical (exit code 1)</p>
+            <p class="text-sm text-slate-600">CI pipeline fails. PR cannot merge. Engineer must resolve the finding before the PR proceeds. This is a real security control.</p>
+            <p class="text-xs text-slate-500 mt-2">Example: <code class="text-xs">govulncheck || exit 1</code> — merge blocked until CVE is resolved</p>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <p class="font-bold text-red-700 text-sm mb-2">Wrong: Warning-Only Mode</p>
+            <p class="text-sm text-slate-600">CI prints a warning but passes with exit code 0. Engineers ignore warnings. Critical CVEs reach production. This is security theater, not a security control.</p>
+            <p class="text-xs text-slate-500 mt-2">If SAST/SCA only warns, it provides the illusion of security without the protection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Review -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Code Review Security Checklist</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Input validation:</strong> all user input validated at API boundary</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Authorization:</strong> every endpoint checks permissions server-side</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Error handling:</strong> no stack traces or internal details returned to client</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Secrets:</strong> no hardcoded API keys, passwords, or tokens in code</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Crypto usage:</strong> AES/RSA with correct key sizes (not MD5/DES)</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Logging:</strong> no PII, passwords, or tokens logged</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>SQL queries:</strong> parameterized, not string-concatenated</span></div>
+          <div class="flex gap-2"><span class="text-amber-600 font-bold flex-shrink-0">☐</span><span><strong>Dependencies:</strong> new dependencies scanned for known CVEs</span></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SAST</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">DAST</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">IAST</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SCA</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Fuzzing</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">gosec</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Semgrep</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">OWASP ZAP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">govulncheck</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Trivy</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">TruffleHog</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">DevSecOps</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Security Gate</span>
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>SAST = source code analysis (high false positive rate — requires human triage). Does NOT need a running app.</li>
+          <li>DAST = live running application, tested from outside (fewer false positives — tests what's actually running at runtime).</li>
+          <li>SCA = third-party libraries and dependencies (CVEs in code you didn't write). SAST = YOUR source code.</li>
+          <li>Fuzzing = random/malformed inputs to find unexpected behavior (crashes, memory corruption, potential zero-days).</li>
+          <li>Security gates MUST block (exit code 1) on Critical findings — warning-only mode is not a security control.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">Work Application — Platform C GitHub Actions Security Gates</span>
+        <div class="text-sm space-y-2">
+          <p><strong>Platform C Go services pipeline (all steps block on failure):</strong></p>
+          <ol class="list-decimal list-inside space-y-1 ml-2">
+            <li><code class="text-xs bg-green-100 text-green-800 px-1 rounded">gosec</code> Go SAST — block on HIGH/CRITICAL findings (not advisory mode)</li>
+            <li><code class="text-xs bg-green-100 text-green-800 px-1 rounded">Semgrep</code> with OWASP Go rules — block on p0 (critical priority) findings</li>
+            <li><code class="text-xs bg-green-100 text-green-800 px-1 rounded">govulncheck</code> SCA — block on Critical CVEs in Go modules</li>
+            <li><code class="text-xs bg-green-100 text-green-800 px-1 rounded">TruffleHog</code> — block if any secret detected in git commit history (scan all commits, not just latest)</li>
+            <li><code class="text-xs bg-green-100 text-green-800 px-1 rounded">Trivy</code> container scan — block if Critical CVE in Docker image</li>
+          </ol>
+          <p class="mt-2"><strong>Platform A Java legacy:</strong> Add OWASP Dependency Check Maven plugin — run weekly (not every build — too slow). Priority: audit for Log4j 1.x and Log4j 2.x &lt; 2.17.1. Replace with Logback/SLF4J. Target: Java 21 migration to get modern tooling support.</p>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. SAST vs SCA — which one finds CVEs in third-party libraries, and which analyzes your own source code?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">SCA (Software Composition Analysis) finds CVEs in third-party libraries (your dependencies). SAST (Static Application Security Testing) analyzes your own source code for security bugs.</span>
+            <div class="quiz-rationale">SAST reads your code files and looks for patterns like string concatenation in SQL, hard-coded credentials, or insecure crypto calls. SCA reads your dependency manifest (go.sum, package-lock.json) and looks up each dependency in a CVE database. You need both: SAST because you write buggy code sometimes; SCA because the libraries you use may have known vulnerabilities. They're complementary, not substitutes.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. Why does DAST find authentication and authorization issues that SAST typically misses?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">DAST tests the actual running application — it sends real HTTP requests as an attacker would, tests actual authentication flows, and observes the real responses. SAST reads source code and may miss issues that only manifest at runtime (e.g., a misconfigured JWT middleware, missing authorization header check, or session fixation in the framework).</span>
+            <div class="quiz-rationale">Authentication vulnerabilities like "JWT not validated in route X" or "CORS misconfiguration allows all origins" are often undetectable by SAST because they appear correct in code but are wrong in runtime behavior. DAST discovers them by actually trying: sending requests without auth, sending expired tokens, trying cross-origin requests. This is why DAST complements SAST — SAST finds what's wrong in the code, DAST finds what's wrong in the running system.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. An engineer configures gosec to run in warning-only mode (exit 0 even on Critical findings) to reduce CI failures. Why is this a security problem?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Warning-only mode is not a security control — it's security theater. Critical findings will be printed in CI logs but will not block merges. Engineers will ignore warnings over time. Vulnerable code will reach production as if gosec didn't exist.</span>
+            <div class="quiz-rationale">The purpose of a security gate is to prevent insecure code from advancing in the pipeline. If the gate allows code through regardless of findings, it provides zero protection. The signal-to-noise ratio of SAST tools is already challenging — engineers already have difficulty prioritizing real findings from false positives. Advisory-only mode accelerates "alert fatigue" and renders the tool useless as a control. Gates must block (exit 1) on Critical/High to be meaningful.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. What does TruffleHog detect, and why must it scan the full git history rather than just the latest commit?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">TruffleHog detects secrets (API keys, passwords, tokens, private keys) in git commit history. It must scan the full history because a secret that was committed and then deleted in a later commit still exists in git history — it can be extracted by anyone with repo access using git log or git show on older commits.</span>
+            <div class="quiz-rationale">Git is append-only — deleting a file in a new commit doesn't remove it from history. A developer who commits AWS credentials, realizes the mistake, and deletes them in the next commit has still exposed those credentials to everyone who ever clones that repository. TruffleHog scans all commits for high-entropy strings and known secret patterns. If a secret is found: assume it's compromised, rotate it immediately, then use git filter-branch or BFG Repo Cleaner to purge the history.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. Fuzzing — what type of security bugs does it find that SAST and SCA cannot?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-amber-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Fuzzing finds crashes, panics, hangs, memory corruption, and unexpected behavior from malformed inputs — including potential zero-day vulnerabilities. SAST finds known bad patterns; SCA finds known CVEs. Fuzzing discovers unknown issues by exercising code paths that normal testing never reaches.</span>
+            <div class="quiz-rationale">Fuzzing works by sending random, mutated, or boundary-value inputs (e.g., negative numbers, empty strings, extremely long strings, malformed JSON, null bytes) and observing whether the program crashes or behaves unexpectedly. It's particularly effective for parsers, network protocol handlers, and any code that processes external data. In Go: go test -fuzz runs built-in fuzzing. AFL (American Fuzzy Lop) is a classic C/C++ fuzzer. Fuzzing is the most common way to find memory safety vulnerabilities and denial-of-service issues.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d6-lesson-03-owasp-top10.html" class="nav-btn nav-prev">← Lesson 3: OWASP Top 10</a>
+        <a href="d6-lesson-05-audit-compliance.html" class="nav-btn" style="background:#d97706;color:white;">Lesson 5: Audit &amp; SOC 2 →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

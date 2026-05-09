@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Domain 1: Security &amp; Risk Management | CISSP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+    .callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+    .callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#4f46e5;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <div class="mt-2 font-bold text-white text-sm">CISSP Study Guide</div>
+      <span class="text-slate-500 text-xs">8 Domains · All 100%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="domain-1-security-risk-management.html" class="bg-indigo-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">D1: Security &amp; Risk Mgmt <span class="ml-auto text-indigo-300">15%</span></a>
+      <a href="domain-2-asset-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D2: Asset Security <span class="ml-auto text-slate-500">10%</span></a>
+      <a href="domain-3-security-architecture.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D3: Security Architecture <span class="ml-auto text-slate-500">13%</span></a>
+      <a href="domain-4-network-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D4: Network Security <span class="ml-auto text-slate-500">13%</span></a>
+      <a href="domain-5-iam.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D5: Identity &amp; Access Mgmt <span class="ml-auto text-slate-500">13%</span></a>
+      <a href="domain-6-security-assessment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D6: Security Assessment <span class="ml-auto text-slate-500">12%</span></a>
+      <a href="domain-7-security-operations.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D7: Security Operations <span class="ml-auto text-slate-500">13%</span></a>
+      <a href="domain-8-software-development.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">D8: Software Security <span class="ml-auto text-slate-500">11%</span></a>
+      <div class="pt-3 mt-3 border-t border-slate-700">
+        <div class="text-slate-500 text-xs px-2 py-1 font-semibold uppercase tracking-widest">D1 Lessons</div>
+        <a href="d1-lesson-01-ethics.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 ISC2 Ethics</a>
+        <a href="d1-lesson-02-cia-triad.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 CIA Triad</a>
+        <a href="d1-lesson-03-governance.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 Governance &amp; Policy</a>
+        <a href="d1-lesson-04-legal-regulatory.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Legal &amp; Regulatory</a>
+        <a href="d1-lesson-05-risk-quantitative.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Risk Analysis</a>
+        <a href="d1-lesson-06-risk-treatment.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Risk Treatment</a>
+        <a href="d1-lesson-07-bcp-bia.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">07 BCP &amp; BIA</a>
+        <a href="d1-lesson-08-personnel-security.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">08 Personnel Security</a>
+        <a href="d1-lesson-09-threat-modeling.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">09 Threat Modeling</a>
+        <a href="d1-lesson-10-scrm-awareness.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">10 SCRM &amp; Awareness</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-4xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-indigo-600">Home</a> › Domain 1: Security &amp; Risk Management
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white rounded-xl p-8 mb-8">
+        <div class="text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-2">CISSP · Domain 1</div>
+        <h1 class="text-3xl font-bold mb-2">Security and Risk Management</h1>
+        <p class="text-indigo-200 text-base mb-4">Bảo mật &amp; Quản lý Rủi ro · 15% of CISSP Exam</p>
+        <div class="flex gap-4 flex-wrap">
+          <span class="bg-indigo-800 text-indigo-200 text-xs font-semibold px-3 py-1 rounded-full">10 Lessons</span>
+          <span class="bg-yellow-600 text-yellow-100 text-xs font-semibold px-3 py-1 rounded-full">Highest Weight Domain</span>
+          <span class="bg-indigo-800 text-indigo-200 text-xs font-semibold px-3 py-1 rounded-full">~22–25 Exam Questions</span>
+        </div>
+      </div>
+
+      <div class="section-card mb-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">About This Domain</h2>
+        <p class="text-slate-600 leading-relaxed mb-3">
+          The largest domain at 15%. Covers professional ethics, governance, risk management frameworks, legal requirements, and business continuity. This domain sets the <strong>management mindset</strong> for the entire CISSP exam — think like a manager and security leader, not just a technician.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Domain 1 is tested heavily on "what would a CISSP do" scenarios. The correct answer prioritizes <em>business context, governance, and risk management</em> over pure technical solutions. Master this domain and it rewires your thinking for all other domains.
+        </p>
+      </div>
+
+      <div class="callout callout-exam mb-6">
+        <span class="ct">Exam Weight</span>
+        Domain 1 accounts for approximately <strong>22–25 questions</strong> on the CISSP exam (15% of 150–175 questions). Risk management (ALE/SLE/ARO), BCP/BIA metrics (RTO/RPO/MTD), and governance policy hierarchy are the highest-frequency topics. Budget ~25% of your study time here.
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-800 mb-4">10 Lessons in This Domain</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">01</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">ISC2 Professional Ethics</div>
+              <div class="text-slate-500 text-xs">Đạo đức Nghề nghiệp ISC2</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• 4 Canons in priority order</li>
+            <li>• Society &gt; Clients &gt; Profession</li>
+            <li>• Duty to report illegal activity</li>
+          </ul>
+          <a href="d1-lesson-01-ethics.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">02</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">CIA Triad &amp; Security Concepts</div>
+              <div class="text-slate-500 text-xs">Tam giác CIA &amp; Khái niệm Bảo mật</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Confidentiality, Integrity, Availability</li>
+            <li>• Non-repudiation &amp; Authenticity</li>
+            <li>• AAA framework</li>
+          </ul>
+          <a href="d1-lesson-02-cia-triad.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">03</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Security Governance &amp; Policy</div>
+              <div class="text-slate-500 text-xs">Quản trị Bảo mật &amp; Chính sách</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Policy → Standard → Guideline → Procedure</li>
+            <li>• Due Care vs Due Diligence</li>
+            <li>• NIST CSF 5 functions</li>
+          </ul>
+          <a href="d1-lesson-03-governance.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">04</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Legal, Regulatory &amp; Compliance</div>
+              <div class="text-slate-500 text-xs">Pháp lý, Quy định &amp; Tuân thủ</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Criminal vs Civil vs Regulatory law</li>
+            <li>• Decree 13/2023, PH DPA, PCI-DSS</li>
+            <li>• 72-hour breach notification rule</li>
+          </ul>
+          <a href="d1-lesson-04-legal-regulatory.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">05</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Quantitative &amp; Qualitative Risk Analysis</div>
+              <div class="text-slate-500 text-xs">Phân tích Rủi ro Định lượng &amp; Định tính</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• SLE = AV × EF; ALE = SLE × ARO</li>
+            <li>• Qualitative vs Quantitative methods</li>
+            <li>• Risk Appetite &amp; Residual Risk</li>
+          </ul>
+          <a href="d1-lesson-05-risk-quantitative.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">06</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Risk Treatment, Frameworks &amp; Residual Risk</div>
+              <div class="text-slate-500 text-xs">Xử lý Rủi ro &amp; Khung Quản lý</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Mitigate, Accept, Avoid, Transfer</li>
+            <li>• NIST RMF 7 steps</li>
+            <li>• Risk register &amp; formal acceptance</li>
+          </ul>
+          <a href="d1-lesson-06-risk-treatment.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">07</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Business Continuity &amp; BIA</div>
+              <div class="text-slate-500 text-xs">Liên tục Kinh doanh &amp; Phân tích Tác động</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• MTD, RTO, RPO, WRT definitions</li>
+            <li>• BCP vs DRP relationship</li>
+            <li>• Recovery site types &amp; testing tiers</li>
+          </ul>
+          <a href="d1-lesson-07-bcp-bia.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">08</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Personnel Security &amp; Insider Threat</div>
+              <div class="text-slate-500 text-xs">Bảo mật Nhân sự &amp; Mối đe dọa Nội bộ</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Separation of Duties &amp; Dual Control</li>
+            <li>• Mandatory vacation &amp; job rotation</li>
+            <li>• Social engineering attack types</li>
+          </ul>
+          <a href="d1-lesson-08-personnel-security.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">09</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Threat Modeling &amp; Threat Intelligence</div>
+              <div class="text-slate-500 text-xs">Mô hình Mối đe dọa &amp; Tình báo Bảo mật</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• STRIDE: 6 threat categories</li>
+            <li>• IOC vs IOA distinction</li>
+            <li>• MITRE ATT&amp;CK &amp; APT concepts</li>
+          </ul>
+          <a href="d1-lesson-09-threat-modeling.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">10</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Supply Chain Risk &amp; Security Awareness</div>
+              <div class="text-slate-500 text-xs">Rủi ro Chuỗi Cung ứng &amp; Nâng cao Nhận thức</div>
+            </div>
+          </div>
+          <ul class="text-slate-600 text-xs space-y-1 mb-4 pl-3">
+            <li>• Vendor due diligence &amp; SOC 2 Type 2</li>
+            <li>• SBOM &amp; software supply chain risks</li>
+            <li>• Awareness vs Training vs Education</li>
+          </ul>
+          <a href="d1-lesson-10-scrm-awareness.html" class="inline-flex items-center gap-1 text-indigo-600 text-xs font-semibold hover:text-indigo-800">Start Lesson →</a>
+        </div>
+
+      </div>
+
+      <div class="section-card" style="background:#eef2ff;border-color:#c7d2fe">
+        <h2 class="text-lg font-bold text-indigo-800 mb-2">Domain 1 Full Quiz</h2>
+        <p class="text-indigo-700 text-sm mb-3">Complete all 10 lessons before attempting the full domain quiz. The quiz covers all concepts across all lessons with 25 mixed questions at exam difficulty.</p>
+        <span class="inline-block bg-indigo-200 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full">Coming Soon — Complete all lessons first</span>
+      </div>
+
+      <div class="lesson-nav">
+        <a href="index.html" class="nav-btn nav-prev">← Master Index</a>
+        <a href="d1-lesson-01-ethics.html" class="nav-btn nav-next">Start Lesson 01: Ethics →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

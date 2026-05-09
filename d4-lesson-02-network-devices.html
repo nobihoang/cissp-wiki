@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Firewalls, IDS/IPS &amp; Network Security Devices | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        Firewalls, IDS/IPS &amp; Network Security Devices
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 2 of 6</div>
+        <h1 class="text-2xl font-bold mb-1">Firewalls, IDS/IPS &amp; Network Security Devices</h1>
+        <p class="text-sky-200 text-sm">Tường lửa, IDS/IPS &amp; Thiết bị Bảo mật Mạng</p>
+      </div>
+
+      <!-- Firewall Evolution -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Firewall Evolution — Packet Filter to WAF</h2>
+        <p class="text-slate-600 text-sm mb-4">Firewalls evolved from simple packet matching to deep application inspection. Each generation adds intelligence at a higher OSI layer. The exam tests knowing which firewall type is appropriate for which threat.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Intelligence Level</th>
+                <th>Tracks State?</th>
+                <th>Example / Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Packet Filter (Stateless)</td>
+                <td>IP address and port only — no context</td>
+                <td>No — each packet evaluated in isolation</td>
+                <td>iptables basic rules; ACLs on routers; GCP firewall rules (stateless mode)</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Stateful Inspection</td>
+                <td>IP/port + TCP connection state tracking</td>
+                <td>Yes — tracks SYN, SYN-ACK, established</td>
+                <td>Most enterprise firewalls (Cisco ASA, pfSense); GCP VPC firewall (stateful mode)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Application-Layer Proxy</td>
+                <td>Full protocol understanding — reads application data</td>
+                <td>Yes — acts as a full relay</td>
+                <td>Squid proxy; SMTP gateway; breaks and re-establishes connections</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">NGFW (Next-Gen Firewall)</td>
+                <td>App awareness + IPS + DPI + user identity</td>
+                <td>Yes — plus application signatures</td>
+                <td>Palo Alto Networks, Fortinet FortiGate, Check Point — used at network perimeter</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">WAF (Web Application Firewall)</td>
+                <td>HTTP content inspection — OWASP rules</td>
+                <td>Yes — session-aware HTTP inspection</td>
+                <td>CloudFlare WAF, AWS WAF, ModSecurity — protects web apps from SQLi, XSS, CSRF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- IDS vs IPS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">IDS vs IPS — Passive vs Active</h2>
+        <p class="text-slate-600 text-sm mb-4">The most common exam trap: IDS alerts but cannot block; IPS actively blocks but risks disrupting legitimate traffic. Deployment position determines capability.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>IDS (Intrusion Detection System)</th>
+                <th>IPS (Intrusion Prevention System)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">Network Position</td>
+                <td>Out-of-band (passive tap — monitors a copy of traffic)</td>
+                <td>Inline (sits directly in the traffic path)</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Primary Action</td>
+                <td>Alerts only — sends logs/alerts to SIEM</td>
+                <td>Blocks traffic AND alerts — drops malicious packets</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Risk of False Positives</td>
+                <td>Low operational risk — cannot disrupt traffic</td>
+                <td>High risk — false positives block legitimate users</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold">Performance Impact</td>
+                <td>Minimal — does not sit in traffic path</td>
+                <td>Adds latency — every packet must be inspected inline</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">Best For</td>
+                <td>Visibility, compliance logging, forensics — when false positive risk is high</td>
+                <td>Active threat prevention — when accuracy is high and false positives are tuned</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">Detection Methods</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-4 rounded-lg border border-blue-200 bg-blue-50">
+            <div class="font-semibold text-blue-800 text-sm mb-2">Signature-Based Detection</div>
+            <ul class="text-blue-700 text-xs space-y-1">
+              <li>• Matches traffic against known attack patterns (signatures)</li>
+              <li>• Low false positive rate — high accuracy for known threats</li>
+              <li>• Cannot detect zero-day attacks (no signature exists yet)</li>
+              <li>• Requires regular signature updates</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-lg border border-purple-200 bg-purple-50">
+            <div class="font-semibold text-purple-800 text-sm mb-2">Anomaly-Based Detection</div>
+            <ul class="text-purple-700 text-xs space-y-1">
+              <li>• Establishes a baseline of "normal" behavior</li>
+              <li>• Alerts on deviations from the baseline</li>
+              <li>• High false positive rate — tuning is critical</li>
+              <li>• Can detect zero-day and unknown attacks (behavioral)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DMZ Architecture -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">DMZ Architecture &amp; Network Segmentation</h2>
+        <p class="text-slate-600 text-sm mb-4">A DMZ (Demilitarized Zone) is a semi-trusted network segment between the internet and the internal network. It hosts services that must be publicly accessible while protecting internal systems.</p>
+
+        <div class="p-4 bg-slate-50 rounded-lg mb-4 font-mono text-xs">
+          Internet → [Outer Firewall] → DMZ (Web servers, Email relay, DNS) → [Inner Firewall] → Internal Network
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          <div class="p-3 rounded-lg border border-green-200 bg-green-50">
+            <div class="font-semibold text-green-800 text-sm mb-1">Internet → DMZ</div>
+            <div class="text-green-700 text-xs">Allowed (controlled) — users can reach web servers, mail relay, public DNS in the DMZ.</div>
+          </div>
+          <div class="p-3 rounded-lg border border-red-200 bg-red-50">
+            <div class="font-semibold text-red-800 text-sm mb-1">DMZ → Internal Network</div>
+            <div class="text-red-700 text-xs font-semibold">BLOCKED by default — DMZ servers must NOT initiate connections to internal systems. This is the critical DMZ rule.</div>
+          </div>
+          <div class="p-3 rounded-lg border border-yellow-200 bg-yellow-50">
+            <div class="font-semibold text-yellow-800 text-sm mb-1">DMZ → Internet</div>
+            <div class="text-yellow-700 text-xs">Restricted — only for specific outbound traffic (DNS lookups, NTP). Not unrestricted internet access.</div>
+          </div>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">Honeypots &amp; Honeynets</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">Honeypot</span>
+            <p class="text-slate-600 text-xs mt-1">A decoy system designed to attract attackers. Logs attacker behavior for intelligence gathering. No legitimate users should ever access it — any access is by definition suspicious.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg">
+            <span class="font-semibold text-slate-700 text-sm">Honeynet</span>
+            <p class="text-slate-600 text-xs mt-1">A network of multiple honeypots. Simulates a full network environment to study attacker techniques, lateral movement, and tools.</p>
+          </div>
+        </div>
+        <div class="p-3 bg-amber-50 rounded-lg border border-amber-200">
+          <span class="font-semibold text-amber-800 text-sm">Legal Consideration:</span>
+          <p class="text-amber-700 text-xs mt-1">Entrapment concern applies if you actively lure attackers with deceptive promises of gain. Passive honeypots (deployed on your own network, visible to scanners) are generally legal. Consult legal counsel before deploying honeypots in regulated environments. Collect evidence properly for any prosecution.</p>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">NAC (Network Access Control) — 802.1X</h3>
+        <p class="text-slate-600 text-sm mb-3">802.1X is a port-based NAC standard that authenticates devices before granting network access. Prevents unauthorized devices from connecting to the network.</p>
+        <div class="p-4 bg-slate-50 rounded-lg font-mono text-xs mb-3">
+          Supplicant (client device) → Authenticator (switch/AP) → Authentication Server (RADIUS)
+        </div>
+        <ul class="text-slate-600 text-sm space-y-1 pl-4 list-disc">
+          <li>Supplicant presents credentials (certificate, password) to the Authenticator</li>
+          <li>Authenticator forwards to RADIUS server — does not make auth decisions itself</li>
+          <li>RADIUS grants or denies access — can also assign VLAN based on identity</li>
+          <li>Used for both wired Ethernet ports and wireless access points</li>
+          <li>Can enforce endpoint health checks (patch level, AV status) before granting access</li>
+        </ul>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Stateless Firewall</span><p class="text-slate-600 text-xs mt-1">Evaluates each packet independently using IP/port rules. No memory of previous packets or connection state.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Stateful Firewall</span><p class="text-slate-600 text-xs mt-1">Tracks TCP connection state. Allows return traffic automatically for established connections. Operates at Layer 4.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">NGFW</span><p class="text-slate-600 text-xs mt-1">Next-Generation Firewall — adds application identification, user identity, IPS, and deep packet inspection to stateful inspection.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">WAF</span><p class="text-slate-600 text-xs mt-1">Web Application Firewall — inspects HTTP/HTTPS content at Layer 7. Blocks SQLi, XSS, CSRF based on OWASP ruleset.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">IDS</span><p class="text-slate-600 text-xs mt-1">Intrusion Detection System — passive, out-of-band. Monitors traffic and alerts. Cannot block traffic.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">IPS</span><p class="text-slate-600 text-xs mt-1">Intrusion Prevention System — active, inline. Detects and blocks malicious traffic in real time. Risk of false positives disrupting legitimate traffic.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Signature-Based Detection</span><p class="text-slate-600 text-xs mt-1">Matches against known attack patterns. Low false positives but cannot detect zero-days or new attack variants.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Anomaly-Based Detection</span><p class="text-slate-600 text-xs mt-1">Detects deviations from baseline behavior. High false positive rate but can catch unknown threats.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">DMZ</span><p class="text-slate-600 text-xs mt-1">Demilitarized Zone — semi-trusted network segment for public-facing servers. DMZ must NOT initiate connections to internal network.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">NAC / 802.1X</span><p class="text-slate-600 text-xs mt-1">Network Access Control — verifies device identity and health before granting network access. Requires RADIUS authentication server.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Honeypot</span><p class="text-slate-600 text-xs mt-1">Decoy system to detect and study attackers. Any access to a honeypot is suspicious by definition.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">RADIUS</span><p class="text-slate-600 text-xs mt-1">Remote Authentication Dial-In User Service — centralized authentication server used by 802.1X, VPN, and wireless access points.</p></div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Firewalls &amp; IDS/IPS</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>IDS = passive (alerts only); IPS = active (blocks).</strong> If a question asks what CAN disrupt legitimate traffic, the answer is IPS — not IDS. IDS cannot block anything.</li>
+          <li><strong>Anomaly-based = high false positive rate</strong> but catches unknown threats including zero-days. Signature-based = low FP rate but misses new attacks with no signature.</li>
+          <li><strong>DMZ critical rule: DMZ servers must NOT initiate connections to the internal network.</strong> Web servers in the DMZ should push data to internal systems via a pull mechanism (internal polls the DMZ), never direct DMZ → internal connections.</li>
+          <li><strong>NGFW adds application awareness</strong> on top of stateful inspection — it can block "Facebook" or "BitTorrent" by application name, not just by port. Traditional stateful firewalls only know ports.</li>
+          <li><strong>Honeypot is passive deception</strong> — it detects attackers but cannot block them. IPS actively blocks. Both are valid controls but serve different purposes.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X / Platform C Application</span>
+        <ul class="text-sm space-y-2 pl-3">
+          <li><strong>Partner C (PH) — CloudFlare WAF:</strong> This is an Application-layer WAF + CDN at edge — equivalent to NGFW at Layer 7. Blocks OWASP Top 10 attacks before they reach GCP. Verify WAF rulesets are reviewed quarterly and custom rules exist for Partner C-specific endpoints (loan application, document upload).</li>
+          <li><strong>Platform B Payment Cluster:</strong> Network-isolated in GCP — equivalent to a DMZ. Payment services cannot initiate connections to other Platform C namespaces (enforced by Kubernetes NetworkPolicies). This is the correct DMZ pattern.</li>
+          <li><strong>Partner D B2B API:</strong> Fixed-IP allowlist at GCP firewall layer = stateless packet filter as first control. HMAC validation = application-layer control. Two-layer defense.</li>
+          <li><strong>Recommendation:</strong> Add IDS capability using <strong>GCP Cloud IDS</strong> for anomaly detection across all Platform C namespaces. Currently there is no out-of-band traffic monitoring for lateral movement detection inside GKE. Cloud IDS provides Palo Alto Networks threat detection inline with GCP traffic mirroring — low operational risk, high visibility.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — Firewalls &amp; IDS/IPS</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. Which security device can potentially disrupt legitimate network traffic?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. IDS — because it is inline</div>
+            <span class="quiz-correct">B. IPS — because false positives block legitimate traffic ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. IDS — because it uses anomaly detection</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Honeypot — because it attracts attackers</div>
+          </div>
+          <div class="quiz-rationale">IPS is deployed inline — traffic physically passes through it. When it generates a false positive (flagging legitimate traffic as malicious), it blocks that traffic. IDS is out-of-band and monitors a copy of traffic, so it cannot disrupt anything even with false positives.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. Which traffic flow is NOT allowed in a correctly configured DMZ architecture?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Internet → DMZ web servers</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Internal users → DMZ web servers</div>
+            <span class="quiz-correct">C. DMZ servers → Internal network (initiating connections) ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Internal servers → DMZ (pulling data)</div>
+          </div>
+          <div class="quiz-rationale">DMZ servers must never initiate connections to the internal network. If a DMZ server is compromised, this rule prevents attackers from using it as a pivot point into internal systems. Internal systems CAN poll/pull data from DMZ servers — the direction matters.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. What is the key capability that distinguishes an NGFW from a traditional stateful firewall?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. NGFW can track TCP connection state</div>
+            <span class="quiz-correct">B. NGFW adds application-layer awareness and user identity ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. NGFW operates at Layer 2</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. NGFW cannot generate alerts</div>
+          </div>
+          <div class="quiz-rationale">Both NGFW and stateful firewalls track TCP state. The differentiator is that NGFW identifies applications regardless of port (e.g., "this is Skype traffic even on port 443"), enforces policy by user identity (via Active Directory integration), and includes built-in IPS — capabilities that stateful firewalls lack.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. What is the main advantage of anomaly-based IDS over signature-based IDS?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Lower false positive rate</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. No baseline configuration needed</div>
+            <span class="quiz-correct">C. Can detect unknown/zero-day attacks ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Requires no tuning after deployment</div>
+          </div>
+          <div class="quiz-rationale">Anomaly-based IDS detects deviations from normal behavior — it does not need a signature for the attack. This means it can detect zero-day exploits and novel attack techniques that have no existing signature. The trade-off is a higher false positive rate that requires tuning.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. 802.1X network access control requires which server component?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. LDAP directory server only</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Certificate Authority (CA) only</div>
+            <span class="quiz-correct">C. RADIUS authentication server ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. DHCP server with NAC plugin</div>
+          </div>
+          <div class="quiz-rationale">802.1X requires a RADIUS server (Remote Authentication Dial-In User Service) as the Authentication Server. The network device (switch or AP) acting as Authenticator forwards credentials to RADIUS, which makes the access decision. RADIUS can consult LDAP/AD for user lookup, but RADIUS is the required component in the 802.1X architecture.</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="d4-lesson-01-osi-model.html" class="nav-btn nav-prev">← Lesson 01: OSI Model</a>
+        <a href="d4-lesson-03-vpn-tls.html" class="nav-btn nav-next">Lesson 03: VPN &amp; TLS →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

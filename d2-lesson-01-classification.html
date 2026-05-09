@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data Classification &amp; Asset Inventory | CISSP D2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:'Inter',sans-serif}
+.callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#2563eb;color:white}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+  <div class="px-4 py-4 border-b border-slate-700">
+    <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+    <a href="domain-2-asset-security.html" class="block mt-2 font-bold text-blue-400 text-sm">D2: Asset Security</a>
+    <span class="text-slate-500 text-xs">5 Lessons · 10%</span>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+    <a href="d2-lesson-01-classification.html" class="flex items-center px-3 py-2 rounded-lg bg-blue-700 text-white font-semibold">01 Data Classification</a>
+    <a href="d2-lesson-02-data-roles.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">02 Data Ownership Roles</a>
+    <a href="d2-lesson-03-data-lifecycle.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-04-destruction-retention.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">04 Destruction &amp; Retention</a>
+    <a href="d2-lesson-05-privacy-controls.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">05 Privacy Controls</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="min-h-screen p-8" style="margin-left:260px">
+<div class="max-w-3xl">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm text-slate-500 mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> ›
+    <a href="domain-2-asset-security.html" class="hover:text-blue-600">D2: Asset Security</a> ›
+    Data Classification
+  </div>
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-xl p-6 mb-6">
+    <div class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 2 · Lesson 1 of 5</div>
+    <h1 class="text-2xl font-bold mb-1">Data Classification &amp; Asset Inventory</h1>
+    <p class="text-blue-200 text-sm">Phân loại Dữ liệu &amp; Kiểm kê Tài sản</p>
+  </div>
+
+  <!-- THEORY -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Theory</h2>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Asset Types</h3>
+    <p class="text-slate-600 text-sm mb-3">An <strong>asset</strong> is anything of value to an organization. The six primary asset types are: <strong>information</strong> (data), <strong>software</strong> (applications, OS), <strong>hardware</strong> (servers, laptops), <strong>physical</strong> (facilities, cables), <strong>services</strong> (cloud, utilities), and <strong>people</strong> (skills, knowledge). All require classification and protection.</p>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Government Classification Levels</h3>
+    <p class="text-slate-600 text-sm mb-2">Used in military and government contexts — from highest to lowest sensitivity:</p>
+    <table>
+      <tr><th>Level</th><th>Description</th></tr>
+      <tr><td><strong>Top Secret</strong></td><td>Unauthorized disclosure could cause exceptionally grave damage to national security</td></tr>
+      <tr><td><strong>Secret</strong></td><td>Serious damage to national security</td></tr>
+      <tr><td><strong>Confidential</strong></td><td>Damage to national security</td></tr>
+      <tr><td><strong>SBU (Sensitive but Unclassified)</strong></td><td>Sensitive but not classified (e.g., For Official Use Only)</td></tr>
+      <tr><td><strong>Unclassified</strong></td><td>No expected damage; can be released publicly</td></tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Commercial Classification (FinTech Company X Context)</h3>
+    <table>
+      <tr><th>Level</th><th>Tiếng Việt</th><th>FinTech Company X Examples</th></tr>
+      <tr><td><strong>Restricted</strong></td><td>Tuyệt mật</td><td>Customer PII (CCCD, biometrics, credit scores), AML results</td></tr>
+      <tr><td><strong>Confidential</strong></td><td>Bí mật</td><td>Loan application data, credit decisions, partner API keys, signed PDFs</td></tr>
+      <tr><td><strong>Internal</strong></td><td>Nội bộ</td><td>Architecture docs, runbooks, internal APIs, deployment configs</td></tr>
+      <tr><td><strong>Public</strong></td><td>Công khai</td><td>Marketing content, public API docs, job postings</td></tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Classification Criteria</h3>
+    <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside">
+      <li><strong>Sensitivity:</strong> What harm results if this data is disclosed without authorization?</li>
+      <li><strong>Criticality:</strong> How important is this data to operational continuity?</li>
+      <li><strong>Regulatory requirement:</strong> What law or standard governs this data? (Decree 13/2023, DPA 2012, PCI-DSS)</li>
+    </ul>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Asset Inventory &amp; CMDB</h3>
+    <p class="text-slate-600 text-sm mb-2"><em>"You can't protect what you haven't inventoried."</em> A <strong>CMDB (Configuration Management Database)</strong> tracks all assets, their relationships, owners, and classifications. Asset inventory must be completed <strong>before</strong> classification can occur.</p>
+    <p class="text-slate-600 text-sm mb-2">Classification process: <strong>Identify asset → Determine classification → Label → Apply controls → Review periodically</strong></p>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Over- vs Under-Classification</h3>
+    <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside">
+      <li><strong>Over-classification:</strong> Wastes money — applies expensive controls to data that doesn't need them</li>
+      <li><strong>Under-classification:</strong> Creates compliance risk and data breach exposure — insufficient controls for sensitive data</li>
+    </ul>
+  </div>
+
+  <!-- KEY TERMS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Classification</span> — process of assigning sensitivity levels to data to determine required controls</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Top Secret</span> — highest government classification; exceptionally grave damage if disclosed</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Restricted</span> — highest commercial classification; most sensitive data (PII, biometrics)</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Confidential</span> — commercial level; sensitive business data needing protection</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Internal</span> — commercial level; internal-only, not for public disclosure</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Public</span> — lowest commercial level; approved for public release</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">CMDB</span> — Configuration Management Database; tracks all assets and their properties</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Asset Inventory</span> — complete catalog of all organizational assets; prerequisite for classification</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Sensitivity</span> — measure of harm if data is disclosed without authorization</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Criticality</span> — measure of importance of data/asset to operational continuity</div>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Exam Tips</h2>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 1 — Classification Drives Controls</span>
+      Classification is the foundation of security. If you don't classify, you don't know which controls to apply. CISSP questions often present a scenario where lack of classification leads to security failures.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 2 — Government vs Commercial Labels</span>
+      Government uses: <strong>Top Secret / Secret / Confidential / SBU / Unclassified</strong>. Commercial uses: <strong>Restricted / Confidential / Internal / Public</strong>. Don't confuse "Confidential" — it means different things in each schema. In government, Confidential is 3rd highest; in commercial, it's typically 2nd highest.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 3 — Inventory Before Classification</span>
+      Asset inventory MUST come before classification. You cannot classify assets you haven't identified. CMDB is the tool for maintaining the inventory.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 4 — Periodic Review Required</span>
+      Classification is not a one-time event. Data may become less sensitive over time (e.g., a product launch plan becomes Public after the launch). Policies should mandate periodic reclassification reviews.
+    </div>
+  </div>
+
+  <!-- WORK APPLICATION -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Work Application — FinTech Company X</h2>
+    <div class="callout callout-action">
+      <span class="ct">Action Item</span>
+      Create a data asset register for Platform C: list all data types (customer PII, credit scores, biometrics, card tokens, audit logs, configs), classify each using the commercial schema, assign Data Owner (CTO), Data Custodian (Hoa), and specify required controls per classification level.
+    </div>
+    <table>
+      <tr><th>Data Type</th><th>Classification</th><th>Key Control</th></tr>
+      <tr><td>Customer PII (CCCD, phone, address)</td><td><span class="text-red-700 font-semibold">Restricted</span></td><td>AES-256-CTR (Platform C), Decree 13/2023 consent</td></tr>
+      <tr><td>Biometric data (eKYC Vendor)</td><td><span class="text-red-700 font-semibold">Restricted</span></td><td>DPA with eKYC Vendor, separate encrypted store</td></tr>
+      <tr><td>Credit scores &amp; AML results</td><td><span class="text-red-700 font-semibold">Restricted</span></td><td>Need-to-know RBAC, audit trail</td></tr>
+      <tr><td>Loan application data</td><td><span class="text-orange-700 font-semibold">Confidential</span></td><td>Encrypted at rest &amp; in transit, DPA/NDA with partners</td></tr>
+      <tr><td>Signed PDFs (GCS)</td><td><span class="text-orange-700 font-semibold">Confidential</span></td><td>GCS encryption, access-controlled bucket</td></tr>
+      <tr><td>Card tokens (no PAN)</td><td><span class="text-orange-700 font-semibold">Confidential</span></td><td>PCI-DSS tokenization; PAN never stored</td></tr>
+      <tr><td>Architecture docs &amp; runbooks</td><td><span class="text-blue-700 font-semibold">Internal</span></td><td>Internal access only, Git repo controls</td></tr>
+      <tr><td>Audit logs</td><td><span class="text-orange-700 font-semibold">Confidential</span></td><td>Immutable log store, SIEM access controlled</td></tr>
+      <tr><td>Public API docs &amp; marketing</td><td><span class="text-green-700 font-semibold">Public</span></td><td>Standard web controls, no sensitive data</td></tr>
+    </table>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Practice Questions</h2>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q1. In the Platform C platform, customer biometric data (facial recognition via eKYC Vendor) should be classified at which commercial level?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Public &nbsp; B) Internal &nbsp; C) Confidential &nbsp; D) Restricted</p>
+      <span class="quiz-correct">✓ D) Restricted</span>
+      <div class="quiz-rationale">Biometric data is among the most sensitive personal data — disclosure can cause irreversible harm (unlike passwords, biometrics cannot be changed). Under Decree 13/2023 (VN) and DPA 2012 (PH), biometric data receives the highest protection classification. It must be stored under a separate DPA with eKYC Vendor and encrypted with the strongest available controls.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q2. Which classification error creates the greatest compliance and breach risk?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Over-classification &nbsp; B) Under-classification &nbsp; C) Mis-labeling &nbsp; D) Late classification</p>
+      <span class="quiz-correct">✓ B) Under-classification</span>
+      <div class="quiz-rationale">Under-classification assigns weaker controls than the data actually needs, leaving sensitive data insufficiently protected. This creates compliance violations (Decree 13/2023, DPA 2012, PCI-DSS) and increases breach risk. Over-classification wastes resources but doesn't create security exposure.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q3. A government employee asks: which classification level sits BETWEEN Secret and SBU? (Government schema)</p>
+      <p class="text-sm text-slate-600 mb-2">A) Top Secret &nbsp; B) Confidential &nbsp; C) Internal &nbsp; D) Restricted</p>
+      <span class="quiz-correct">✓ B) Confidential</span>
+      <div class="quiz-rationale">Government levels from highest to lowest: Top Secret → Secret → <strong>Confidential</strong> → SBU → Unclassified. "Confidential" in the government schema is the 3rd tier. Note: in commercial schemas, "Restricted" often replaces the top tier, and "Confidential" is 2nd highest — context matters!</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q4. What is the primary purpose of a Configuration Management Database (CMDB) in the context of data classification?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Store encrypted data &nbsp; B) Track assets, owners, and classification &nbsp; C) Monitor network traffic &nbsp; D) Automate patch management</p>
+      <span class="quiz-correct">✓ B) Track assets, owners, and classification</span>
+      <div class="quiz-rationale">A CMDB is the authoritative inventory of all organizational assets — hardware, software, data, and services. It records each asset's classification, data owner, custodian, and required controls. Without a CMDB, you cannot systematically protect assets because you don't know what exists.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q5. Before classifying data, what must an organization complete first?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Implement encryption &nbsp; B) Define access control policies &nbsp; C) Complete asset inventory &nbsp; D) Train all employees</p>
+      <span class="quiz-correct">✓ C) Complete asset inventory</span>
+      <div class="quiz-rationale">You cannot classify what you don't know exists. Asset inventory (ideally in a CMDB) must be completed before classification can begin. The correct sequence is: Identify all assets → Classify each → Label → Apply controls → Review. Training and encryption are important but come after classification is established.</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="lesson-nav">
+    <a href="domain-2-asset-security.html" class="nav-btn nav-prev">← D2: Asset Security</a>
+    <a href="d2-lesson-02-data-roles.html" class="nav-btn nav-next">02 Data Ownership Roles →</a>
+  </div>
+
+</div>
+</main>
+</body></html>

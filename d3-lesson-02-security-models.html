@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L02: Security Models: BLP, Biba &amp; Clark-Wilson | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+    .model-card{border-radius:.75rem;padding:1.25rem;margin-bottom:1rem;border:1px solid}
+    .model-blp{background:#eff6ff;border-color:#bfdbfe}
+    .model-biba{background:#f0fdf4;border-color:#bbf7d0}
+    .model-cw{background:#fffbeb;border-color:#fde68a}
+    .model-bn{background:#fdf4ff;border-color:#e9d5ff}
+    .rule-chip{display:inline-block;padding:.2rem .6rem;border-radius:.35rem;font-size:.75rem;font-weight:700;margin:.15rem}
+    .chip-deny{background:#fee2e2;color:#991b1b}
+    .chip-allow{background:#dcfce7;color:#166534}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 2 of 6</div>
+      <h1 class="text-3xl font-extrabold mb-1">Security Models: BLP, Biba &amp; Clark-Wilson</h1>
+      <p class="text-violet-200 text-sm">Mô hình Bảo mật: Bell-LaPadula, Biba &amp; Clark-Wilson</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">Bell-LaPadula</span>
+          <span class="term-badge">Biba</span>
+          <span class="term-badge">Clark-Wilson</span>
+          <span class="term-badge">No Read Up</span>
+          <span class="term-badge">No Write Down</span>
+          <span class="term-badge">No Read Down</span>
+          <span class="term-badge">No Write Up</span>
+          <span class="term-badge">CDI</span>
+          <span class="term-badge">UDI</span>
+          <span class="term-badge">Well-Formed Transaction</span>
+          <span class="term-badge">Brewer-Nash</span>
+          <span class="term-badge">Chinese Wall</span>
+        </div>
+      </div>
+
+      <!-- MEMORY AID -->
+      <div class="bg-violet-50 border border-violet-200 rounded-lg p-4 mb-5">
+        <p class="font-bold text-violet-800 text-sm mb-1">Memory Aid — Learn This First</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div><span class="font-semibold text-blue-700">BLP</span> = <strong>C</strong>onfidentiality — info flows <strong>UP</strong> (can't read above, can't write below)</div>
+          <div><span class="font-semibold text-emerald-700">Biba</span> = <strong>I</strong>ntegrity — trust flows <strong>DOWN</strong> (can't read below, can't write above)</div>
+          <div><span class="font-semibold text-amber-700">Clark-Wilson</span> = Commercial integrity (well-formed transactions + SoD)</div>
+          <div><span class="font-semibold text-purple-700">Brewer-Nash</span> = Conflict of interest (dynamic — access history determines future access)</div>
+        </div>
+      </div>
+
+      <!-- BLP -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Bell-LaPadula (BLP) — Confidentiality Model</h2>
+
+        <div class="model-card model-blp">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded">CONFIDENTIALITY</span>
+            <span class="text-blue-800 text-sm font-semibold">Prevents unauthorized disclosure</span>
+          </div>
+          <p class="text-blue-900 text-sm">BLP was designed for military/government classification systems. Its core goal: prevent information from flowing to a subject with insufficient clearance.</p>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>Name</th><th>Meaning</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="chip-deny">No Read Up</span></td>
+              <td>Simple Security Rule</td>
+              <td>A subject CANNOT read an object at a HIGHER classification than their clearance</td>
+              <td>A Secret-cleared analyst cannot read Top Secret documents</td>
+            </tr>
+            <tr>
+              <td><span class="chip-deny">No Write Down</span></td>
+              <td>Star Property (★)</td>
+              <td>A subject CANNOT write data to an object at a LOWER classification (prevents leaking classified data down)</td>
+              <td>A Top Secret user cannot email classified info to a Secret-level mailbox</td>
+            </tr>
+            <tr>
+              <td><span class="chip-allow">Strong Star</span></td>
+              <td>Strong Star Property</td>
+              <td>Can only read AND write at own classification level (most restrictive form)</td>
+              <td>Top Secret user can only access Top Secret — not Secret or Confidential</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-3 text-sm text-blue-900">
+          <strong>Use case:</strong> Military/government classification (Top Secret / Secret / Confidential / Unclassified). Information only flows UP to higher-clearance subjects — never downward to lower clearance.
+        </div>
+      </div>
+
+      <!-- BIBA -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Biba — Integrity Model</h2>
+
+        <div class="model-card model-biba">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded">INTEGRITY</span>
+            <span class="text-emerald-800 text-sm font-semibold">Prevents unauthorized modification</span>
+          </div>
+          <p class="text-emerald-900 text-sm">Biba is the OPPOSITE of BLP — it protects data integrity rather than confidentiality. High-integrity processes must not be contaminated by low-integrity data.</p>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>Name</th><th>Meaning</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="chip-deny">No Read Down</span></td>
+              <td>Simple Integrity Rule</td>
+              <td>A subject CANNOT read data from a LOWER-integrity object (low-integrity input could corrupt high-integrity decisions)</td>
+              <td>Credit scoring model cannot read raw customer-submitted text directly</td>
+            </tr>
+            <tr>
+              <td><span class="chip-deny">No Write Up</span></td>
+              <td>Integrity Star Property</td>
+              <td>A subject CANNOT write to a HIGHER-integrity object (low-integrity actor cannot modify high-integrity data)</td>
+              <td>A customer-facing service cannot write directly to the credit decision database</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mt-3 text-sm text-emerald-900">
+          <strong>Platform C application:</strong> Credit scoring decisions (high integrity) must not be contaminated by unvalidated customer input (low integrity). Customer input must be validated and transformed by an authorized service (Transformation Procedure) before it can influence the credit model. This is exactly Biba's No Read Down rule in practice.
+        </div>
+      </div>
+
+      <!-- CLARK-WILSON -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Clark-Wilson — Commercial Integrity Model</h2>
+
+        <div class="model-card model-cw">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded">COMMERCIAL INTEGRITY</span>
+            <span class="text-amber-900 text-sm font-semibold">Enforces well-formed transactions + separation of duties</span>
+          </div>
+          <p class="text-amber-900 text-sm">Clark-Wilson is designed for commercial environments (banking, accounting). It ensures data can only be modified in controlled ways, through authorized procedures, by authorized users.</p>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mt-4 mb-2">Key Components</h3>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Acronym</th><th>Definition</th><th>Platform C Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Constrained Data Items</td>
+              <td><span class="font-mono bg-amber-100 text-amber-900 px-1 rounded text-xs">CDI</span></td>
+              <td>Sensitive data that must be protected and can only be modified via TPs</td>
+              <td>Loan application state, credit decision records, disbursement amounts</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Unconstrained Data Items</td>
+              <td><span class="font-mono bg-slate-100 text-slate-700 px-1 rounded text-xs">UDI</span></td>
+              <td>Input data not yet validated — untrustworthy until processed by an IVP</td>
+              <td>Raw customer-submitted loan application form data</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Transformation Procedures</td>
+              <td><span class="font-mono bg-emerald-100 text-emerald-900 px-1 rounded text-xs">TP</span></td>
+              <td>The ONLY authorized operations that can modify CDIs — well-defined, audited transactions</td>
+              <td>Temporal workflow activities: applyForLoan(), approveLoan(), disburseFunds()</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Integrity Verification Procedures</td>
+              <td><span class="font-mono bg-blue-100 text-blue-900 px-1 rounded text-xs">IVP</span></td>
+              <td>Procedures that confirm CDIs are valid and consistent</td>
+              <td>Post-disbursement reconciliation: verify disbursed amount matches approved amount</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3 text-sm text-amber-900">
+          <strong>Platform C / Clark-Wilson:</strong> All Partner A loan application state transitions must occur only through Temporal workflow activities (Transformation Procedures). No service is allowed to write directly to the loan database outside the workflow — this enforces both Clark-Wilson integrity and separation of duties.
+        </div>
+      </div>
+
+      <!-- BREWER-NASH -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Brewer-Nash (Chinese Wall) — Conflict of Interest</h2>
+
+        <div class="model-card model-bn">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="bg-purple-600 text-white text-xs font-bold px-2 py-0.5 rounded">CONFLICT OF INTEREST</span>
+            <span class="text-purple-900 text-sm font-semibold">Dynamic — access history determines future access</span>
+          </div>
+          <p class="text-purple-900 text-sm">Brewer-Nash prevents conflicts of interest by dynamically restricting access based on what you have ALREADY accessed. Once you access one client's data, you cannot access a competitor's data — the "wall" is erected after first access.</p>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Concept</th><th>Explanation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">Conflict of Interest Class</td><td>A group of competing organizations (e.g., Bank A and Bank B)</td></tr>
+            <tr><td class="font-semibold">Dynamic Separation</td><td>Access restrictions change based on access history — not pre-defined roles</td></tr>
+            <tr><td class="font-semibold">Use Cases</td><td>Investment banks, consulting firms, law firms — professionals who serve competing clients</td></tr>
+            <tr><td class="font-semibold">Key Difference from SoD</td><td>Brewer-Nash is dynamic (history-based); SoD is static (role-based)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- COMPARISON TABLE -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Model Comparison Table</h2>
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Property Protected</th><th>Key Rules</th><th>Sector</th><th>Platform C Relevance</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-blue-700">Bell-LaPadula</td>
+              <td>Confidentiality</td>
+              <td>No Read Up, No Write Down</td>
+              <td>Military / Government</td>
+              <td>Low — TS data is commercial, not classified</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-emerald-700">Biba</td>
+              <td>Integrity</td>
+              <td>No Read Down, No Write Up</td>
+              <td>Financial, critical systems</td>
+              <td>High — credit scoring integrity, input validation</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-amber-700">Clark-Wilson</td>
+              <td>Integrity (commercial)</td>
+              <td>Well-formed transactions, SoD, CDI/TP</td>
+              <td>Banking, accounting</td>
+              <td>High — loan workflow activities = Transformation Procedures</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-purple-700">Brewer-Nash</td>
+              <td>Conflict of interest</td>
+              <td>Dynamic access based on history</td>
+              <td>Consulting, investment banking</td>
+              <td>Medium — multi-lender platform isolation (Partner A ≠ Partner D)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Security Models</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>BLP = Confidentiality (No Read UP, No Write DOWN)</strong> — information flows upward to higher classification only</li>
+          <li><strong>Biba = Integrity (No Read DOWN, No Write UP)</strong> — trust flows downward to lower integrity only</li>
+          <li><strong>TRICK:</strong> BLP's "No Read Up" means a Secret-cleared person CANNOT read Top Secret documents — even though they have a clearance, it's not high enough</li>
+          <li><strong>Clark-Wilson = Commercial integrity</strong> (well-formed transactions + SoD). NOT for government — that's BLP</li>
+          <li><strong>Brewer-Nash = conflict of interest</strong>. It is DYNAMIC — the wall is erected AFTER you access one client's data, not before</li>
+          <li><strong>BLP allows Low to read Low and High to read Low</strong> (no restriction reading same or lower level) — only reading UP is blocked</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Work Application — Platform C Through Security Model Lens</span>
+        <p class="text-sm mb-2"><strong>Biba in Platform C credit scoring:</strong> The credit scoring service (high integrity) must only accept validated inputs (Transformation Procedures in Clark-Wilson terms) from authorized services, never raw customer input directly. Customer data (UDI) must be validated by the application service (IVP) before it becomes a CDI that can influence the credit decision.</p>
+        <p class="text-sm"><strong>Clark-Wilson in Platform C loan workflows:</strong> All Partner A loan application state transitions must occur only through Temporal workflow activities (WFTs — Well-Formed Transactions). No direct database writes are allowed outside the workflow. The Temporal server enforces that state transitions follow the defined sequence: Apply → Verify → Approve → Disburse. Any attempt to skip steps or write directly to the database is rejected — this is Clark-Wilson's TP enforcement in action.</p>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A Secret-cleared government analyst attempts to read a Top Secret document. According to Bell-LaPadula, which rule prevents this access?</p>
+          <span class="quiz-correct">A. Simple Security Rule (No Read Up) — BLP prevents reading objects at a classification above the subject's clearance level</span>
+          <div class="quiz-rationale">BLP's Simple Security Rule states that a subject may not read an object at a higher classification than their clearance. Secret cannot read Top Secret. Information flows UP in BLP — from lower to higher classification — so reading up is the prohibited direction.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A low-integrity external data feed attempts to update a high-integrity credit decision record directly. Which Biba rule is violated?</p>
+          <span class="quiz-correct">A. Integrity Star Property (No Write Up) — low-integrity subjects cannot write to high-integrity objects</span>
+          <div class="quiz-rationale">Biba's Integrity Star Property prevents low-integrity subjects from writing to higher-integrity objects. Allowing an unvalidated external feed to directly update credit decisions would contaminate the integrity of those decisions. The fix is an IVP (validation procedure) that converts the UDI to a trusted CDI before it influences high-integrity data.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. A bank wants to ensure that all financial transactions follow defined procedures, cannot be modified arbitrarily, and require multiple roles to approve. Which security model BEST fits these requirements?</p>
+          <span class="quiz-correct">A. Clark-Wilson — designed for commercial integrity with well-formed transactions, CDI protection, and separation of duties</span>
+          <div class="quiz-rationale">Clark-Wilson is explicitly designed for commercial (banking, accounting) environments. It enforces that sensitive data (CDIs) can only be modified through defined Transformation Procedures (TPs) by authorized subjects, with separation of duties across roles. BLP and Biba are better suited for classified or integrity-level-based access control, not commercial workflow enforcement.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. In Clark-Wilson, a customer fills out a loan application form and submits it. At this point, the submitted form data is best described as which type of data item?</p>
+          <span class="quiz-correct">A. UDI (Unconstrained Data Item) — raw, unvalidated input that has not yet been processed by an IVP</span>
+          <div class="quiz-rationale">UDIs are unconstrained data items — inputs from external sources that have not been validated. They are untrusted until processed by an Integrity Verification Procedure (IVP) that confirms validity and converts them to CDIs. Customer-submitted form data is always a UDI until the system validates and accepts it into the controlled workflow.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A consultant at a financial advisory firm accesses data for Client A (a bank). Later, a colleague asks the consultant to review a document for Client B (a competitor bank). The system denies access. Which model is enforcing this?</p>
+          <span class="quiz-correct">A. Brewer-Nash (Chinese Wall) — once Client A data is accessed, access to competing Client B data is dynamically blocked</span>
+          <div class="quiz-rationale">Brewer-Nash is unique because access control is dynamic — it changes based on the subject's access history. After the consultant accessed Client A data, a "wall" was erected preventing access to competitors in Client A's conflict-of-interest class. This is not a pre-configured role restriction (that would be SoD) — it is a dynamic restriction triggered by actual access history.</div>
+        </div>
+
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="d3-lesson-01-design-principles.html" class="nav-btn nav-prev">← Lesson 01: Design Principles</a>
+        <a href="d3-lesson-03-cryptography.html" class="nav-btn nav-next">Lesson 03: Cryptography →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

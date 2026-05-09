@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data Destruction, Retention &amp; Legal Hold | CISSP D2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:'Inter',sans-serif}
+.callout{border-left:4px solid;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout-exam .ct{font-weight:700;color:#b45309;margin-bottom:.4rem;display:block}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-color:#10b981;background:#ecfdf5;color:#065f46}
+.callout-action .ct{font-weight:700;color:#047857;margin-bottom:.4rem;display:block}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#2563eb;color:white}
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+  <div class="px-4 py-4 border-b border-slate-700">
+    <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+    <a href="domain-2-asset-security.html" class="block mt-2 font-bold text-blue-400 text-sm">D2: Asset Security</a>
+    <span class="text-slate-500 text-xs">5 Lessons · 10%</span>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+    <a href="d2-lesson-01-classification.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">01 Data Classification</a>
+    <a href="d2-lesson-02-data-roles.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">02 Data Ownership Roles</a>
+    <a href="d2-lesson-03-data-lifecycle.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-04-destruction-retention.html" class="flex items-center px-3 py-2 rounded-lg bg-blue-700 text-white font-semibold">04 Destruction &amp; Retention</a>
+    <a href="d2-lesson-05-privacy-controls.html" class="flex items-center px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">05 Privacy Controls</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="min-h-screen p-8" style="margin-left:260px">
+<div class="max-w-3xl">
+
+  <!-- Breadcrumb -->
+  <div class="text-sm text-slate-500 mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> ›
+    <a href="domain-2-asset-security.html" class="hover:text-blue-600">D2: Asset Security</a> ›
+    Destruction, Retention &amp; Legal Hold
+  </div>
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-xl p-6 mb-6">
+    <div class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 2 · Lesson 4 of 5</div>
+    <h1 class="text-2xl font-bold mb-1">Data Destruction, Retention &amp; Legal Hold</h1>
+    <p class="text-blue-200 text-sm">Tiêu hủy, Lưu giữ Dữ liệu &amp; Lệnh Bảo quản</p>
+  </div>
+
+  <!-- THEORY -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Theory</h2>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Data Destruction Methods — NIST SP 800-88</h3>
+    <p class="text-slate-600 text-sm mb-3">NIST SP 800-88 (Guidelines for Media Sanitization) defines the standard framework for data destruction. Method selection depends on the media type, classification level, and intended next use of the media.</p>
+    <table>
+      <tr><th>Method</th><th>How It Works</th><th>Use Case</th><th>Media</th><th>Security Level</th></tr>
+      <tr>
+        <td><strong>Clearing</strong></td>
+        <td>Overwrite all addressable storage locations with non-sensitive data (zeros, ones, or random)</td>
+        <td>Reuse within the organization; lower classification data</td>
+        <td>HDD, USB</td>
+        <td>Low–Medium</td>
+      </tr>
+      <tr>
+        <td><strong>Purging (Degaussing)</strong></td>
+        <td>Apply a strong magnetic field to destroy the magnetic alignment storing data; or use hardware-level cryptographic erase</td>
+        <td>Reuse outside the organization; higher classification data</td>
+        <td>HDD, Tape (magnetic only)</td>
+        <td>Medium–High</td>
+      </tr>
+      <tr>
+        <td><strong>Destroying</strong></td>
+        <td>Physical destruction: shredding, incineration, disintegration, pulverization</td>
+        <td>Disposal of media containing highest-classified data</td>
+        <td>Any media type</td>
+        <td>Highest</td>
+      </tr>
+    </table>
+
+    <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3 mb-4">
+      <p class="text-sm font-semibold text-red-800 mb-1">SSD Warning — Overwriting Is Unreliable</p>
+      <p class="text-sm text-red-700">SSDs use <strong>wear leveling</strong> — a firmware technique that distributes writes across cells to extend drive life. This means overwrite commands may not reach all physical storage locations. Data may persist in cells the wear-leveling algorithm has redirected away from. For SSDs, use: <strong>cryptographic erasure</strong> (delete the encryption key if the data was encrypted) or <strong>physical destruction</strong>.</p>
+    </div>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Data Remanence</h3>
+    <p class="text-slate-600 text-sm mb-3"><strong>Data remanence</strong> is the residual representation of data that remains after deletion attempts. This is why simple "delete" operations are insufficient for sensitive data — the OS marks the space as available but the data persists until overwritten. Even degaussed HDDs can sometimes have residual signals detectable by lab-grade equipment.</p>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-2">Data Retention Policies</h3>
+    <p class="text-slate-600 text-sm mb-2">Retention policies define <strong>how long</strong> each data type must be kept before it can be destroyed. Retaining data beyond the required period increases breach impact and regulatory exposure (especially under GDPR "storage limitation" principle).</p>
+    <table>
+      <tr><th>Data Type</th><th>Typical Retention</th><th>Regulatory Driver</th></tr>
+      <tr><td>Financial / banking records</td><td>7 years</td><td>Various financial regulations (VN: Circular 09, PH: BSP guidelines)</td></tr>
+      <tr><td>PCI-DSS audit logs</td><td>Minimum 12 months (3 months immediately available online)</td><td>PCI-DSS Requirement 10.7</td></tr>
+      <tr><td>Healthcare records</td><td>5–10 years (jurisdiction-dependent)</td><td>Local health regulations</td></tr>
+      <tr><td>Personal data (GDPR/DPA basis)</td><td>Only as long as necessary for original purpose</td><td>GDPR Art. 5(1)(e), DPA 2012 (PH)</td></tr>
+      <tr><td>Loan application data (TS)</td><td>Duration of loan + 7 years</td><td>BSP (PH), SBV (VN) guidelines</td></tr>
+    </table>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-4">Legal Hold (Litigation Hold)</h3>
+    <p class="text-slate-600 text-sm mb-2">A <strong>legal hold</strong> is a directive to suspend all routine deletion and retention schedule enforcement for data that is relevant to anticipated or active litigation, regulatory investigation, or audit.</p>
+    <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside mb-3">
+      <li>Must be applied <strong>immediately</strong> upon notice — even anticipation of litigation is sufficient</li>
+      <li><strong>Overrides all retention schedules</strong> — you cannot delete data under legal hold even if the retention period has expired</li>
+      <li>Failure to preserve data under legal hold = <strong>spoliation</strong></li>
+    </ul>
+
+    <h3 class="font-semibold text-slate-700 mb-2">Spoliation</h3>
+    <p class="text-slate-600 text-sm mb-2"><strong>Spoliation</strong> is the intentional or negligent destruction, alteration, or concealment of evidence under a legal hold. Consequences include:</p>
+    <ul class="text-slate-600 text-sm space-y-1 list-disc list-inside mb-3">
+      <li>Criminal charges (obstruction of justice)</li>
+      <li>Civil sanctions (adverse inference — court assumes destroyed evidence was harmful)</li>
+      <li>Regulatory penalties</li>
+    </ul>
+
+    <h3 class="font-semibold text-slate-700 mb-2 mt-2">Legal Hold vs GDPR Right to Erasure — Conflict Resolution</h3>
+    <div class="bg-slate-50 rounded p-3 text-sm text-slate-700">
+      A data subject may exercise their GDPR/DPA right to erasure at any time. However, if a legal hold is in place for that individual's data, <strong>the legal obligation to preserve evidence overrides the erasure right</strong>. The organization must deny the erasure request for the duration of the legal hold and document the reason. Once the legal hold is lifted, the erasure request can be processed.
+    </div>
+  </div>
+
+  <!-- KEY TERMS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Clearing</span> — overwriting; sufficient for internal reuse of lower-classification media</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Purging</span> — degaussing or hardware erase; required for external reuse or higher-classification media</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Degaussing</span> — using magnetic field to destroy data on magnetic media; does NOT work on SSDs</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Destroying</span> — physical destruction; only truly irreversible method; required for disposal of highest-classification media</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Data Remanence</span> — residual data remaining after deletion; reason simple delete is insufficient</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Cryptographic Erasure</span> — destroy the encryption key, rendering encrypted data permanently unreadable; preferred method for SSDs</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Legal Hold</span> — directive to suspend all deletion for data relevant to litigation or investigation</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Litigation Hold</span> — synonym for legal hold; must be applied immediately upon anticipation of litigation</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Spoliation</span> — destruction of evidence under legal hold; criminal offense with serious civil consequences</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">Retention Schedule</span> — formal policy defining how long each data type must be retained before authorized destruction</div>
+      <div class="bg-slate-50 rounded p-2"><span class="font-semibold text-blue-700">NIST SP 800-88</span> — NIST standard: Guidelines for Media Sanitization; defines Clearing, Purging, and Destroying</div>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Exam Tips</h2>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 1 — SSD: Overwriting Unreliable; Use Cryptographic Erasure or Destroy</span>
+      This is a high-frequency exam question. SSDs have wear-leveling firmware that redirects writes — overwriting commands cannot guarantee all physical cells are reached. For encrypted SSDs, cryptographic erasure (deleting the encryption key) is the preferred method. For unencrypted SSDs, physical destruction is required.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 2 — Degaussing Does NOT Work on SSDs</span>
+      Degaussing works by disrupting magnetic alignment — SSDs store data as electrical charges in NAND flash cells, not magnetic domains. Degaussing an SSD has zero effect on the data. Exam questions will try to trick you into choosing degaussing for SSD destruction.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 3 — Legal Hold Overrides Everything</span>
+      Legal hold supersedes retention schedules, GDPR erasure rights, and normal deletion procedures. Once a hold is issued, no data covered by it can be deleted — period. The hold must be documented and communicated to all relevant teams (including the automated deletion job that runs nightly).
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 4 — Clearing vs Purging vs Destroying</span>
+      Clearing = internal reuse (lower risk); Purging = external reuse or higher classification (higher risk tolerance); Destroying = disposal with no reuse. Always match the method to the data classification and next-use scenario.
+    </div>
+
+    <div class="callout callout-exam">
+      <span class="ct">Tip 5 — Spoliation = Serious Legal Consequence</span>
+      Destroying evidence under legal hold (even accidentally by running an automated deletion job) can result in criminal charges and adverse inference — the court may assume the destroyed evidence was unfavorable to you. This makes legal hold management a critical operational control.
+    </div>
+  </div>
+
+  <!-- WORK APPLICATION -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Work Application — FinTech Company X</h2>
+    <div class="callout callout-action">
+      <span class="ct">Action Item — Platform B 30-Day Soft-Delete Audit</span>
+      After the 30-day soft-delete window expires, verify that deletion covers ALL data stores — not just the primary database:
+    </div>
+    <table>
+      <tr><th>Data Store</th><th>Deletion Action Required</th><th>Risk if Missed</th></tr>
+      <tr><td>MariaDB / PostgreSQL</td><td>Overwrite PII fields with null/anonymous values; delete or anonymize the record</td><td>PII persists in primary store — DPA 2012 / Decree 13 violation</td></tr>
+      <tr><td>Redis cache</td><td>Ensure TTL has expired; explicitly evict keys if TTL longer than 30 days</td><td>Customer PII accessible via cache after account deletion</td></tr>
+      <tr><td>Kafka topics</td><td>Kafka is append-only — cannot delete records. Anonymize payload via stream processor (e.g., Kafka Streams / Flink)</td><td>PII in event log indefinitely — serious GDPR/DPA violation</td></tr>
+      <tr><td>Elasticsearch index</td><td>Delete document by ID or anonymize indexed fields</td><td>PII searchable in audit/log index after deletion</td></tr>
+      <tr><td>GCS (signed PDFs)</td><td>Delete GCS object; verify no backup copies in archive buckets</td><td>Signed loan documents with PII accessible in storage</td></tr>
+      <tr><td>eKYC Vendor biometrics</td><td>Call eKYC Vendor deletion API per DPA terms; get confirmation receipt</td><td>Biometric template persists at processor — DPA 2012 violation; biometrics cannot be reissued</td></tr>
+    </table>
+    <div class="bg-red-50 border border-red-200 rounded p-3 mt-3 text-sm text-red-900">
+      <strong>Legal Hold Protocol:</strong> If any FinTech Company X loan records become subject to litigation, investigation, or regulatory inquiry — IMMEDIATELY issue a written legal hold notice to the engineering team and disable the 30-day deletion job for affected accounts. Do NOT run automated deletion on accounts under legal hold. Document the hold issuance with a timestamp.
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card">
+    <h2 class="text-lg font-bold text-slate-800 mb-3">Practice Questions</h2>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q1. A decommissioned Partner A loan processing server has SSD drives that stored customer PII classified as Restricted. The drives will be physically disposed of (not reused). What is the most appropriate destruction method?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Overwriting (7-pass) &nbsp; B) Degaussing &nbsp; C) Physical destruction (shredding) &nbsp; D) Clearing and reassigning to another team</p>
+      <span class="quiz-correct">✓ C) Physical destruction (shredding)</span>
+      <div class="quiz-rationale">For SSDs being disposed of (not reused), physical destruction is the correct answer. Overwriting is unreliable on SSDs due to wear leveling. Degaussing has no effect on SSDs (no magnetic properties). Since the drives are being disposed of and contain Restricted data, physical shredding ensures complete irreversibility. If the SSDs were encrypted, cryptographic erasure would also be acceptable, but physical destruction is the safest answer for disposal scenarios.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q2. A legal hold is issued for a specific customer's loan account. The 30-day Platform B deletion job runs that evening. When should the legal hold have been applied relative to the job run?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Immediately upon issuance of the hold — before the deletion job ran &nbsp; B) After the current deletion cycle completes &nbsp; C) Only after litigation is formally filed in court &nbsp; D) At the end of the standard retention period</p>
+      <span class="quiz-correct">✓ A) Immediately upon issuance — before the deletion job ran</span>
+      <div class="quiz-rationale">A legal hold must be applied immediately upon notice — even the anticipation of litigation is sufficient to trigger the hold. Waiting for formal court filing is too late. If the deletion job ran after the hold was issued, the resulting data destruction would constitute spoliation. The hold must be communicated to all teams (including DevOps/engineering running automated jobs) the moment it is issued.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text="slate-700 mb-2">Q3. A FinTech Company X engineer proposes degaussing old SSD drives before reselling them to a third-party recycler. What should you tell them?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Degaussing is sufficient for SSDs at any classification level &nbsp; B) Degaussing only works on magnetic media — SSDs are NAND flash and will not be sanitized by degaussing &nbsp; C) Degaussing should be combined with a 3-pass overwrite for SSDs &nbsp; D) Degaussing is approved for Confidential data but not Restricted</p>
+      <span class="quiz-correct">✓ B) Degaussing only works on magnetic media — SSDs are NAND flash</span>
+      <div class="quiz-rationale">SSDs store data as electrical charges in NAND flash memory cells — there is no magnetic medium to degauss. Applying a magnetic field to an SSD has zero effect on the stored data. For SSDs being sold externally: use cryptographic erasure (if the drives were encrypted — delete the key) followed by verification, or physically destroy the drives. Overwriting is unreliable due to wear leveling. Never degauss an SSD.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q4. A Philippine Partner C customer submits a GDPR-equivalent erasure request under DPA 2012. Their account is currently under investigation by BSP (Bangko Sentral ng Pilipinas). What should FinTech Company X do?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Honor the erasure request immediately — data subject rights are absolute &nbsp; B) Deny the erasure and issue a legal hold; legal obligation overrides the erasure right during investigation &nbsp; C) Partially delete data not relevant to the investigation &nbsp; D) Escalate to the NPC (National Privacy Commission) before taking action</p>
+      <span class="quiz-correct">✓ B) Deny the erasure and issue a legal hold</span>
+      <div class="quiz-rationale">The right to erasure under DPA 2012 (and GDPR) has statutory exceptions — one of which is when retention is required to comply with a legal obligation or for the establishment, exercise, or defense of legal claims. A BSP regulatory investigation creates a legal obligation to preserve records. The erasure request should be formally denied (with documentation), a legal hold issued, and the customer informed that the request cannot be honored during the investigation. Once the investigation concludes, the erasure request can be reassessed.</div>
+    </div>
+
+    <div class="quiz-box">
+      <p class="text-sm font-semibold text-slate-700 mb-2">Q5. What is "spoliation" and what legal consequence can result from it?</p>
+      <p class="text-sm text-slate-600 mb-2">A) Deletion of outdated data per retention schedule — standard practice with no legal risk &nbsp; B) Intentional or negligent destruction of evidence under legal hold — can result in criminal charges and adverse inference &nbsp; C) Unauthorized access to data — triggers a breach notification requirement &nbsp; D) Over-retention of personal data — triggers GDPR fines only</p>
+      <span class="quiz-correct">✓ B) Destruction of evidence under legal hold — criminal charges and adverse inference</span>
+      <div class="quiz-rationale">Spoliation is the destruction, alteration, or concealment of evidence that a party knows or should know is relevant to litigation. Key consequences: (1) Adverse inference — the court may instruct the jury to assume the destroyed evidence was unfavorable to the spoliating party; (2) Criminal charges for obstruction of justice; (3) Civil sanctions including striking pleadings or entering default judgment. This is why legal holds must be immediately communicated to all teams, including engineers running automated deletion jobs.</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="lesson-nav">
+    <a href="d2-lesson-03-data-lifecycle.html" class="nav-btn nav-prev">← 03 Data Lifecycle &amp; States</a>
+    <a href="d2-lesson-05-privacy-controls.html" class="nav-btn nav-next">05 Privacy Controls →</a>
+  </div>
+
+</div>
+</main>
+</body></html>

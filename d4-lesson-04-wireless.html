@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Wireless Security (WPA3, 802.1X) | CISSP D4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#0284c7;color:white}
+  </style>
+</head>
+<body class="bg-gray-50">
+  <aside class="fixed left-0 top-0 h-screen bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10" style="width:260px">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="flex items-center gap-2 text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-4-network-security.html" class="block mt-2 font-bold text-sky-400 text-sm">D4: Network Security</a>
+      <span class="text-slate-500 text-xs">6 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1">
+      <a href="d4-lesson-01-osi-model.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">01 OSI Model</a>
+      <a href="d4-lesson-02-network-devices.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">02 Firewalls &amp; IDS/IPS</a>
+      <a href="d4-lesson-03-vpn-tls.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">03 VPN &amp; TLS</a>
+      <a href="d4-lesson-04-wireless.html" class="bg-sky-700 text-white flex items-center gap-2 px-2 py-2 rounded text-xs">04 Wireless Security</a>
+      <a href="d4-lesson-05-email-dns.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">05 Email &amp; DNS Security</a>
+      <a href="d4-lesson-06-network-attacks.html" class="text-slate-400 flex items-center gap-2 px-2 py-2 rounded text-xs hover:bg-slate-800">06 Network Attacks</a>
+    </nav>
+  </aside>
+
+  <main class="min-h-screen p-8" style="margin-left:260px;max-width:calc(100vw - 260px)">
+    <div class="max-w-3xl">
+      <div class="text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-sky-600">Home</a> ›
+        <a href="domain-4-network-security.html" class="hover:text-sky-600">D4: Network Security</a> ›
+        Wireless Security (WPA3, 802.1X)
+      </div>
+
+      <div class="bg-gradient-to-r from-sky-900 to-cyan-700 text-white rounded-xl p-6 mb-6">
+        <div class="text-sky-300 text-xs font-semibold uppercase tracking-widest mb-1">Domain 4 · Lesson 4 of 6</div>
+        <h1 class="text-2xl font-bold mb-1">Wireless Security (WPA3, 802.1X)</h1>
+        <p class="text-sky-200 text-sm">Bảo mật Mạng Không dây</p>
+      </div>
+
+      <!-- Wireless Evolution -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Wireless Security Protocol Evolution</h2>
+        <p class="text-slate-600 text-sm mb-4">Wireless security standards evolved from deeply broken (WEP) to current best practice (WPA3). Each generation fixed critical vulnerabilities in the previous. The exam tests knowing the specific weakness of each standard and why they were deprecated.</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Standard</th>
+                <th>Authentication</th>
+                <th>Encryption</th>
+                <th>Status &amp; Key Issues</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-red-700">WEP</td>
+                <td>Shared key (static, weak)</td>
+                <td>RC4 with weak IV (Initialization Vector)</td>
+                <td><span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded">BROKEN</span> — crack in minutes using aircrack-ng. RC4 with 24-bit IV reuse exposes the key. Never use.</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-red-600">WPA (TKIP)</td>
+                <td>PSK or 802.1X</td>
+                <td>TKIP (RC4-based with per-packet key mixing)</td>
+                <td><span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded">DEPRECATED</span> — TKIP has known vulnerabilities. Still RC4-based. Deprecated by IEEE in 2012.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-yellow-700">WPA2</td>
+                <td>PSK or 802.1X</td>
+                <td>AES-CCMP (128-bit AES)</td>
+                <td><span class="bg-yellow-100 text-yellow-700 text-xs font-bold px-2 py-0.5 rounded">CURRENT MINIMUM</span> — PSK vulnerable to offline dictionary attacks (PMKID attack). Enterprise mode (802.1X) significantly stronger.</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-green-700">WPA3</td>
+                <td>SAE (Personal) or 802.1X (Enterprise)</td>
+                <td>AES-CCMP-128 (Personal), GCMP-256 (Enterprise)</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded">CURRENT BEST</span> — SAE defeats offline dictionary attacks. Forward secrecy. PMF mandatory. 192-bit security option for enterprise.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WPA3 Advantages -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">WPA3 — Key Improvements Over WPA2</h2>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-lg border border-green-200 bg-green-50">
+            <div class="font-semibold text-green-800 text-sm mb-1">SAE (Simultaneous Authentication of Equals)</div>
+            <p class="text-green-700 text-xs">Replaces WPA2's PSK (Pre-Shared Key) handshake. SAE uses the DRAGONFLY key exchange protocol — a zero-knowledge proof that proves knowledge of the password without transmitting anything that can be used for offline cracking. Even if an attacker captures the full WPA3 handshake, they cannot perform an offline dictionary attack against it. This was the primary vulnerability of WPA2-PSK.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-blue-200 bg-blue-50">
+            <div class="font-semibold text-blue-800 text-sm mb-1">Forward Secrecy</div>
+            <p class="text-blue-700 text-xs">WPA3 sessions use ephemeral keys. If the network password is later compromised, previously captured wireless traffic cannot be decrypted — past sessions are protected. WPA2-PSK has no forward secrecy: a captured handshake + later-discovered password = all past traffic decryptable.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-purple-200 bg-purple-50">
+            <div class="font-semibold text-purple-800 text-sm mb-1">PMF (Protected Management Frames) — Mandatory</div>
+            <p class="text-purple-700 text-xs">WPA3 mandates IEEE 802.11w (Protected Management Frames). This protects deauthentication and disassociation frames from being forged. In WPA2 without PMF, attackers can send fake deauth frames to disconnect clients (deauth attack) — used to force clients to reconnect through a rogue AP. WPA3 PMF makes these attacks ineffective.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <div class="font-semibold text-slate-700 text-sm mb-1">WPA3-Enterprise 192-bit Security Mode</div>
+            <p class="text-slate-600 text-xs">Optional mode for high-security environments (government, financial). Uses GCMP-256 encryption and HMAC-SHA-384, aligned with CNSA (Commercial National Security Algorithm) suite. Required for classified or highly regulated environments.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 802.1X -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">802.1X Port-Based NAC &amp; EAP Types</h2>
+        <p class="text-slate-600 text-sm mb-4">802.1X is the IEEE standard for port-based Network Access Control. Used for both wired and wireless networks. Forces authentication before any network access is granted.</p>
+
+        <div class="p-4 bg-slate-50 rounded-lg font-mono text-xs mb-4">
+          Client Device (Supplicant) ←EAP→ Switch/AP (Authenticator) ←RADIUS→ Authentication Server
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mb-3">EAP Types — Most Secure to Least Secure</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>EAP Type</th>
+                <th>Client Auth</th>
+                <th>Server Auth</th>
+                <th>Security Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-green-700">EAP-TLS</td>
+                <td>Client certificate (X.509)</td>
+                <td>Server certificate (X.509)</td>
+                <td><span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded">HIGHEST</span> — mutual cert auth; no passwords; most complex to deploy</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-blue-700">PEAP</td>
+                <td>Password (inside TLS tunnel)</td>
+                <td>Server certificate (X.509)</td>
+                <td><span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">HIGH</span> — server cert required; password protected inside TLS; common in enterprise</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-blue-600">EAP-TTLS</td>
+                <td>Password (inside TLS tunnel)</td>
+                <td>Server certificate (X.509)</td>
+                <td><span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">HIGH</span> — similar to PEAP; supports legacy inner auth methods; cross-platform</td>
+              </tr>
+              <tr style="background:#f8fafc">
+                <td class="font-semibold text-red-600">EAP-MD5</td>
+                <td>Password hash (MD5)</td>
+                <td>None (no server cert)</td>
+                <td><span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded">WEAK</span> — no server authentication; vulnerable to MITM; do not use for wireless</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-700 mt-5 mb-3">Common Wireless Attacks</h3>
+        <div class="space-y-2">
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[110px]">Rogue AP / Evil Twin</span>
+            <p class="text-slate-600 text-xs">Attacker sets up an AP mimicking a legitimate SSID. Clients connect to the attacker's AP instead. Mitigated by 802.1X (clients verify server certificate — fake AP has no valid cert) and wireless intrusion detection.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[110px]">Deauth Attack</span>
+            <p class="text-slate-600 text-xs">Attacker sends forged deauthentication frames (802.11 management frames) to force clients to disconnect. Often used to force re-authentication for handshake capture. Mitigated by PMF (Protected Management Frames) — mandatory in WPA3.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[110px]">PMKID Attack</span>
+            <p class="text-slate-600 text-xs">WPA2-specific offline cracking attack. Attacker requests a single PMKID frame from the AP (no need to wait for a client to connect). PMKID contains enough information to attempt offline dictionary attack against the PSK. WPA3's SAE defeats this.</p>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-lg flex gap-3">
+            <span class="text-red-600 font-bold text-sm min-w-[110px]">WPS PIN Attack</span>
+            <p class="text-slate-600 text-xs">WPS (Wi-Fi Protected Setup) has a design flaw — the 8-digit PIN is verified in two 4-digit halves, reducing brute-force space from 10^8 to 10^4 + 10^3 = 11,000 attempts. Disable WPS on all APs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Terms -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Terms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">WEP</span><p class="text-slate-600 text-xs mt-1">Wired Equivalent Privacy — completely broken wireless protocol. RC4 with 24-bit IV. Crackable in minutes.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">WPA2</span><p class="text-slate-600 text-xs mt-1">Wi-Fi Protected Access 2. AES-CCMP encryption. Current minimum. PSK mode vulnerable to offline dictionary attack.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">WPA3</span><p class="text-slate-600 text-xs mt-1">Latest wireless standard. SAE replaces PSK. PMF mandatory. Forward secrecy. 192-bit enterprise mode available.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">SAE</span><p class="text-slate-600 text-xs mt-1">Simultaneous Authentication of Equals. WPA3's replacement for PSK. DRAGONFLY protocol defeats offline dictionary attacks.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">AES-CCMP</span><p class="text-slate-600 text-xs mt-1">AES Counter Mode with CBC-MAC Protocol. The encryption standard used in WPA2/WPA3 Personal. 128-bit AES.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">802.1X</span><p class="text-slate-600 text-xs mt-1">IEEE standard for port-based Network Access Control. Requires RADIUS authentication server. Works on wired and wireless.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">RADIUS</span><p class="text-slate-600 text-xs mt-1">Remote Authentication Dial-In User Service. The required Authentication Server in 802.1X deployments.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">EAP-TLS</span><p class="text-slate-600 text-xs mt-1">Most secure EAP type. Both client and server authenticate with X.509 certificates. No passwords involved.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">PEAP</span><p class="text-slate-600 text-xs mt-1">Protected EAP. Server presents certificate; client uses password inside a TLS tunnel. Common in enterprise Wi-Fi.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Rogue AP / Evil Twin</span><p class="text-slate-600 text-xs mt-1">Attacker's access point mimicking a legitimate SSID to intercept client connections.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">Deauth Attack</span><p class="text-slate-600 text-xs mt-1">Forged 802.11 deauthentication frames force clients to disconnect. PMF in WPA3 prevents this attack.</p></div>
+          <div class="p-3 bg-slate-50 rounded-lg"><span class="font-semibold text-slate-700 text-sm">PMF (Protected Management Frames)</span><p class="text-slate-600 text-xs mt-1">IEEE 802.11w. Cryptographically protects management frames to prevent deauth attacks. Mandatory in WPA3.</p></div>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Wireless Security</span>
+        <ol class="list-decimal pl-5 space-y-2 text-sm">
+          <li><strong>WEP = BROKEN</strong> (RC4 + weak 24-bit IV); <strong>WPA2 = current minimum</strong> (AES-CCMP); <strong>WPA3 = latest and best</strong>. Never recommend WEP or WPA for anything.</li>
+          <li><strong>WPA3 SAE defeats offline dictionary attacks</strong> that plagued WPA2-PSK. The PMKID attack and 4-way handshake capture attacks do not work against WPA3 SAE.</li>
+          <li><strong>802.1X requires a RADIUS authentication server.</strong> The switch/AP is the Authenticator — it does not make auth decisions. RADIUS does.</li>
+          <li><strong>EAP-TLS = most secure</strong> (both sides use certificates — no passwords). PEAP = server cert + inner password (common, good for enterprises with Active Directory).</li>
+          <li><strong>PMF (Protected Management Frames) is mandatory in WPA3</strong> — prevents deauth attacks. In WPA2, PMF is optional (802.11w) — enable it if supported.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Office Wireless &amp; Partner C Users</span>
+        <ul class="text-sm space-y-2 pl-3">
+          <li><strong>Corporate office wireless:</strong> Use WPA3-Enterprise with 802.1X (RADIUS server) and EAP-TLS for all corporate devices. Issue client certificates via internal CA (Google Workspace Certificate Manager or HashiCorp Vault PKI). Do NOT allow WPA2-PSK on corporate SSIDs.</li>
+          <li><strong>Corporate device authentication:</strong> Devices without a valid client certificate are rejected by RADIUS — this prevents unauthorized personal devices from connecting to the corporate network even if they know the password (there is no shared password in 802.1X).</li>
+          <li><strong>Guest network:</strong> Separate SSID on a separate VLAN with no access to corporate resources. Use WPA3-Personal (SAE) with a unique guest password rotated frequently. Guest network should only have internet access — no routes to internal RFC 1918 space.</li>
+          <li><strong>Partner C frontend users (PH mobile users):</strong> Partner C web app is served over HTTPS regardless of the user's WiFi security. CloudFlare TLS 1.3 protects data in transit even on insecure networks. Advise users to avoid unencrypted public WiFi for sensitive financial operations, or use a VPN.</li>
+          <li><strong>Remote engineers:</strong> If working from home on WPA2-PSK (not WPA3), require full-tunnel VPN connection for any production access. Document this as a risk acceptance if WPA3 cannot be enforced on personal home routers.</li>
+        </ul>
+      </div>
+
+      <!-- Quiz -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Quiz — Wireless Security</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q1. What specific attack does WPA3's SAE protocol prevent that WPA2-PSK is vulnerable to?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. Deauthentication attack via forged management frames</div>
+            <span class="quiz-correct">B. Offline dictionary attack against the captured WPA2 handshake ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">C. Rogue access point evil twin attack</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Man-in-the-middle via ARP poisoning</div>
+          </div>
+          <div class="quiz-rationale">WPA2-PSK's 4-way handshake can be captured by any nearby attacker and then subjected to offline dictionary attacks (using tools like aircrack-ng or Hashcat). WPA3's SAE (Simultaneous Authentication of Equals) uses DRAGONFLY — a zero-knowledge proof that makes offline cracking computationally infeasible even with the captured handshake.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q2. An attacker captures WPA2-PSK network traffic over several months. Later, the network password is discovered. Which statement is TRUE?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <span class="quiz-correct">A. The attacker can decrypt all previously captured WPA2 sessions ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">B. The captured traffic cannot be decrypted — session keys are ephemeral</div>
+            <div class="px-3 py-1 rounded bg-slate-100">C. Only traffic from the month the password was discovered can be decrypted</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. WPA2 PMF prevents retroactive decryption</div>
+          </div>
+          <div class="quiz-rationale">WPA2-PSK has no forward secrecy. Session keys are derived from the PSK. With the PSK in hand, an attacker who captured the 4-way handshake can derive the PTK (Pairwise Transient Key) and decrypt all captured sessions. WPA3 SAE provides forward secrecy — past sessions remain protected even if the password is later compromised.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q3. 802.1X wireless authentication requires which server component?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. DHCP server with dynamic VLAN assignment</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. Active Directory domain controller only</div>
+            <span class="quiz-correct">C. RADIUS authentication server ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. Certificate Authority (CA) with OCSP responder</div>
+          </div>
+          <div class="quiz-rationale">802.1X requires RADIUS as the Authentication Server. The access point (Authenticator) acts as a relay — it does not make authentication decisions. RADIUS validates credentials and signals the AP to allow or deny access. A CA is needed for EAP-TLS (to issue certificates) but RADIUS is the required 802.1X component.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q4. Which EAP type requires client certificates on BOTH the client device and the authentication server?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <span class="quiz-correct">A. EAP-TLS ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">B. PEAP (Protected EAP)</div>
+            <div class="px-3 py-1 rounded bg-slate-100">C. EAP-MD5</div>
+            <div class="px-3 py-1 rounded bg-slate-100">D. EAP-TTLS</div>
+          </div>
+          <div class="quiz-rationale">EAP-TLS requires X.509 certificates on both the client device (supplicant) and the RADIUS server — mutual authentication with no passwords. PEAP and EAP-TTLS only require a server certificate (client uses a password inside the TLS tunnel). EAP-TLS is the most secure but requires a PKI to issue client certificates.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-700 text-sm mb-2">Q5. Which WPA3 feature specifically mitigates deauthentication attacks?</p>
+          <div class="space-y-1 text-sm text-slate-600 mb-2">
+            <div class="px-3 py-1 rounded bg-slate-100">A. SAE (Simultaneous Authentication of Equals)</div>
+            <div class="px-3 py-1 rounded bg-slate-100">B. GCMP-256 encryption</div>
+            <span class="quiz-correct">C. PMF (Protected Management Frames) — mandatory in WPA3 ✓</span>
+            <div class="px-3 py-1 rounded bg-slate-100">D. 192-bit enterprise mode</div>
+          </div>
+          <div class="quiz-rationale">PMF (Protected Management Frames, IEEE 802.11w) cryptographically signs management frames including deauthentication frames. Forged deauth frames from an attacker will fail the integrity check and be ignored. WPA3 mandates PMF. SAE addresses offline cracking; GCMP-256 is for encryption strength; 192-bit mode is for enterprise key strength.</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6 pt-4 border-t border-slate-200">
+        <a href="d4-lesson-03-vpn-tls.html" class="nav-btn nav-prev">← Lesson 03: VPN &amp; TLS</a>
+        <a href="d4-lesson-05-email-dns.html" class="nav-btn nav-next">Lesson 05: Email &amp; DNS Security →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

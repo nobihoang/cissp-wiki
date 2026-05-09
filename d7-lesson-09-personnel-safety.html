@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D7 L9: Personnel Safety &amp; Physical Security of People | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D7: Security Operations</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 9 Lessons</p>
+      <ul class="space-y-1">
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">06 Physical &amp; Environmental</a></li>
+        <li><a href="d7-lesson-07-malware.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">07 Malware &amp; Threats</a></li>
+        <li><a href="d7-lesson-08-patch-mgmt.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">08 Patch &amp; Vulnerability Mgmt</a></li>
+        <li><a href="d7-lesson-09-personnel-safety.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">09 Personnel Safety</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <a href="domain-7-security-operations.html" class="hover:text-orange-600">Domain 7</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 9: Personnel Safety</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 · Lesson 9 of 9</p>
+        <h1 class="text-2xl font-extrabold mb-1">Personnel Safety &amp; Physical Security of People</h1>
+        <p class="text-orange-200 font-medium">An toàn Nhân sự &amp; Bảo vệ Con người</p>
+      </div>
+
+      <!-- 1A: Travel Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1A. Travel Security</h2>
+
+        <h3 class="text-sm font-bold text-slate-700 mb-2">Pre-Travel Preparation</h3>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-blue-700 mb-1">Sanitized / Clean Device</p>
+            <p class="text-xs text-slate-600">Travel with a clean laptop containing only the tools and access needed for the trip — no corporate data stored locally. VPN-only access to corporate resources. If device is inspected or confiscated, no sensitive data is exposed.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-amber-700 mb-1">Customs Inspection Risk</p>
+            <p class="text-xs text-slate-600">Many countries — including the United States — can legally inspect and copy devices at the border without a warrant. Pre-travel: remove sensitive data, use full-disk encryption (FileVault / BitLocker), and brief IT security if traveling to high-risk countries.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-green-700 mb-1">Team Briefing</p>
+            <p class="text-xs text-slate-600">Before departure: establish emergency contacts, set a check-in schedule (daily contact with a designated person), research country-specific risks, and confirm travel insurance and emergency extraction procedures for high-risk locations.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-slate-700 mb-1">Full-Disk Encryption</p>
+            <p class="text-xs text-slate-600">Mandatory on all travel devices. FileVault (macOS), BitLocker (Windows). If a device is stolen or inspected at a border, encryption ensures no data is accessible without the passphrase. Encryption is the last line of defense for device loss.</p>
+          </div>
+        </div>
+
+        <h3 class="text-sm font-bold text-slate-700 mb-2">During Travel</h3>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-red-700 mb-1">Juice Jacking Risk</p>
+            <p class="text-xs text-slate-600">Public USB charging ports (airports, hotels, conferences) can be modified to deliver malware or exfiltrate data while appearing to charge your device. Always use AC power adapters plugged into standard power outlets, or a personal power bank. Never plug into unknown USB ports.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-amber-700 mb-1">VPN Mandatory</p>
+            <p class="text-xs text-slate-600">All corporate resource access through VPN, mandatory for all network connections (hotel WiFi, conference networks, airport). Hotel networks and public WiFi should be treated as hostile — assume traffic may be monitored or intercepted.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-blue-700 mb-1">Physical Device Security</p>
+            <p class="text-xs text-slate-600">Screen privacy filters prevent shoulder surfing in public. Device must never be left unattended in hotel rooms — use hotel safe or keep device with you. No sensitive calls in elevators, restaurants, lobbies, or any shared space.</p>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-3">
+            <p class="text-xs font-bold text-purple-700 mb-1">High-Risk / Burner Devices</p>
+            <p class="text-xs text-slate-600">For travel to countries with known government surveillance of business travelers: use a "burner" device — cheap phone/laptop provisioned for the trip, wiped on return. Local SIM cards may be monitored; use encrypted messaging apps (Signal) for sensitive communications.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Duress Systems -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1B. Duress Systems</h2>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+          <p class="text-sm font-bold text-red-700">Core Principle: Signal Threat Without Alerting the Attacker</p>
+          <p class="text-xs text-red-700 mt-1">All duress mechanisms share the same design goal: allow a person under coercion to signal that they are being threatened while appearing to cooperate normally. The attacker must not be able to detect that an alert has been sent.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Mechanism</th>
+                <th>How It Works</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Duress Code (Word)</strong></td>
+                <td>A pre-agreed code word or phrase that, when used, signals "I am under threat" while appearing to cooperate normally. Triggers silent alert to security team.</td>
+                <td>"The package is ready" = I am being held at gunpoint. Said on a monitored phone line to trigger a silent response.</td>
+              </tr>
+              <tr>
+                <td><strong>Duress PIN</strong></td>
+                <td>A secondary PIN/code that opens a lock or device normally while simultaneously sending a silent alert to security. The lock opens — the attacker sees compliance — but security is notified.</td>
+                <td>Vault PIN: normal code is 1234, duress code is 5678. Both open the vault, but 5678 silently calls police.</td>
+              </tr>
+              <tr>
+                <td><strong>Panic Button</strong></td>
+                <td>Physical button (under desk, on key fob, on phone) that immediately alerts security and triggers response. May be obvious or concealed.</td>
+                <td>Under-desk button at bank teller counter. Key fob panic button for executives. Dedicated app button on smartphone.</td>
+              </tr>
+              <tr>
+                <td><strong>Safe Word</strong></td>
+                <td>A word the employee says when voluntarily leaving a secure area. ABSENCE of the word signals possible duress. Security initiates a welfare check if the word is not spoken.</td>
+                <td>Employee normally says "All clear" when exiting. If they leave without saying it, security checks — they may be under duress.</td>
+              </tr>
+              <tr>
+                <td><strong>Duress Elevator Floor</strong></td>
+                <td>Pressing a specific floor combination in an elevator signals distress to security monitoring the building systems.</td>
+                <td>Pressing 3 then 7 in sequence signals "I am being coerced" to security control room.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1C: Workplace Violence Prevention -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1C. Workplace Violence Prevention</h2>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-slate-700 mb-1">Threat Assessment Team</p>
+            <p class="text-xs text-slate-600">Composed of HR + Security + Legal + Management. Evaluates reported threats, reviews behavioral patterns, determines intervention level, and coordinates protective actions. This is NOT just HR's job — security must be involved.</p>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-red-700 mb-1">Zero-Tolerance Policy</p>
+            <p class="text-xs text-slate-600">All threats — explicit ("I will hurt you") and implicit (intimidating behavior, stalking) — must be investigated and documented. No threat is "just venting." Documentation creates a record if escalation occurs.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-amber-700 mb-1">Access Revocation on Termination</p>
+            <p class="text-xs text-slate-600">Terminated employees' physical and logical access must be disabled IMMEDIATELY — before or simultaneous with the termination notification. Not after they collect belongings. Revenge access incidents typically occur within hours of termination.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-green-700 mb-1">Anonymous Reporting</p>
+            <p class="text-xs text-slate-600">Hotline or app for employees to report concerning behavior without fear of retaliation. Critical for surfacing early warning signs before incidents escalate. Many workplace violence incidents had observable warning signs that went unreported due to fear.</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-blue-700 mb-1">Employee Assistance Programs (EAP)</p>
+            <p class="text-xs text-slate-600">Mental health support, counseling, and crisis intervention. Address root causes of threatening behavior. EAP referrals can defuse situations before they escalate to violence. Free, confidential, and managed separately from HR records.</p>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-3">
+            <p class="text-sm font-bold text-purple-700 mb-1">Physical Security for Terminations</p>
+            <p class="text-xs text-slate-600">Separate entrance/exit for high-risk termination meetings. Security escort when applicable. Consider meeting room location (avoid areas with potential weapons). HR communicates behavioral risk to security within legal limits (need-to-know basis).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D: Emergency Response Procedures -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1D. Emergency Response Procedures</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fire</strong></td>
+                <td>Evacuation plan with defined assembly points; floor wardens take headcount; notify emergency services; do not re-enter until cleared by fire department.</td>
+              </tr>
+              <tr>
+                <td><strong>Medical Emergency</strong></td>
+                <td>Know AED location; ensure first-aid-trained staff are on each floor; call emergency services immediately; do not move injured person unless in immediate danger.</td>
+              </tr>
+              <tr>
+                <td><strong>Active Shooter</strong></td>
+                <td>Run-Hide-Fight protocol: Run (evacuate if safe path exists), Hide (barricade in place, silence phone), Fight (last resort). Lockdown procedures. Notify law enforcement immediately — do not delay to alert coworkers first.</td>
+              </tr>
+              <tr>
+                <td><strong>Natural Disaster</strong></td>
+                <td>Shelter-in-place vs. evacuation decision tree based on disaster type (earthquake = shelter, flood = evacuate). Pre-defined communication tree. Do not improvise.</td>
+              </tr>
+              <tr>
+                <td><strong>Bomb Threat</strong></td>
+                <td>Initiate evacuation procedure; do NOT have untrained staff search the premises — this puts employees at risk. Notify law enforcement immediately and let trained responders search.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-amber-700">Business Continuity During Emergencies</p>
+          <ul class="text-xs text-amber-700 mt-1 space-y-1">
+            <li><strong>Communication tree:</strong> Pre-defined who calls whom, in what order, and via what channel (SMS, app, phone). Tested annually.</li>
+            <li><strong>Remote work activation:</strong> If office is inaccessible, remote work policies activate immediately — VPN, collaboration tools, escalation procedures.</li>
+            <li><strong>Emergency contacts:</strong> All staff must have an emergency contact on file with HR. Checked during onboarding and updated annually.</li>
+            <li><strong>Crisis communications:</strong> Only designated spokespersons speak to media. Individual employees must not make public statements about the incident.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1E: Remote Worker Security -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">1E. Remote Worker Security</h2>
+        <div class="overflow-x-auto mb-4">
+          <table>
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VPN</strong></td>
+                <td>Mandatory for all access to corporate resources. No exceptions. Home and public WiFi are treated as untrusted networks.</td>
+              </tr>
+              <tr>
+                <td><strong>Device</strong></td>
+                <td>Corporate-managed device with EDR (CrowdStrike, SentinelOne), full-disk encryption, and MDM (Jamf, Intune). Personal devices prohibited for accessing sensitive systems.</td>
+              </tr>
+              <tr>
+                <td><strong>Home Network</strong></td>
+                <td>Separate IoT devices on a different VLAN from work devices. WPA3 for home WiFi. Router firmware kept up to date. Default router credentials changed.</td>
+              </tr>
+              <tr>
+                <td><strong>Physical (Home Office)</strong></td>
+                <td>Lock screen whenever leaving the workstation (even briefly). Private room for calls involving sensitive information. Family members and visitors must not be able to view the screen during confidential work.</td>
+              </tr>
+              <tr>
+                <td><strong>Psychological</strong></td>
+                <td>Work-from-home isolation risks: depression, reduced communication of security concerns, and reduced situational awareness. EAP support available. Regular manager check-ins. Mandatory virtual all-hands and team meetings.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Key Terms -->
+        <h3 class="text-sm font-bold text-slate-700 mt-2 mb-2">Key Terms</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Travel Security</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Sanitized Device</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Juice Jacking</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Duress Code</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Duress PIN</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Panic Button</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Workplace Violence</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Threat Assessment</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">EAP</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Emergency Response</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Remote Worker Security</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Communication Tree</span>
+        </div>
+      </div>
+
+      <!-- Exam Tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>Duress code: signals "I am under threat" while appearing to cooperate normally — designed so the attacker cannot detect the alert. Do NOT transmit danger openly or do anything that reveals you are sending an alert.</li>
+          <li>Travel: sanitized devices (no corporate data) + full-disk encryption + mandatory VPN — even "secure" hotel networks can be compromised. Many governments can legally inspect devices at borders without a warrant.</li>
+          <li>Terminated employee access: physical AND logical access must be disabled IMMEDIATELY — not after they collect their belongings, not after the meeting ends. Access revocation precedes or is simultaneous with termination notification.</li>
+          <li>Workplace violence: threat assessment team (HR + Security + Legal + Management) evaluates and responds to threats. Security must be notified of behavioral concerns, not just HR. This is a cross-functional responsibility.</li>
+          <li>Juice jacking: USB public charging ports can deliver malware or exfiltrate data — always use AC power adapters or a personal power bank. Never plug a work device into an unknown USB charging point.</li>
+        </ol>
+      </div>
+
+      <!-- Work Application -->
+      <div class="callout-action">
+        <span class="ct">Work Application — FinTech Company X Personnel Safety Program</span>
+        <div class="text-sm space-y-2">
+          <p><strong>(1) Travel policy for engineers:</strong> When traveling to Manila (Philippines) or other locations for partner meetings: (a) Use company laptop only — not personal device; (b) Full-disk encryption required (FileVault enabled and verified before departure); (c) VPN mandatory for all network access — hotel WiFi, venue WiFi, cellular hotspot; (d) Brief IT security before travel to any high-risk country; (e) Report any device inspection by customs to security team immediately on return. Do not assume the device is clean after a border inspection — submit for IT forensic review.</p>
+          <p><strong>(2) Termination procedure — Day 0 protocol:</strong> Termination decision triggers immediate access revocation BEFORE the conversation with the employee: disable GitHub access → revoke GCP IAM roles → revoke Vault secrets access → remove Kubernetes RBAC bindings → deactivate Slack → disable VPN certificates → deactivate physical badge. This sequence must complete before the employee is informed. Coordinate between HR, IT, and security operations.</p>
+          <p><strong>(3) Office security — Manila (Partner E operations site):</strong> All meeting rooms and sensitive work areas have access logs reviewed monthly. Security guard on duty during business hours. Visitor sign-in required with ID verification. Sensitive documents not left on desks — clear-desk policy enforced.</p>
+          <p><strong>(4) Remote worker policy:</strong> Mandatory VPN for all FinTech Company X engineers working remotely. Corporate MDM (Jamf) on all MacBook laptops — provides remote wipe capability if device is lost or stolen. Encrypted local storage required (FileVault). No sensitive calls on personal devices. Screen lock policy enforced via MDM (auto-lock after 5 minutes).</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. An employee at a high-security government contractor is being held at gunpoint by an intruder who demands they open the vault. The employee provides a door code, the vault opens, and security is instantly notified without alerting the attacker. What mechanism allowed this?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Duress PIN — a secondary PIN/code that opens the lock normally while simultaneously sending a silent alert to security. The attacker sees compliance (the vault opened) and does not realize law enforcement or security has been notified.</span>
+            <div class="quiz-rationale">Duress PINs are designed to appear identical to the normal access process. The attacker has no way to distinguish between the normal PIN and the duress PIN from the outcome (the door opens). The critical design principle is that the alert is invisible to the coercer. This is different from a panic button (which is often physically obvious if the attacker is watching) or a duress word (which requires a phone call to trigger). Duress PINs are used in high-security environments — vaults, server rooms, access-controlled buildings — precisely because they work under direct observation by an attacker.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. A security manager is preparing an employee for international travel to a country known for government surveillance of business travelers. What is the MOST important device security preparation?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Use a sanitized/clean device provisioned specifically for the trip — no corporate data stored locally, VPN-only access to systems. If the device is inspected, confiscated, or compromised at the border, no sensitive data is exposed.</span>
+            <div class="quiz-rationale">Full-disk encryption is also essential, but the primary protection is not having sensitive data on the device at all. Even strong encryption can potentially be bypassed given enough time and resources. A sanitized device means there is nothing to find even if the device is successfully accessed. For very high-risk destinations, a "burner" device (cheap phone/laptop provisioned fresh for the trip) is the gold standard — it is wiped or discarded on return. The employee should also be briefed that border inspection (including copying device contents) is legal in many countries without a warrant, including the United States under border search doctrine.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. A terminated employee who was escorted out of the building returns 2 hours later claiming they "forgot something." Their badge still works. What security control FAILED?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Badge access was not revoked at the time of termination. Physical access revocation must occur IMMEDIATELY — before or simultaneous with the termination notification — not after the employee leaves the building. Two hours is more than enough time for a disgruntled former employee to cause significant damage.</span>
+            <div class="quiz-rationale">The classic mistake: "we'll revoke access after they leave so it's less awkward." This is wrong — the window between termination notification and access revocation is the highest-risk period. A terminated employee with retained access can: delete data, steal intellectual property, introduce malware, or commit sabotage. The correct procedure: access revocation (badge, logical, VPN) is coordinated ahead of time and executes simultaneously with or before the termination meeting. In high-risk terminations (involuntary, performance-related), security should be briefed in advance and available. The principle applies to ALL access — not just badge, but also GitHub, cloud IAM, VPN, email, Slack, every system.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. Which group should be notified when an employee makes credible threats against colleagues?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">The threat assessment team: HR + Security + Legal + Management. Not just HR alone, not just the direct manager. This cross-functional team evaluates the severity, determines interventions, and coordinates protective actions. Security must be involved — this is not solely an HR matter.</span>
+            <div class="quiz-rationale">Workplace violence prevention requires a multi-disciplinary approach. HR handles employment law and EAP referrals. Security assesses physical threat level and may implement protective measures (increased patrols, access restrictions). Legal advises on liability and the boundaries of what can be shared. Management authorizes resources and decisions. Any single function acting alone misses critical perspectives. A common error is managers handling threats informally without involving security — by the time the threat escalates, there is no established response plan. The threat assessment team should be formed and trained BEFORE incidents occur, not assembled ad hoc during a crisis.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. An employee on a business trip uses the hotel's USB charging port for their company laptop. What is the security risk?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Juice jacking — a malicious USB charging port can deliver malware to the device or exfiltrate data while appearing to simply provide power. USB connections carry both power and data. Always use AC power adapters (wall outlet) or a personal power bank. Never use unknown USB charging ports.</span>
+            <div class="quiz-rationale">USB cables and ports are data connections as well as power connections. A compromised public USB charging station can act as a malicious HID (Human Interface Device), injecting keystrokes or commands, or can initiate data transfer while the device is "charging." This attack requires physical access to the charging port — hotels, airports, and conference centers are prime targets because business travelers routinely use these charging stations. The mitigation is simple: use the power brick (AC adapter) that came with your device, plugged into a standard power outlet. If that's not available, a personal power bank is safe. USB data-blocker adapters (which allow power but block data pins) are also an option. The key exam point: USB = data, not just power.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Domain 7 Completion Banner -->
+      <div class="bg-gradient-to-r from-orange-900 to-amber-700 rounded-2xl p-6 mt-8 text-white">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 Complete</p>
+        <h3 class="text-xl font-extrabold mb-2">You have finished Security Operations!</h3>
+        <p class="text-orange-100 text-sm mb-4">9 lessons covering incident response, digital forensics, monitoring, change management, BCP/DRP, physical security, malware threats, patch management, and personnel safety. Domain 7 is 13% of the CISSP exam — these operational controls are where theory meets real-world security practice.</p>
+        <a href="domain-8-software-development.html" class="inline-flex items-center gap-2 bg-white text-orange-900 font-bold px-5 py-2 rounded-lg text-sm hover:bg-orange-50 transition-colors">Continue to Domain 8: Software Development Security →</a>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-between items-center mt-6">
+        <a href="d7-lesson-08-patch-mgmt.html" class="nav-btn nav-prev">← Lesson 8: Patch Management</a>
+        <a href="domain-8-software-development.html" class="nav-btn nav-next">Domain 8: Software Development →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

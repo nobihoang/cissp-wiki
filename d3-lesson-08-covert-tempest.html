@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 L08: Covert Channels, TEMPEST &amp; Memory Protection | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}.nav-next{background:#7c3aed;color:white}
+    .term-badge{display:inline-block;background:#f3f0ff;color:#6d28d9;border-radius:.35rem;padding:.15rem .5rem;font-size:.75rem;font-weight:600;margin:.15rem}
+    .channel-card{border-radius:.6rem;padding:.9rem 1.1rem;margin-bottom:.5rem;border-left:4px solid}
+    .channel-storage{background:#eff6ff;border-color:#3b82f6}
+    .channel-timing{background:#fdf4ff;border-color:#a855f7}
+    .mem-row-alt{background:#f8fafc}
+    .badge-red{background:#fee2e2;color:#991b1b;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700}
+    .badge-green{background:#dcfce7;color:#166534;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700}
+    .badge-blue{background:#dbeafe;color:#1e40af;padding:.15rem .45rem;border-radius:.25rem;font-size:.72rem;font-weight:700}
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#0f172a] text-white flex flex-col overflow-y-auto z-10">
+    <div class="px-4 py-4 border-b border-slate-700">
+      <a href="index.html" class="text-slate-300 text-sm hover:text-white">← Master Index</a>
+      <a href="domain-3-security-architecture.html" class="block mt-2 font-bold text-violet-400 text-sm">D3: Architecture &amp; Eng</a>
+      <span class="text-slate-500 text-xs">8 Lessons · 13%</span>
+    </div>
+    <nav class="flex-1 px-3 py-3 space-y-1 text-sm">
+      <a href="d3-lesson-01-design-principles.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">01 Design Principles</a>
+      <a href="d3-lesson-02-security-models.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">02 Security Models</a>
+      <a href="d3-lesson-03-cryptography.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">03 Cryptography</a>
+      <a href="d3-lesson-04-pki-keymanagement.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">04 PKI &amp; Key Mgmt</a>
+      <a href="d3-lesson-05-virtualization-cloud.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">05 Virtualization &amp; Cloud</a>
+      <a href="d3-lesson-06-physical-security.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">06 Physical Security</a>
+      <a href="d3-lesson-07-ics-iot.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">07 ICS &amp; IoT Security</a>
+      <a href="d3-lesson-08-covert-tempest.html" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-700 text-white font-semibold">08 Covert Channels &amp; TEMPEST</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-[260px] min-h-screen">
+
+    <!-- VIOLET GRADIENT HEADER -->
+    <div class="bg-gradient-to-r from-violet-900 via-violet-700 to-violet-600 px-8 py-10 text-white">
+      <div class="text-violet-300 text-sm font-medium mb-1">Domain 3 · Lesson 8 of 8</div>
+      <h1 class="text-3xl font-extrabold mb-1">Covert Channels, TEMPEST &amp; Memory Protection</h1>
+      <p class="text-violet-200 text-sm">Kênh Bí mật, Bảo mật Bức xạ &amp; Bảo vệ Bộ nhớ</p>
+    </div>
+
+    <div class="px-8 py-8 max-w-5xl">
+
+      <!-- KEY TERMS -->
+      <div class="section-card">
+        <h2 class="text-base font-bold text-slate-700 mb-3">Key Terms</h2>
+        <div>
+          <span class="term-badge">Covert Channel</span>
+          <span class="term-badge">Storage Channel</span>
+          <span class="term-badge">Timing Channel</span>
+          <span class="term-badge">TEMPEST</span>
+          <span class="term-badge">Emanation Security</span>
+          <span class="term-badge">Faraday Cage</span>
+          <span class="term-badge">Van Eck Phreaking</span>
+          <span class="term-badge">Red/Black Separation</span>
+          <span class="term-badge">SCIF</span>
+          <span class="term-badge">ASLR</span>
+          <span class="term-badge">DEP</span>
+          <span class="term-badge">NX Bit</span>
+          <span class="term-badge">Stack Canary</span>
+          <span class="term-badge">Secure Boot</span>
+          <span class="term-badge">Measured Boot</span>
+          <span class="term-badge">TPM PCR</span>
+          <span class="term-badge">TEE (Trusted Execution Environment)</span>
+          <span class="term-badge">Intel SGX</span>
+        </div>
+      </div>
+
+      <!-- 1A: COVERT CHANNELS -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1A. Covert Channels</h2>
+        <p class="text-slate-600 text-sm mb-4"><strong>Definition:</strong> A communication path that uses system resources in <em>unintended ways</em> to bypass access controls and transfer information between processes or parties that should not be allowed to communicate.</p>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-3">Two Types — Critical Exam Distinction</h3>
+
+        <div class="channel-card channel-storage">
+          <div class="font-bold text-blue-900 text-sm mb-1">Storage Channel</div>
+          <div class="text-blue-800 text-sm mb-1">Uses a <strong>shared storage resource</strong> to communicate — one process writes, another reads.</div>
+          <div class="text-blue-700 text-xs"><strong>Examples:</strong> Writing/reading file existence; changing directory listings; varying file size; consuming disk space to encode information; modifying file attributes or timestamps. The channel is the existence/state of a storage object, not its contents.</div>
+        </div>
+
+        <div class="channel-card channel-timing">
+          <div class="font-bold text-purple-900 text-sm mb-1">Timing Channel</div>
+          <div class="text-purple-800 text-sm mb-1">Uses the <strong>timing of events</strong> to communicate — one process modulates timing, another observes it.</div>
+          <div class="text-purple-700 text-xs"><strong>Examples:</strong> Varying CPU utilization (high = 1, low = 0) to signal bits; modulating response time to encode data; packet inter-arrival timing patterns; cache access timing (Spectre/Meltdown exploit this). The channel is time itself, not data content.</div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mt-2 mb-4 text-sm text-slate-700">
+          <strong>Both types share these properties:</strong>
+          <ul class="list-disc list-inside mt-1 space-y-1 text-xs">
+            <li>Bypass formal security models (Bell-LaPadula, Biba) — they don't use labeled data transfers</li>
+            <li>Operate completely outside authorized communication channels</li>
+            <li>Used for data exfiltration in high-security (MLS) environments where direct channels are blocked</li>
+          </ul>
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-2">Covert Channel Analysis (TCSEC Requirement for High EAL Systems)</h3>
+        <ol class="list-decimal list-inside space-y-1 text-sm text-slate-700 mb-4">
+          <li>Identify all potential covert channels in the system</li>
+          <li>Measure bandwidth of each channel (bits per second)</li>
+          <li>Eliminate or reduce bandwidth to below an acceptable threshold</li>
+          <li>Document residual channels in system security documentation</li>
+        </ol>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-2">Countermeasures</h3>
+        <table>
+          <thead>
+            <tr><th>Countermeasure</th><th>How It Works</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Reduce shared resources</td>
+              <td>Less resource sharing = fewer potential channels. Process isolation, separate disk volumes per security domain.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold">Noise injection</td>
+              <td>Add randomness to timing/behavior so signal-to-noise ratio is too low to convey usable information.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Bandwidth limitation</td>
+              <td>Throttle the rate at which shared resources can change state — limits effective channel bandwidth to near zero.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold">Auditing</td>
+              <td>Log resource usage anomalies. Statistical analysis of usage patterns can reveal covert channel activity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1B: TEMPEST / EMANATION SECURITY -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1B. TEMPEST / Emanation Security</h2>
+        <p class="text-slate-600 text-sm mb-3"><strong>TEMPEST</strong> is a classified US government program studying electromagnetic emanations from electronic equipment. All electronic devices emit electromagnetic radiation during operation. This radiation can be captured remotely and decoded to reconstruct displayed or processed data — even without physical access to the device.</p>
+
+        <div class="bg-purple-50 border border-purple-200 rounded-lg p-3 mb-4 text-sm text-purple-900">
+          <strong>Van Eck Phreaking:</strong> The technique of capturing electromagnetic emanations from monitors (CRT or LCD) at distances of 30+ meters to reconstruct what is displayed on screen — without physical access and without any network connection. Named for Wim van Eck who demonstrated it in 1985. TEMPEST shielding directly counters this.
+        </div>
+
+        <h3 class="font-semibold text-slate-800 text-sm mb-2">Emanation Security Controls</h3>
+        <table>
+          <thead>
+            <tr><th>Control</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Faraday Cage</td>
+              <td>Metal enclosure (mesh or solid) that blocks all electromagnetic signals from entering or leaving the enclosed space. Named for Michael Faraday. Completely contains or excludes RF signals.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold">TEMPEST-Rated Equipment</td>
+              <td>Hardware certified by NSA/CSS to limit or shield its own electromagnetic emissions to levels too low to be practically intercepted and decoded at any useful distance.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">White Noise Generation</td>
+              <td>Broadcast broadband RF noise in the vicinity of sensitive equipment to mask legitimate emanations. An adversary's receiver picks up noise that overwhelms the signal.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold">Distance Controls</td>
+              <td>Minimum required distance between sensitive equipment and the facility perimeter. Emanation signal strength falls off with distance — the farther the adversary, the weaker the signal.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-red-700">Red / Black Separation</td>
+              <td><strong>Physical separation</strong> of classified (RED) and unclassified (BLACK) equipment, cables, and wiring. RED signals carry classified data; BLACK signals carry unclassified data. The two must NEVER mix, cross-couple, or share infrastructure. A critical NSA/DoD requirement.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold">Shielded Rooms / SCIFs</td>
+              <td>Purpose-built rooms constructed to block all electromagnetic leakage in and out. Used for SCIFs and top-secret processing. Includes RF shielding, soundproofing, and physical access controls meeting NSA/CSS standards.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-violet-50 border border-violet-200 rounded-lg p-3 mt-3 text-sm text-violet-900">
+          <strong>SCIF (Sensitive Compartmented Information Facility):</strong> A physically and electronically secure room or building meeting NSA/CSS standards for processing Sensitive Compartmented Information (SCI). Requirements include: TEMPEST shielding (electromagnetic), soundproofing (acoustic emanations), RF shielding, restricted physical access with two-person integrity rules, and strict construction inspection protocols.
+        </div>
+      </div>
+
+      <!-- 1C: MEMORY PROTECTION -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">1C. Memory Protection Mechanisms</h2>
+        <p class="text-slate-600 text-sm mb-4"><strong>Why needed:</strong> Attackers attempt to inject malicious code into memory and execute it, or to discover the location of existing code/data structures so they can hijack control flow. Memory protection mechanisms either randomize locations, prevent execution of injected code, or detect corruption before it can be exploited.</p>
+
+        <table>
+          <thead>
+            <tr><th>Mechanism</th><th>Purpose</th><th>How It Works</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-violet-700">ASLR<br/><span class="text-xs font-normal text-slate-500">Address Space Layout Randomization</span></td>
+              <td>Prevent exploitation of known memory addresses</td>
+              <td>Randomizes the base addresses of the stack, heap, and libraries on each program execution. Hardcoded addresses in exploit payloads become invalid — the attacker cannot reliably target the return address or code.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold text-violet-700">DEP / NX Bit<br/><span class="text-xs font-normal text-slate-500">Data Execution Prevention / No-Execute</span></td>
+              <td>Prevent code injection into data areas</td>
+              <td>Marks memory regions (stack, heap) as non-executable at the hardware level. Even if an attacker writes shellcode into the stack, the CPU refuses to execute data-marked memory — triggering a fault instead.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Stack Canaries</td>
+              <td>Detect stack buffer overflows before they can redirect execution</td>
+              <td>A random "canary" value is placed on the stack between local variables and the return address. Before the function returns, the runtime checks if the canary value is intact. If a buffer overflow overwrote it, the program detects this and terminates safely.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold">Heap Guards</td>
+              <td>Detect heap corruption from buffer overflows</td>
+              <td>Guard pages (unmapped memory pages) are placed around heap allocations. Any access to a guard page — caused by a buffer overflow running past an allocation — triggers an immediate fault, catching the overflow.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Safe Stack</td>
+              <td>Protect return addresses from stack corruption</td>
+              <td>Separates "safe" stack (return addresses, control-flow data) from "unsafe" stack (buffers, local variables attackers might overflow). Return addresses on the safe stack are never adjacent to attacker-writable memory.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold text-green-700">Secure Boot</td>
+              <td>Verify integrity of each boot component before it is allowed to execute</td>
+              <td>Each component (UEFI firmware → bootloader → OS kernel → drivers) has its cryptographic signature verified before being loaded. If any component's signature is invalid or absent, boot is halted. <span class="badge-green">PREVENTS</span> loading untrusted/malicious components.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-blue-700">Measured Boot</td>
+              <td>Record what was loaded during boot for later attestation</td>
+              <td>Each boot component is measured (hashed) and the hash is stored in TPM PCR (Platform Configuration Registers). The measurements can be remotely attested later — proving to a remote party exactly what was loaded. <span class="badge-blue">RECORDS</span> what ran — allows tamper detection without blocking boot.</td>
+            </tr>
+            <tr class="mem-row-alt">
+              <td class="font-semibold text-purple-700">TEE<br/><span class="text-xs font-normal text-slate-500">Trusted Execution Environment</span></td>
+              <td>Protect sensitive data "in use" even from a compromised OS</td>
+              <td>Hardware-isolated execution environment (Intel SGX enclaves, ARM TrustZone) that the OS and hypervisor cannot access. Code and data inside the TEE are encrypted in hardware. Protects cryptographic operations and sensitive processing even if the host OS is fully compromised.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4 text-sm text-blue-900">
+          <strong>Go Language Memory Safety (FinTech Company X relevance):</strong> Go is a memory-safe language — it performs bounds checking on array and slice accesses and uses garbage collection, which prevents the majority of classic buffer overflow vulnerabilities at the language level. However, Go's <code class="bg-blue-100 px-1 rounded font-mono text-xs">unsafe</code> package bypasses all safety guarantees and must never be used in security-sensitive production code (AES nonce generation, JWT signing, biometric processing).
+        </div>
+      </div>
+
+      <!-- EXAM TIPS -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips — Covert Channels, TEMPEST &amp; Memory Protection</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>Storage covert channel uses SHARED STORAGE</strong> (disk space, file existence, attributes, directory listings) — not a network connection and not timing.</li>
+          <li><strong>Timing covert channel uses TIMING of events</strong> (CPU usage levels, response times, packet inter-arrival) — no direct data transfer; only the timing carries the signal.</li>
+          <li><strong>TEMPEST = electromagnetic emanations</strong> from monitors/equipment can leak data to a remote listener — <strong>Faraday cage</strong> blocks all signals in or out. Van Eck phreaking exploits this.</li>
+          <li><strong>Red/Black separation</strong> = classified (RED) and unclassified (BLACK) signals must never mix, share cabling, or cross-couple. A fundamental NSA/DoD physical security rule.</li>
+          <li><strong>ASLR</strong> defeats hardcoded addresses in exploits; <strong>DEP/NX</strong> defeats code injection into data segments; <strong>stack canaries</strong> detect stack overflows before control flow is hijacked.</li>
+          <li><strong>DEP + ASLR together</strong> are far more effective than either alone — an attacker must bypass both. Return-Oriented Programming (ROP) can bypass DEP but ASLR makes finding ROP gadgets much harder.</li>
+          <li><strong>Secure Boot = integrity (PREVENTS)</strong> — blocks untrusted components from loading. <strong>Measured Boot = attestation (RECORDS)</strong> — logs what was loaded in TPM for later verification; it does not block anything.</li>
+        </ol>
+      </div>
+
+      <!-- WORK APPLICATION -->
+      <div class="callout-action">
+        <span class="ct">FinTech Company X Work Application — Platform C Memory &amp; Emanation Security</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li><strong>Go memory safety:</strong> Platform C is built in Go — the language itself prevents buffer overflows through bounds checking and garbage collection. However, <strong>never use Go's <code class="bg-green-100 px-1 rounded font-mono text-xs">unsafe</code> package</strong> in production security-sensitive code paths (AES nonce generation, JWT signing, biometric data handling). Add a linter rule to block <code class="bg-green-100 px-1 rounded font-mono text-xs">unsafe</code> imports in sensitive packages.</li>
+          <li><strong>Container attack surface:</strong> Kubernetes Pod Security Standards "Restricted" profile enforces seccomp profiles that limit available syscalls — equivalent to reducing the attack surface for memory-level attacks by blocking syscalls that could be used to manipulate memory mappings (e.g., <code class="bg-green-100 px-1 rounded font-mono text-xs">ptrace</code>, <code class="bg-green-100 px-1 rounded font-mono text-xs">mmap</code> with executable+writable flags).</li>
+          <li><strong>Secure Boot / Measured Boot:</strong> GCP GKE Shielded VMs enable Secure Boot + vTPM + Integrity Monitoring by default. Verify this is enabled for all Platform C node pools: <code class="bg-green-100 px-1 rounded font-mono text-xs">gcloud container node-pools describe</code> should show <code class="bg-green-100 px-1 rounded font-mono text-xs">shieldedInstanceConfig.enableSecureBoot: true</code>.</li>
+          <li><strong>TEE for biometrics:</strong> For Platform C's biometric face matching (Partner E), evaluate <strong>Intel SGX enclaves or AWS Nitro Enclaves</strong> to process biometric feature vectors in a hardware-isolated TEE — ensuring biometric data is protected "in use" in memory, even from a compromised OS or hypervisor. This is the strongest available protection for the most sensitive user data.</li>
+          <li><strong>Covert channels in multi-tenant:</strong> If Platform C ever moves to multi-tenant ML model serving (e.g., shared GPU inference), audit for timing covert channels — response time variation could leak information about co-tenant data via cache timing. Enforce per-tenant rate limiting and response time normalization.</li>
+        </ol>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Practice Questions</h2>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q1. A malicious insider at a high-security facility transmits secret information by varying the CPU utilization of a shared server — high CPU usage = bit 1, low CPU usage = bit 0. What type of covert channel is this?</p>
+          <span class="quiz-correct">A. Timing channel — uses the timing and rate of events (CPU utilization levels) to signal information, not a storage resource or direct data transfer.</span>
+          <div class="quiz-rationale">A timing channel exploits the <em>timing</em> of observable system behavior to encode and transmit information. In this case, the "signal" is carried by CPU utilization levels — an observable system metric — not by writing or reading any shared file or storage object. The receiver measures CPU usage over time and decodes the bit stream. This is distinct from a storage channel, where information is encoded in the state of a shared storage object (file size, existence, disk space). Both bypass formal access control models because neither uses an authorized data path.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q2. A government contractor needs to process classified information on a laptop in a hotel room. To prevent electromagnetic emanation attacks (van Eck phreaking), what physical control is most appropriate?</p>
+          <span class="quiz-correct">A. Faraday cage / TEMPEST-shielded enclosure — physically blocks all electromagnetic signals from leaving the workspace, preventing remote interception of monitor emanations.</span>
+          <div class="quiz-rationale">Van Eck phreaking exploits electromagnetic emanations from display equipment to reconstruct what is shown on screen at distances of 30+ meters. A Faraday cage (conductive mesh or solid metal enclosure) blocks all electromagnetic signals from entering or leaving the enclosed space — an adversary outside the cage cannot pick up any emanations from the laptop or monitor inside. For field use, TEMPEST-certified portable shielded enclosures are available. Other controls (white noise generators, TEMPEST-rated equipment) also help but a Faraday cage provides the most complete protection. Encryption does not help here — it is the electromagnetic emanation of the display hardware being captured, not the data in transit.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q3. An exploit successfully locates and overwrites the return address on the stack to redirect code execution to a chosen address. Which memory protection mechanism would have made this exploit FAIL by making the memory address unpredictable?</p>
+          <span class="quiz-correct">A. ASLR (Address Space Layout Randomization) — randomizes memory addresses each execution, so the hardcoded address in the exploit points to the wrong location and the redirect fails.</span>
+          <div class="quiz-rationale">ASLR randomizes the base addresses of the stack, heap, libraries, and executable segments on each program load. An exploit that depends on knowing a fixed, predictable address (e.g., the address of a ROP gadget, a system call, or a specific library function) will fail because those addresses change each run. Without ASLR, addresses are deterministic and can be discovered through static analysis of the binary. With ASLR and a 64-bit address space, guessing the correct address requires defeating ~47 bits of entropy — practically impossible without an information-disclosure vulnerability. Note: ASLR does NOT prevent the overflow from happening — it prevents the redirect from succeeding because the target address is unknown.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q4. An attacker injects shellcode into the stack buffer and attempts to execute it by redirecting control flow to the shellcode's address. Which single mechanism would prevent the injected shellcode from executing?</p>
+          <span class="quiz-correct">A. DEP / NX bit (Data Execution Prevention) — marks the stack as non-executable at the hardware level; CPU refuses to execute instructions in memory regions flagged as data-only.</span>
+          <div class="quiz-rationale">DEP (also called NX — No Execute — on x86 hardware) marks memory pages with an execute permission bit. Stack and heap pages are marked non-executable. When the CPU attempts to fetch and decode an instruction from a non-executable page, it generates an access violation (fault) instead of executing the code. This completely blocks the classic "inject shellcode into a buffer and jump to it" attack, even if ASLR is absent and the attacker knows the exact address. However, DEP does not stop Return-Oriented Programming (ROP) attacks, which reuse existing executable code — this is why DEP and ASLR are most effective when deployed together.</div>
+        </div>
+
+        <div class="quiz-box">
+          <p class="font-semibold text-slate-800 text-sm mb-2">Q5. A security architect is designing a boot integrity solution. What is the key difference between Secure Boot and Measured Boot?</p>
+          <span class="quiz-correct">A. Secure Boot PREVENTS loading untrusted components (halts boot if signature invalid); Measured Boot RECORDS what was loaded in TPM PCR registers (allows boot to proceed but creates a tamper-evident log for later attestation).</span>
+          <div class="quiz-rationale">Secure Boot is an enforcement mechanism — it verifies the cryptographic signature of each boot component (UEFI firmware, bootloader, OS kernel) before allowing it to execute. If any component's signature is invalid, Secure Boot halts the boot process entirely. This <em>prevents</em> malicious or modified components from loading. Measured Boot is an attestation mechanism — it computes a cryptographic hash of each boot component and stores these measurements in TPM Platform Configuration Registers (PCRs). It does <em>not</em> block boot based on these measurements; it simply records them. A remote attestation server can later query the TPM, retrieve the PCR values, and verify that exactly the expected components were loaded — detecting tampering after the fact. For maximum assurance, deploy both: Secure Boot prevents malicious components from loading, and Measured Boot provides an auditable record that the correct components were indeed loaded.</div>
+        </div>
+
+      </div>
+
+      <!-- DOMAIN COMPLETION -->
+      <div class="bg-violet-50 border border-violet-200 rounded-xl p-5 mb-6">
+        <div class="font-bold text-violet-900 text-base mb-2">Domain 3 Complete!</div>
+        <p class="text-violet-800 text-sm mb-3">You've completed all 8 lessons of Domain 3: Security Architecture &amp; Engineering — covering secure design principles, security models, cryptography, PKI, cloud/container security, physical security, ICS/IoT, and now covert channels, TEMPEST, and memory protection.</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+          <a href="d3-lesson-01-design-principles.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">01 Design Principles</a>
+          <a href="d3-lesson-02-security-models.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">02 Security Models</a>
+          <a href="d3-lesson-03-cryptography.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">03 Cryptography</a>
+          <a href="d3-lesson-04-pki-keymanagement.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">04 PKI &amp; Key Mgmt</a>
+          <a href="d3-lesson-05-virtualization-cloud.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">05 Virtualization</a>
+          <a href="d3-lesson-06-physical-security.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">06 Physical Security</a>
+          <a href="d3-lesson-07-ics-iot.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center">07 ICS &amp; IoT</a>
+          <a href="d3-lesson-08-covert-tempest.html" class="bg-white border border-violet-200 rounded-lg p-2 text-violet-800 hover:bg-violet-100 text-center font-bold">08 Covert &amp; TEMPEST</a>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <div class="flex justify-between mt-6">
+        <a href="d3-lesson-07-ics-iot.html" class="nav-btn nav-prev">← Lesson 07: ICS &amp; IoT Security</a>
+        <a href="domain-4-network-security.html" class="nav-btn nav-next">Domain 4: Network Security →</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

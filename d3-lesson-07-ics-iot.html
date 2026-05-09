@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D3 Lesson 7: ICS/SCADA & IoT — CISSP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1e293b;display:flex;min-height:100vh}
+.sidebar{width:260px;min-width:260px;background:#0f172a;color:#cbd5e1;padding:1.25rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.sidebar h2{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#64748b;padding:.5rem 1.25rem;margin-bottom:.25rem}
+.sidebar a{display:block;padding:.45rem 1.25rem;font-size:.82rem;color:#94a3b8;text-decoration:none;border-left:3px solid transparent;transition:all .15s}
+.sidebar a:hover{color:#e2e8f0;background:#1e293b}
+.sidebar a.active{background:#7c3aed;color:white;border-left-color:#a78bfa;font-weight:600}
+.sidebar .section-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#475569;padding:.6rem 1.25rem .2rem;margin-top:.5rem}
+.main{flex:1;padding:2rem;max-width:960px}
+.header{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:white;border-radius:1rem;padding:2rem;margin-bottom:1.5rem}
+.header .lesson-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#ddd6fe;margin-bottom:.5rem}
+.header h1{font-size:1.75rem;font-weight:700;margin-bottom:.4rem;line-height:1.2}
+.header .vn{font-size:1rem;color:#c4b5fd;font-style:italic;margin-bottom:1rem}
+.nav-bar{display:flex;gap:.75rem;flex-wrap:wrap}
+.nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+.nav-prev{background:#f1f5f9;color:#475569}
+.nav-next{background:#7c3aed;color:white}
+.callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+.callout-exam .ct::before{content:"⚡ "}
+.callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+.callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+.callout-action .ct::before{content:"🚀 "}
+.quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+.quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+.quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.section-card h2{font-size:1.1rem;font-weight:700;color:#1e293b;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid #7c3aed}
+.section-card h3{font-size:.95rem;font-weight:700;color:#4c1d95;margin:1rem 0 .5rem}
+.section-card p{font-size:.9rem;line-height:1.65;color:#334155;margin-bottom:.6rem}
+.section-card ul{padding-left:1.25rem;font-size:.9rem;color:#334155;line-height:1.7}
+.section-card ul li{margin-bottom:.25rem}
+.section-card strong{color:#1e293b}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:9999px;margin-left:.4rem;vertical-align:middle}
+.badge-ot{background:#7c3aed;color:white}
+.badge-it{background:#3b82f6;color:white}
+.badge-danger{background:#ef4444;color:white}
+.level-row-0{background:#fef2f2}
+.level-row-1{background:#fff7ed}
+.level-row-2{background:#fefce8}
+.level-row-3{background:#f0fdf4}
+.level-row-4{background:#eff6ff}
+.level-row-5{background:#f5f3ff}
+.keyword-grid{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.kw{background:#ede9fe;color:#5b21b6;font-size:.75rem;font-weight:600;padding:.2rem .6rem;border-radius:9999px}
+.quiz-q{font-weight:600;color:#1e293b;margin-bottom:.6rem;font-size:.9rem}
+.quiz-options{font-size:.875rem;color:#475569;margin-bottom:.4rem}
+.stuxnet-path{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.5rem 0;font-size:.82rem}
+.stuxnet-step{background:#7c3aed;color:white;padding:.25rem .65rem;border-radius:.375rem;font-weight:600}
+.stuxnet-arrow{color:#7c3aed;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div style="padding:.5rem 1.25rem 1rem;border-bottom:1px solid #1e293b;margin-bottom:.75rem">
+    <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-bottom:.25rem">CISSP Study</div>
+    <div style="font-size:.9rem;font-weight:700;color:#e2e8f0">Domain 3</div>
+  </div>
+  <a href="index.html">🏠 Master Index</a>
+  <a href="domain-3-security-architecture.html">D3: Architecture Overview</a>
+  <div class="section-label">Lessons</div>
+  <a href="d3-lesson-01.html">01 Security Models</a>
+  <a href="d3-lesson-02.html">02 Cryptography Basics</a>
+  <a href="d3-lesson-03.html">03 PKI & Key Management</a>
+  <a href="d3-lesson-04.html">04 Network Security</a>
+  <a href="d3-lesson-05.html">05 Secure Design Principles</a>
+  <a href="d3-lesson-06-physical-security.html">06 Physical Security</a>
+  <a href="d3-lesson-07-ics-iot.html" class="active">07 ICS/SCADA &amp; IoT</a>
+  <a href="d3-lesson-08-covert-tempest.html">08 Covert Channels &amp; TEMPEST</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="lesson-label">Domain 3 · Lesson 7 of 8</div>
+    <h1>ICS/SCADA/OT Security &amp; IoT/Embedded Systems</h1>
+    <div class="vn">Bảo mật Hệ thống Điều khiển Công nghiệp &amp; IoT</div>
+    <div class="nav-bar">
+      <a href="d3-lesson-06-physical-security.html" class="nav-btn nav-prev">← Prev: Physical Security</a>
+      <a href="d3-lesson-08-covert-tempest.html" class="nav-btn nav-next">Next: Covert Channels &amp; TEMPEST →</a>
+    </div>
+  </div>
+
+  <!-- 1A. ICS/SCADA FUNDAMENTALS -->
+  <div class="section-card">
+    <h2>1A. ICS/SCADA/OT Fundamentals</h2>
+    <p>Industrial Control Systems underpin critical infrastructure — power grids, water treatment, manufacturing, oil pipelines. Understanding their components is a core CISSP exam topic.</p>
+    <table>
+      <tr><th>Term</th><th>Full Name</th><th>Description</th></tr>
+      <tr><td><strong>ICS</strong></td><td>Industrial Control Systems</td><td>Computer-based systems controlling physical industrial processes</td></tr>
+      <tr><td><strong>SCADA</strong></td><td>Supervisory Control and Data Acquisition</td><td>Remote monitoring and control of geographically dispersed industrial processes</td></tr>
+      <tr><td><strong>DCS</strong></td><td>Distributed Control Systems</td><td>Local, plant-level control of industrial processes (e.g., oil refinery)</td></tr>
+      <tr><td><strong>PLC</strong></td><td>Programmable Logic Controller</td><td>Ruggedized hardware device controlling specific machinery (e.g., centrifuge speed, valve timing)</td></tr>
+      <tr><td><strong>RTU</strong></td><td>Remote Terminal Unit</td><td>Field device that interfaces physical sensors to SCADA systems over long distances</td></tr>
+      <tr><td><strong>HMI</strong></td><td>Human-Machine Interface</td><td>Operator console/dashboard for interacting with SCADA/DCS</td></tr>
+      <tr><td><strong>OT</strong></td><td>Operational Technology</td><td>Hardware + software that monitors and controls physical devices and processes</td></tr>
+    </table>
+
+    <h3>OT vs IT Security Priorities</h3>
+    <p>The CIA Triad is prioritised <strong>differently</strong> in OT vs IT environments — a critical CISSP exam concept:</p>
+    <table>
+      <tr><th>CIA Property</th><th>IT Priority <span class="badge badge-it">IT</span></th><th>OT Priority <span class="badge badge-ot">OT</span></th><th>Reason</th></tr>
+      <tr><td><strong>Confidentiality</strong></td><td>HIGH</td><td>LOW</td><td>OT operational data is rarely secret; safety matters more</td></tr>
+      <tr><td><strong>Integrity</strong></td><td>HIGH</td><td>HIGH</td><td>Data corruption causes wrong commands to physical devices</td></tr>
+      <tr><td><strong style="color:#ef4444">Availability</strong></td><td>Medium</td><td><strong style="color:#ef4444">CRITICAL</strong></td><td>Downtime = physical danger — explosions, chemical spills, power outages</td></tr>
+    </table>
+    <div class="callout-exam">
+      <span class="ct">CISSP Exam Key</span>
+      In OT/ICS environments, <strong>Availability &gt; Confidentiality</strong> — the opposite of traditional IT. If a SCADA question asks about priority, always think: "Can downtime cause physical harm?" If yes, Availability is #1.
+    </div>
+  </div>
+
+  <!-- 1B. PURDUE MODEL -->
+  <div class="section-card">
+    <h2>1B. Purdue Reference Model (IEC 62443)</h2>
+    <p>The Purdue Model defines a hierarchical architecture for ICS/OT networks, separating operational levels to enforce security boundaries.</p>
+    <table>
+      <tr><th>Level</th><th>Name</th><th>Components</th><th>Internet Access?</th></tr>
+      <tr class="level-row-0"><td><strong>Level 0</strong></td><td>Physical Process</td><td>Valves, pumps, motors, actuators — the physical world</td><td style="color:#ef4444;font-weight:700">NEVER</td></tr>
+      <tr class="level-row-1"><td><strong>Level 1</strong></td><td>Field Devices</td><td>Sensors, PLCs, RTUs — reading and controlling Level 0</td><td style="color:#ef4444;font-weight:700">NEVER</td></tr>
+      <tr class="level-row-2"><td><strong>Level 2</strong></td><td>Supervisory Systems</td><td>SCADA servers, HMI, DCS — operator control interfaces</td><td style="color:#ef4444;font-weight:700">NEVER</td></tr>
+      <tr class="level-row-3"><td><strong>Level 3</strong></td><td>Operations</td><td>Manufacturing operations, data historian, batch management</td><td style="color:#f59e0b;font-weight:700">Via DMZ only</td></tr>
+      <tr class="level-row-4"><td><strong>Level 4</strong></td><td>Business Logistics</td><td>ERP systems, enterprise scheduling, supply chain — corporate IT</td><td style="color:#10b981;font-weight:700">Managed</td></tr>
+      <tr class="level-row-5"><td><strong>Level 5</strong></td><td>Internet/Enterprise</td><td>Corporate network, DMZ, internet-facing services</td><td style="color:#10b981;font-weight:700">Yes</td></tr>
+    </table>
+    <h3>Security Principles of the Purdue Model</h3>
+    <ul>
+      <li><strong>Each level is isolated</strong> — firewalls and DMZs between levels</li>
+      <li><strong>Data flows UP</strong> (sensor readings travel from Level 0 → 3 for reporting)</li>
+      <li><strong>Commands flow DOWN</strong> (operator commands travel from Level 3 → 0)</li>
+      <li><strong>No direct internet access</strong> to Levels 0–2 — ever</li>
+      <li><strong>DMZ placement:</strong> between Level 3 (Operations) and Level 4 (Business) — the IT/OT boundary</li>
+    </ul>
+  </div>
+
+  <!-- 1C. OT SECURITY CHALLENGES -->
+  <div class="section-card">
+    <h2>1C. OT Security Challenges</h2>
+    <ul>
+      <li><strong>Legacy systems:</strong> Many PLCs run Windows XP or older OS — long past end-of-life and unpatched</li>
+      <li><strong>No patch cycles:</strong> Applying patches requires process shutdown → industrial operation impact → patching is rare or never done</li>
+      <li><strong>Long lifecycle:</strong> OT systems run 10–30 years; security was not a design consideration when built</li>
+      <li><strong>Physical safety:</strong> A security breach can cause physical harm — explosions, chemical spills, power grid failure, water contamination</li>
+      <li><strong>Air gap:</strong> Physical or logical separation from internet — historically the primary OT protection mechanism</li>
+      <li><strong>IT/OT convergence:</strong> Modern pressure to connect OT systems to IT networks for monitoring/analytics destroys traditional air gaps</li>
+      <li><strong>Proprietary protocols:</strong> OT uses protocols like Modbus, DNP3, Profibus — not designed with security in mind, no built-in authentication</li>
+    </ul>
+    <h3>The Air Gap Myth</h3>
+    <p><strong>Air gap</strong> = physical or logical separation of OT network from any external network, including the internet. Was the primary OT protection for decades.</p>
+    <p>Reality: <span class="badge badge-danger">BROKEN</span> Stuxnet (2010) proved that removable media (USB drives) can bridge an air gap. Modern OT is also increasingly connected via IT/OT convergence for business analytics.</p>
+  </div>
+
+  <!-- 1D. STUXNET -->
+  <div class="section-card">
+    <h2>1D. Stuxnet — The Landmark OT Attack (High-Frequency Exam Topic)</h2>
+    <p><strong>Year:</strong> 2010 &nbsp;|&nbsp; <strong>Target:</strong> Iranian Natanz nuclear enrichment facility &nbsp;|&nbsp; <strong>Attribution:</strong> Nation-state (USA/Israel, widely believed)</p>
+    <h3>Attack Path</h3>
+    <div class="stuxnet-path">
+      <span class="stuxnet-step">USB Drive</span>
+      <span class="stuxnet-arrow">→</span>
+      <span class="stuxnet-step">Infected Windows PC</span>
+      <span class="stuxnet-arrow">→</span>
+      <span class="stuxnet-step">Siemens SCADA Software</span>
+      <span class="stuxnet-arrow">→</span>
+      <span class="stuxnet-step">PLC Firmware Modified</span>
+      <span class="stuxnet-arrow">→</span>
+      <span class="stuxnet-step">Centrifuge Speed Altered</span>
+      <span class="stuxnet-arrow">→</span>
+      <span class="stuxnet-step">Physical Destruction</span>
+    </div>
+    <h3>Key Lessons for CISSP</h3>
+    <ul>
+      <li><strong>Air gap ≠ security:</strong> USB drives carried by personnel bridged the air gap</li>
+      <li><strong>PLC firmware integrity matters:</strong> Malware modified firmware without operators noticing — the HMI showed normal readings while physical damage occurred</li>
+      <li><strong>Supply chain exploitation:</strong> Siemens software was targeted; vendor software can be a vector</li>
+      <li><strong>Nation-state capability:</strong> Required deep knowledge of Siemens S7 PLCs and uranium enrichment centrifuges — extraordinarily sophisticated</li>
+      <li><strong>Physical impact:</strong> ~1,000 centrifuges were physically destroyed by malware — first known case of cyberattack causing physical infrastructure destruction</li>
+    </ul>
+    <div class="callout-exam">
+      <span class="ct">Exam Alert — Stuxnet Facts to Know</span>
+      Nation-state origin · USB delivery · crossed air gap · targeted Siemens PLCs · modified centrifuge speed · caused physical destruction · demonstrated that OT is a legitimate cyberattack target
+    </div>
+  </div>
+
+  <!-- 1E. IOT -->
+  <div class="section-card">
+    <h2>1E. IoT and Embedded Systems Security</h2>
+    <p>Internet of Things (IoT) devices — from smart cameras to industrial sensors — present unique security challenges due to resource and design constraints.</p>
+    <h3>IoT Security Challenges</h3>
+    <table>
+      <tr><th>Challenge</th><th>Detail</th></tr>
+      <tr><td><strong>Resource constraints</strong></td><td>Limited CPU, RAM, and power budget — cannot run traditional AV or endpoint security agents</td></tr>
+      <tr><td><strong>No patch mechanism</strong></td><td>Many devices never receive firmware updates; manufacturer support ends quickly</td></tr>
+      <tr><td><strong>Default credentials</strong></td><td>Factory default usernames/passwords ("admin/admin", "admin/password") left unchanged</td></tr>
+      <tr><td><strong>Physical access</strong></td><td>Devices deployed in public or semi-accessible locations — physical tampering risk</td></tr>
+      <tr><td><strong>Long lifecycle</strong></td><td>IoT devices used 10+ years without security refresh, accumulating unpatched vulnerabilities</td></tr>
+      <tr><td><strong>Heterogeneous ecosystem</strong></td><td>Thousands of vendors with no uniform security baseline or certification requirement</td></tr>
+      <tr><td><strong>No encryption</strong></td><td>Many older IoT devices transmit data in plaintext; protocols like MQTT often lack TLS by default</td></tr>
+    </table>
+
+    <h3>Notable IoT Attack Cases</h3>
+    <ul>
+      <li><strong>Mirai Botnet (2016):</strong> Infected 600,000+ IoT devices (IP cameras, home routers) using default credentials → launched massive DDoS attack against Dyn DNS → took Twitter, Netflix, Reddit offline for hours</li>
+      <li><strong>Target breach (2013):</strong> Attackers entered Target's corporate network via credentials stolen from an HVAC vendor's IoT management system → 40 million credit card records stolen</li>
+    </ul>
+
+    <h3>IoT Security Controls</h3>
+    <ul>
+      <li><strong>Network segmentation:</strong> Place IoT devices on isolated VLAN — no direct access to corporate/production network</li>
+      <li><strong>Default credential change:</strong> Mandatory on first deployment — Day 0 task before going live</li>
+      <li><strong>Firmware signing:</strong> Cryptographically verify firmware integrity before installation to prevent tampered updates</li>
+      <li><strong>Disable unnecessary features/ports:</strong> Turn off unused services, close unused network ports, disable Telnet/UPnP</li>
+      <li><strong>Anomaly monitoring:</strong> Detect abnormal IoT traffic patterns (unexpected outbound connections, bandwidth spikes)</li>
+      <li><strong>Encryption:</strong> TLS for IoT where compute permits; <strong>DTLS</strong> (Datagram TLS) for constrained/UDP-based devices</li>
+      <li><strong>CMDB tracking:</strong> Document all IoT devices with firmware versions, last update date, and responsible owner</li>
+    </ul>
+
+    <h3>Key Terms</h3>
+    <div class="keyword-grid">
+      <span class="kw">ICS</span><span class="kw">SCADA</span><span class="kw">DCS</span><span class="kw">PLC</span><span class="kw">RTU</span>
+      <span class="kw">OT (Operational Technology)</span><span class="kw">Purdue Model</span><span class="kw">IEC 62443</span>
+      <span class="kw">Air Gap</span><span class="kw">Stuxnet</span><span class="kw">IoT</span><span class="kw">Embedded System</span>
+      <span class="kw">Firmware</span><span class="kw">DTLS</span><span class="kw">Mirai Botnet</span><span class="kw">Default Credentials</span>
+      <span class="kw">IT/OT Convergence</span><span class="kw">Modbus</span><span class="kw">DNP3</span><span class="kw">HMI</span>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="callout-exam">
+    <span class="ct">CISSP Exam Tips — ICS/SCADA &amp; IoT</span>
+    <ol style="padding-left:1.25rem;line-height:1.9;font-size:.9rem">
+      <li><strong>OT priority order: Availability FIRST</strong> — downtime = physical danger. This is the opposite of traditional IT. Any question about OT/ICS + CIA Triad, pick Availability.</li>
+      <li><strong>Stuxnet: nation-state, USB delivery, crossed air gap, targeted PLCs</strong> — know this case study cold. Expect at least one scenario question based on it.</li>
+      <li><strong>Air gap is NOT foolproof:</strong> Removable media (USB drives) can bridge an air gap. Never assume air gap = complete security.</li>
+      <li><strong>IoT default credentials: biggest IoT failure</strong> — Mirai botnet exploited default credentials on 600K+ devices. Changing defaults is the #1 IoT control.</li>
+      <li><strong>Purdue Model: DMZ between Level 3 and Level 4</strong> — direct internet access to Level 0/1/2 (PLCs, sensors) is catastrophic. The IT/OT boundary must have a DMZ.</li>
+    </ol>
+  </div>
+
+  <!-- WORK APPLICATION -->
+  <div class="callout-action">
+    <span class="ct">Work Application — FinTech Company X / Partner E / Platform C Context</span>
+    <p style="margin-bottom:.6rem">While FinTech Company X doesn't operate OT systems, Partner E's card processing terminals (POS devices) and Platform C's biometric capture devices (eKYC Vendor cameras, NFC readers) are IoT-adjacent and require the same discipline:</p>
+    <ol style="padding-left:1.25rem;line-height:1.9;font-size:.9rem">
+      <li><strong>Network segmentation:</strong> All biometric capture devices on a separate VLAN from Platform C backend — no direct internet access from device layer</li>
+      <li><strong>Firmware update process:</strong> Verify eKYC Vendor cameras have an auto-update mechanism or documented manual update process with version tracking</li>
+      <li><strong>Office IoT hygiene:</strong> CCTV cameras, printers, smart TVs → IoT VLAN, isolated from corporate laptop network — apply the same Purdue-style boundary thinking</li>
+      <li><strong>Default credential sweep:</strong> Before deploying any IoT device (camera, NFC reader, POS terminal), change all default usernames and passwords as a mandatory Day 0 task</li>
+      <li><strong>IoT CMDB:</strong> Document all IoT devices with make/model, firmware version, last update date, network location, and responsible team — enables vulnerability response when CVEs are published</li>
+    </ol>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card">
+    <h2>Practice Quiz — 5 Questions</h2>
+
+    <div class="quiz-box">
+      <div class="quiz-q">Q1. In an OT/SCADA environment controlling a chemical plant, which CIA property is MOST critical?</div>
+      <div class="quiz-options">A) Confidentiality — protect trade secrets about chemical formulas<br>B) Integrity — ensure commands are not altered in transit<br>C) Availability — system must stay online at all times<br>D) Non-repudiation — log all operator actions</div>
+      <span class="quiz-correct">✓ C) Availability</span>
+      <div class="quiz-rationale"><strong>Rationale:</strong> In OT environments, downtime can cause physical harm — explosions, toxic releases, or uncontrolled reactions. Availability is the top priority. Confidentiality is typically LOW priority in OT because operational data is rarely secret. Integrity is important but secondary to keeping the system running safely.</div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-q">Q2. Stuxnet malware successfully compromised an air-gapped nuclear facility. How was the air gap bypassed?</div>
+      <div class="quiz-options">A) By exploiting a misconfigured wireless access point<br>B) Via infected USB drives carried by personnel into the facility<br>C) Through a supply chain compromise of the SCADA vendor's cloud update server<br>D) By intercepting satellite communications used for remote monitoring</div>
+      <span class="quiz-correct">✓ B) Via infected USB drives carried by personnel</span>
+      <div class="quiz-rationale"><strong>Rationale:</strong> Stuxnet spread via USB drives. Once an infected drive was plugged into a Windows PC inside the air-gapped facility, the malware propagated through the internal network to find Siemens SCADA software and target the PLCs controlling centrifuges. This is the canonical example that air gaps are not foolproof against physical media vectors.</div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-q">Q3. An OT engineer wants to apply a critical security patch to a SCADA system controlling a power grid. The patch requires a 4-hour system shutdown. What is the MOST important consideration?</div>
+      <div class="quiz-options">A) Whether the patch has been tested in a lab environment first<br>B) Scheduling the shutdown during a minimal-demand window to limit operational impact<br>C) Obtaining written authorization from the CISO<br>D) Ensuring backups are taken before applying the patch</div>
+      <span class="quiz-correct">✓ B) Scheduling during minimal-demand window</span>
+      <div class="quiz-rationale"><strong>Rationale:</strong> In OT environments, Availability is the top priority. A 4-hour shutdown of a power grid SCADA system has real-world physical consequences. The MOST important consideration is minimizing operational impact by choosing an appropriate maintenance window (e.g., 2–4 AM on a weekend in low-demand season). All other answers are good practices but secondary to managing the availability impact.</div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-q">Q4. The Mirai botnet recruited 600,000+ IoT devices to launch DDoS attacks. What was the PRIMARY vulnerability exploited?</div>
+      <div class="quiz-options">A) Unpatched zero-day vulnerabilities in device firmware<br>B) Weak encryption allowing traffic interception and replay<br>C) Default manufacturer credentials never changed by device owners<br>D) Insecure physical ports allowing direct hardware access</div>
+      <span class="quiz-correct">✓ C) Default manufacturer credentials never changed</span>
+      <div class="quiz-rationale"><strong>Rationale:</strong> Mirai's attack was elegantly simple — it contained a hardcoded list of ~60 common default username/password combinations (e.g., admin/admin, root/1234) and systematically tried them against internet-facing IoT devices. The vast majority of device owners never changed factory defaults. This made default credential management the #1 IoT security control to implement.</div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-q">Q5. According to the Purdue Reference Model (IEC 62443), where should a DMZ be placed in an ICS network architecture?</div>
+      <div class="quiz-options">A) Between Level 0 (Physical Process) and Level 1 (Field Devices)<br>B) Between Level 1 (Field Devices) and Level 2 (Supervisory Systems)<br>C) Between Level 3 (Operations) and Level 4 (Business Logistics)<br>D) Between Level 4 (Business Logistics) and Level 5 (Internet/Enterprise)</div>
+      <span class="quiz-correct">✓ C) Between Level 3 (Operations) and Level 4 (Business Logistics)</span>
+      <div class="quiz-rationale"><strong>Rationale:</strong> The Purdue Model places the critical IT/OT boundary between Level 3 (manufacturing operations, OT side) and Level 4 (ERP/enterprise, IT side). The DMZ here acts as a buffer zone where data historians and data diodes can pass information up to IT without allowing IT systems to directly reach OT systems. Levels 0–2 must never have internet connectivity.</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div style="display:flex;justify-content:space-between;margin-top:.5rem;padding-bottom:2rem">
+    <a href="d3-lesson-06-physical-security.html" class="nav-btn nav-prev">← 06 Physical Security</a>
+    <a href="d3-lesson-08-covert-tempest.html" class="nav-btn nav-next">08 Covert Channels &amp; TEMPEST →</a>
+  </div>
+
+</main>
+</body>
+</html>

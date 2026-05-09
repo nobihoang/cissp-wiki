@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Tips &amp; Tricks — CISSP Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f1f5f9;color:#1e293b;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:#0f172a;overflow-y:auto;z-index:100;padding:1.25rem 0}
+.sidebar-logo{padding:.5rem 1.25rem 1rem;font-size:1rem;font-weight:700;color:white;border-bottom:1px solid #1e293b;margin-bottom:.5rem}
+.sidebar a{display:block;padding:.55rem 1.25rem;color:#94a3b8;font-size:.825rem;font-weight:500;border-radius:0;transition:background .15s,color .15s}
+.sidebar a:hover{background:#1e293b;color:#e2e8f0}
+.sidebar a.active{background:#92400e;color:white}
+.sidebar-divider{border:none;border-top:1px solid #1e293b;margin:.6rem 0}
+.sidebar-section{padding:.35rem 1.25rem;font-size:.7rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem}
+.main{margin-left:260px;padding:2rem 2rem 3rem;max-width:calc(260px + 56rem)}
+.main-inner{max-width:56rem}
+.hero{background:linear-gradient(135deg,#78350f 0%,#d97706 100%);color:white;border-radius:1rem;padding:2.5rem 2rem;margin-bottom:1.75rem}
+.hero h1{font-size:1.6rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+.hero .subtitle{color:#fde68a;font-size:.925rem;margin-bottom:0;line-height:1.6}
+.section-title{font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:1rem}
+.card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tip-box{border-left:4px solid #f59e0b;background:#fffbeb;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+.tip-box .label{font-weight:700;color:#b45309;display:block;margin-bottom:.3rem}
+.tip-box .label::before{content:"⚡ "}
+.trap-box{border-left:4px solid #ef4444;background:#fef2f2;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+.trap-box .label{font-weight:700;color:#b91c1c;display:block;margin-bottom:.3rem}
+.trap-box .label::before{content:"🚫 "}
+.do-box{border-left:4px solid #10b981;background:#ecfdf5;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+.do-box .label{font-weight:700;color:#047857;display:block;margin-bottom:.3rem}
+.do-box .label::before{content:"✅ "}
+table{width:100%;border-collapse:collapse;margin:.75rem 0}
+th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.numbered-step{display:flex;gap:1rem;align-items:flex-start;margin:.75rem 0}
+.step-num{background:#4f46e5;color:white;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0}
+.step-body{font-size:.875rem;line-height:1.7;padding-top:.15rem}
+.step-body strong{display:block;margin-bottom:.2rem;font-size:.9rem}
+.type-block{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1rem 1.25rem;margin:.75rem 0}
+.type-block .type-label{font-weight:700;color:#1e293b;font-size:.875rem;margin-bottom:.4rem}
+.type-block .type-strategy{font-size:.85rem;color:#475569;line-height:1.6}
+.time-row{display:flex;align-items:center;gap:1rem;padding:.6rem 0;border-bottom:1px solid #f1f5f9;font-size:.875rem}
+.time-row:last-child{border-bottom:none}
+.time-badge{background:#4f46e5;color:white;border-radius:.4rem;padding:.25rem .7rem;font-size:.78rem;font-weight:700;white-space:nowrap;flex-shrink:0}
+.timeline-row{display:flex;gap:1rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid #f1f5f9;font-size:.875rem;line-height:1.6}
+.timeline-row:last-child{border-bottom:none}
+.timeline-badge{background:#0f172a;color:white;border-radius:.4rem;padding:.25rem .65rem;font-size:.75rem;font-weight:700;white-space:nowrap;flex-shrink:0;margin-top:.1rem}
+.result-row{display:flex;gap:1rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid #f1f5f9;font-size:.875rem;line-height:1.6}
+.result-row:last-child{border-bottom:none}
+.result-badge-pass{background:#10b981;color:white;border-radius:.4rem;padding:.25rem .7rem;font-size:.78rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+.result-badge-fail{background:#ef4444;color:white;border-radius:.4rem;padding:.25rem .7rem;font-size:.78rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+.footer-cta{background:linear-gradient(135deg,#78350f,#d97706);color:white;border-radius:.75rem;padding:1.75rem;text-align:center;margin-top:1.5rem}
+.footer-cta p{color:#fde68a;margin-bottom:.75rem;font-size:.95rem;line-height:1.6}
+.footer-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.footer-links a{display:inline-block;background:white;color:#92400e;font-weight:700;padding:.65rem 1.5rem;border-radius:.5rem;font-size:.9rem;transition:opacity .15s}
+.footer-links a:hover{opacity:.9}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <a href="index.html" class="sidebar-logo" style="text-decoration:none;display:block">CISSP Study Wiki</a>
+  <a href="index.html">🏠 Master Index</a>
+  <a href="start-here.html">🚀 Start Here</a>
+  <a href="cissp-mindset.html">🧠 ISC2 Mindset</a>
+  <a href="exam-tips.html" class="active">⚡ Exam Tips</a>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">8 Domains</div>
+  <a href="domain-1-security-risk-management.html">D1 · Security &amp; Risk Mgmt</a>
+  <a href="domain-2-asset-security.html">D2 · Asset Security</a>
+  <a href="domain-3-security-architecture.html">D3 · Security Architecture</a>
+  <a href="domain-4-network-security.html">D4 · Network Security</a>
+  <a href="domain-5-iam.html">D5 · Identity &amp; Access Mgmt</a>
+  <a href="domain-6-security-assessment.html">D6 · Security Assessment</a>
+  <a href="domain-7-security-operations.html">D7 · Security Operations</a>
+  <a href="domain-8-software-dev-security.html">D8 · Software Dev Security</a>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">Domain Quizzes</div>
+  <a href="quiz-d1-security-risk.html">Quiz · D1 Security &amp; Risk</a>
+  <a href="quiz-d2-asset-security.html">Quiz · D2 Asset Security</a>
+  <a href="quiz-d3-architecture.html">Quiz · D3 Architecture</a>
+  <a href="quiz-d4-network.html">Quiz · D4 Network</a>
+  <a href="quiz-d5-iam.html">Quiz · D5 IAM</a>
+  <a href="quiz-d6-assessment.html">Quiz · D6 Assessment</a>
+  <a href="quiz-d7-operations.html">Quiz · D7 Operations</a>
+  <a href="quiz-d8-software.html">Quiz · D8 Software</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+<div class="main-inner">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>⚡ Tips &amp; Tricks Thi CISSP<br><span style="color:#fde68a">CISSP Exam Tips &amp; Tricks</span></h1>
+    <p class="subtitle">Chiến thuật làm bài, xử lý câu khó, và chuẩn bị tâm lý ngày thi<br>Question strategy, handling hard questions, and exam day mental preparation</p>
+  </div>
+
+  <!-- SECTION 1: CAT Format -->
+  <div class="card">
+    <div class="section-title">1 · Định dạng kỳ thi CAT / CAT Exam Format</div>
+    <table>
+      <tr><th>Đặc điểm / Feature</th><th>Chi tiết / Detail</th></tr>
+      <tr><td>Format</td><td>CAT — Computerized Adaptive Testing</td></tr>
+      <tr><td>Số câu / Questions</td><td>125–150 câu (không biết trước sẽ dừng ở câu bao nhiêu)</td></tr>
+      <tr><td>Thời gian / Time</td><td>3 giờ (180 phút)</td></tr>
+      <tr><td>Passing score</td><td>700 / 1000</td></tr>
+      <tr><td>Adaptive logic</td><td>Câu tiếp theo phụ thuộc vào câu trước — câu khó = đang làm tốt<br><span style="color:#64748b;font-size:.8rem">Next question depends on previous answer — harder questions mean you're doing well</span></td></tr>
+      <tr><td>Kết quả / Result</td><td>Biết ngay khi kết thúc (Pass / Fail)<br><span style="color:#64748b;font-size:.8rem">Instant result when exam ends</span></td></tr>
+      <tr><td>Retake / Thi lại</td><td>Nếu fail: chờ 30 ngày (lần 2), 90 ngày (lần 3+)<br><span style="color:#64748b;font-size:.8rem">If fail: wait 30 days (2nd attempt), 90 days (3rd attempt onward)</span></td></tr>
+    </table>
+    <div class="tip-box">
+      <span class="label">Quan trọng / Important</span>
+      CAT dừng sớm KHÔNG có nghĩa là bạn fail — có thể là bạn đã đạt threshold pass ở câu 125. Đừng hoảng loạn nếu bài kết thúc sớm.<br>
+      <span style="color:#92400e">CAT stopping early does NOT mean you failed — you may have reached the pass threshold at question 125. Don't panic if the test ends early.</span>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Question Reading Strategy -->
+  <div class="card">
+    <div class="section-title">2 · Chiến thuật đọc câu hỏi / Question Reading Strategy</div>
+    <p style="font-size:.875rem;color:#475569;margin-bottom:1rem">Áp dụng tuần tự cho mỗi câu hỏi / Apply these steps to every question:</p>
+
+    <div class="numbered-step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Đọc câu hỏi CUỐI CÙNG trước / Read the QUESTION STEM first</strong>
+        Trước khi đọc scenario dài, đọc câu hỏi cuối để biết mình đang tìm gì.
+        <br>"What should the security manager do <strong>FIRST</strong>?" → tìm action đầu tiên, không phải tốt nhất.
+        <br><span style="color:#64748b">Before reading a long scenario, read the final question to know what you're looking for.</span>
+      </div>
+    </div>
+
+    <div class="numbered-step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Xác định Keywords / Identify Keywords</strong>
+        <span style="background:#fef3c7;padding:.1rem .4rem;border-radius:.3rem;font-weight:700">FIRST</span>
+        <span style="background:#fef3c7;padding:.1rem .4rem;border-radius:.3rem;font-weight:700">BEST</span>
+        <span style="background:#fef3c7;padding:.1rem .4rem;border-radius:.3rem;font-weight:700">MOST</span>
+        <span style="background:#fef3c7;padding:.1rem .4rem;border-radius:.3rem;font-weight:700">LEAST</span>
+        <span style="background:#fef3c7;padding:.1rem .4rem;border-radius:.3rem;font-weight:700">PRIMARY</span>
+        — mỗi từ yêu cầu góc nhìn khác nhau.
+        <br><strong>FIRST</strong> = thứ tự ưu tiên trong process. <strong>BEST</strong> = optimal trong context. <strong>MOST</strong> = highest impact.
+      </div>
+    </div>
+
+    <div class="numbered-step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Loại trừ 2 đáp án sai rõ ràng / Eliminate 2 obviously wrong answers</strong>
+        Thường 2 trong 4 đáp án có thể loại ngay. Tập trung phân tích 2 đáp án còn lại — điều này tăng tỷ lệ đúng từ 25% lên 50%.
+        <br><span style="color:#64748b">Usually 2 of 4 options can be eliminated immediately. Focusing on the remaining 2 raises your odds from 25% to 50%.</span>
+      </div>
+    </div>
+
+    <div class="numbered-step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Chọn đáp án cao nhất trong Priority Chain / Choose highest in the Priority Chain</strong>
+        Giữa 2 đáp án còn lại, chọn cái thuộc cấp độ cao hơn trong chuỗi:
+        <br><span style="background:#e0e7ff;padding:.2rem .6rem;border-radius:.3rem;font-size:.82rem;font-weight:600">Risk Assessment → Policy → People → Process → Technology</span>
+        <br>Đáp án về risk/governance/policy hầu như luôn đúng hơn đáp án về technical tool.
+      </div>
+    </div>
+
+    <div class="numbered-step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <strong>CISSP Test: "Điều gì xảy ra nếu KHÔNG làm?" / "What happens if you DON'T do this?"</strong>
+        Đáp án đúng thường là thứ mà nếu bỏ qua sẽ gây hậu quả nghiêm trọng nhất cho tổ chức.
+        <br><span style="color:#64748b">The correct answer is usually the one that, if skipped, causes the most serious organizational consequence.</span>
+      </div>
+    </div>
+
+    <div class="numbered-step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <strong>Tin vào lựa chọn đầu tiên / Trust your first instinct</strong>
+        Nghiên cứu cho thấy đổi đáp án thường SAI hơn đúng. Chỉ đổi khi có lý do RÕ RÀNG và cụ thể — không phải vì "cảm giác không chắc."
+        <br><span style="color:#64748b">Research shows changing answers is more often wrong than right. Only change when you have a clear, specific reason — not just doubt.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Handling Difficult Questions -->
+  <div class="card">
+    <div class="section-title">3 · Xử lý câu khó / Handling Difficult Questions</div>
+
+    <div class="type-block">
+      <div class="type-label">Type A · "Đều đúng cả 4?" / All 4 seem correct</div>
+      <div class="type-strategy">
+        <strong>Strategy:</strong> Áp dụng Priority Chain ngay lập tức. Chọn đáp án liên quan đến <strong>RISK / GOVERNANCE / POLICY</strong> trước tiên. Nếu tất cả đều là technical controls, chọn cái đến <em>sớm nhất trong process</em> (assess before implement, design before deploy).
+        <br><span style="color:#64748b">Apply the Priority Chain immediately. Choose Risk/Governance/Policy over technical controls. If all are technical, pick the one that comes earliest in the process.</span>
+      </div>
+    </div>
+
+    <div class="type-block">
+      <div class="type-label">Type B · "Không nhớ concept này?" / Don't remember the concept</div>
+      <div class="type-strategy">
+        <strong>Strategy:</strong> Đừng guess random. Đọc lại scenario → tìm context clues trong từng câu. Loại các đáp án có chứa "immediately implement [specific technology]." Thường đáp án đúng là <strong>conservative / measured approach</strong> — assess first, act second.
+        <br><span style="color:#64748b">Don't guess randomly. Re-read the scenario for context clues. Eliminate options with "immediately implement [technology]." The correct answer is usually a conservative, measured approach.</span>
+      </div>
+    </div>
+
+    <div class="type-block">
+      <div class="type-label">Type C · "Câu tình huống dài quá?" / Very long scenario</div>
+      <div class="type-strategy">
+        <strong>Strategy:</strong> Đọc câu hỏi cuối trước → tìm 2–3 keywords trong scenario → ignore irrelevant detail. ISC2 thường thêm "noise" để test focus. <strong>Câu cuối cùng trước question stem thường là thông tin quan trọng nhất.</strong>
+        <br><span style="color:#64748b">Read the question stem first → find 2–3 keywords in the scenario → ignore irrelevant detail. ISC2 adds noise to test focus. The last sentence before the question stem is usually the most important.</span>
+      </div>
+    </div>
+
+    <div class="do-box">
+      <span class="label">Khi bị kẹt / When stuck</span>
+      Nếu sau 90 giây vẫn chưa chắc: <strong>mark for review, chọn một đáp án, và tiếp tục</strong>. Đừng để 1 câu khó làm mất thời gian của 3 câu dễ.
+      <br>If still unsure after 90 seconds: mark for review, select an answer, and move on. Don't let 1 hard question cost you 3 easy ones.
+    </div>
+  </div>
+
+  <!-- SECTION 4: Common Exam Traps -->
+  <div class="card">
+    <div class="section-title">4 · Các Bẫy Phổ biến / Common Exam Traps</div>
+
+    <div class="trap-box">
+      <span class="label">Trap 1: "Câu trả lời kỹ thuật nhất là đúng" / Most technical = correct</span>
+      CISSP <strong>ưu tiên policy / governance</strong> hơn technical implementations. Nếu câu hỏi là về incident response và đáp án A là "triển khai IDS" còn B là "cập nhật chính sách IR," hầu hết B đúng hơn.
+      <br><span style="color:#991b1b">CISSP prefers policy/governance answers over technical implementations. An IDS deployment answer will almost always lose to an IR policy update answer.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 2: "'Immediately' luôn sai" / 'Immediately' is always wrong</span>
+      Không phải luôn luôn — nhưng "immediately implement [tool/system]" gần như chắc chắn sai. "Immediately assess risk" hoặc "immediately notify management" có thể đúng. Đọc kỹ toàn bộ đáp án, không chỉ từ đầu.
+      <br><span style="color:#991b1b">Not always — but "immediately implement [tool/system]" is almost always wrong. "Immediately assess risk" or "immediately notify management" can be correct. Read the full answer, not just the first word.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 3: "Bảo mật tốt nhất = đúng" / Most secure option = correct</span>
+      CISSP cân nhắc cost, usability, và business impact. Đáp án bảo mật nhất mà gây business disruption không chấp nhận được là <strong>sai</strong>. CISSP luôn cân bằng security với business needs.
+      <br><span style="color:#991b1b">CISSP weighs cost, usability, and business impact. The most secure option that causes unacceptable business disruption is WRONG. CISSP always balances security with business needs.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 4: "'All of the above' là bẫy" / 'All of the above' trap</span>
+      Nếu 3 đáp án đúng nhưng 1 đáp án sai, "all of the above" là sai. Đọc TẤT CẢ options trước khi chọn — đừng dừng lại ở option đầu tiên có vẻ đúng.
+      <br><span style="color:#991b1b">If 3 options are correct but 1 is wrong, "all of the above" is wrong. Read ALL options before choosing — don't stop at the first one that seems correct.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 5: Nhầm Due Diligence và Due Care / Confusing due diligence and due care</span>
+      <strong>Due Diligence = TRƯỚC</strong> (research, assess, investigate). <strong>Due Care = SAU</strong> (ongoing action, protection, implementation). Đừng swap hai khái niệm này — đây là bẫy kinh điển.
+      <br><span style="color:#991b1b">Due Diligence = BEFORE (research, assess). Due Care = AFTER (ongoing action, protection). Swapping these is a classic trap.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 6: "IT team có thể accept risk" / IT team can accept risk</span>
+      Risk acceptance là quyết định của <strong>business / management</strong> — không phải IT. IT chỉ có thể recommend. Nếu câu hỏi hỏi "ai accept risk?" → câu trả lời luôn là business owner / senior management.
+      <br><span style="color:#991b1b">Risk acceptance is ALWAYS a business/management decision — not IT's. IT can only recommend. If asked "who accepts risk?" → the answer is always business owner/senior management.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 7: "Trả lời theo công ty mình" / Answer based on your workplace</span>
+      CISSP dựa trên <strong>IDEAL practice</strong>, không phải thực tế công ty bạn. Trả lời theo cách ISC2 muốn, không phải theo quy trình công ty bạn đang làm. Kinh nghiệm thực tế đôi khi là bẫy.
+      <br><span style="color:#991b1b">CISSP is based on IDEAL practice, not your company's actual processes. Answer as ISC2 wants, not as your job requires. Real-world experience can be a trap.</span>
+    </div>
+
+    <div class="trap-box">
+      <span class="label">Trap 8: "'First step' = hành động nhanh nhất" / 'First step' = fastest action</span>
+      "First step" trong CISSP hầu như luôn là bước <strong>đầu tiên trong một PROCESS hợp lý</strong> (assess risk, define policy, get approval) — không phải hành động nhanh nhất hay trực tiếp nhất.
+      <br><span style="color:#991b1b">"First step" in CISSP almost always means the first LOGICAL step in a process (assess risk, define policy, get approval) — not the quickest or most direct action.</span>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Time Management -->
+  <div class="card">
+    <div class="section-title">5 · Quản lý Thời gian / Time Management</div>
+
+    <div class="time-row">
+      <div class="time-badge">Tổng / Total</div>
+      <div>180 phút / 150 câu tối đa = trung bình <strong>72 giây/câu</strong> · 180 min / 150 questions max = avg <strong>72 seconds per question</strong></div>
+    </div>
+    <div class="time-row">
+      <div class="time-badge">Câu dễ</div>
+      <div>Target <strong>60 giây</strong> cho câu dễ — dành thời gian dư cho câu khó · Target <strong>60 seconds</strong> for easy questions — bank time for hard ones</div>
+    </div>
+    <div class="time-row">
+      <div class="time-badge">Câu khó</div>
+      <div>Nếu kẹt sau <strong>90 giây</strong>: flag, chọn đáp án tốt nhất hiện tại, và tiếp tục · If stuck after <strong>90 seconds</strong>: flag, choose your best answer, and move on</div>
+    </div>
+    <div class="time-row">
+      <div class="time-badge">10 phút cuối</div>
+      <div>Chỉ review câu đã flag — KHÔNG bắt đầu lại từ câu 1 · Review flagged questions only — do NOT restart from Q1</div>
+    </div>
+    <div class="time-row">
+      <div class="time-badge">Quan trọng</div>
+      <div>KHÔNG bao giờ để trống câu hỏi — không có penalty cho câu sai · NEVER leave a question blank — there is no penalty for wrong answers</div>
+    </div>
+
+    <div class="tip-box">
+      <span class="label">Checkpoint thời gian / Time checkpoints</span>
+      Câu 50: còn ít nhất 120 phút. Câu 100: còn ít nhất 55 phút. Câu 125: còn ít nhất 15 phút để review.
+      <br><span style="color:#92400e">At Q50: at least 120 min remaining. At Q100: at least 55 min remaining. At Q125: at least 15 min to review flags.</span>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Exam Day Preparation -->
+  <div class="card">
+    <div class="section-title">6 · Chuẩn bị Ngày Thi / Exam Day Preparation</div>
+
+    <div class="timeline-row">
+      <div class="timeline-badge">1 tuần trước</div>
+      <div>Dừng học material mới. Chỉ review <a href="cissp-mindset.html" style="color:#4f46e5;font-weight:600">cissp-mindset.html</a> và quick review pages. Làm practice questions để duy trì momentum, không để học mới.
+      <br><span style="color:#64748b">Stop studying new material. Review mindset and quick review pages only. Do practice questions to maintain momentum, not to learn new content.</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-badge">3 ngày trước</div>
+      <div>Review nhẹ. Ngủ đủ giấc. Tập thể dục hàng ngày. Không nhồi nhét — não cần thời gian consolidate kiến thức.
+      <br><span style="color:#64748b">Light review only. Sleep well. Exercise daily. No cramming — the brain needs time to consolidate knowledge.</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-badge">Tối trước</div>
+      <div>Không học nặng. Chuẩn bị sẵn giấy tờ tùy thân. Ngủ tối thiểu 7–8 tiếng. Đặt alarm sớm hơn cần thiết 30 phút.
+      <br><span style="color:#64748b">No heavy studying. Lay out your ID documents. Sleep 7–8 hours minimum. Set alarm 30 minutes earlier than needed.</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-badge">Sáng ngày thi</div>
+      <div>Ăn sáng bình thường. Đến trung tâm thi sớm 30 phút. Không uống quá nhiều caffeine (gây lo lắng). Tin vào quá trình chuẩn bị của mình.
+      <br><span style="color:#64748b">Normal breakfast. Arrive 30 minutes early. No caffeine overdose (causes anxiety). Trust your preparation.</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-badge">Tại phòng thi</div>
+      <div>Đọc kỹ hướng dẫn. Dùng hết thời gian tutorial để bình tĩnh và settle. Bắt đầu với sự tự tin — bạn đã chuẩn bị rồi.
+      <br><span style="color:#64748b">Read instructions carefully. Use the full tutorial time to calm down and settle in. Start with confidence — you have prepared.</span></div>
+    </div>
+
+    <div class="do-box">
+      <span class="label">Cần mang theo / What to bring</span>
+      <strong>Valid government-issued photo ID</strong> khớp CHÍNH XÁC với tên trong profile Pearson VUE. Không cần mang gì khác — không notes, không phone, không calculator (được cung cấp nếu cần).
+      <br><span style="color:#047857">Valid government-issued photo ID matching EXACTLY the name in your Pearson VUE profile. Nothing else — no notes, no phone, no calculator (provided if needed).</span>
+    </div>
+  </div>
+
+  <!-- SECTION 7: After the Exam -->
+  <div class="card">
+    <div class="section-title">7 · Sau khi Thi / After the Exam</div>
+
+    <div class="result-row">
+      <div class="result-badge-pass">PASS</div>
+      <div>
+        Màn hình hiện "Congratulations." Nộp đơn <strong>endorsement application</strong> trong vòng 9 tháng. Cần một CISSP hiện tại xác nhận kinh nghiệm làm việc của bạn. Official certificate gửi về sau vài tuần.
+        <br><span style="color:#064e3b">You'll see a "Congratulations" screen. Submit your endorsement application within 9 months. A current CISSP must endorse your work experience. Official certificate arrives in a few weeks.</span>
+      </div>
+    </div>
+
+    <div class="result-row">
+      <div class="result-badge-fail">FAIL</div>
+      <div>
+        Score report cho biết domain nào cần cải thiện. Review lessons và quizzes của các domain đó. Minimum 30-day wait trước khi thi lại. Fail không phải kết thúc — nhiều người pass ở lần 2 hoặc 3.
+        <br><span style="color:#7f1d1d">Score report shows which domains need improvement. Review those domains' lessons and quizzes. Minimum 30-day wait before retake. Failing is not the end — many people pass on their 2nd or 3rd attempt.</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="label">Kết quả tạm thời vs chính thức / Provisional vs official result</span>
+      Kết quả provisional (Pass/Fail) là ngay lập tức tại phòng thi. Điểm số chi tiết và chứng chỉ chính thức cần thêm vài tuần để xử lý.
+      <br><span style="color:#92400e">The provisional result (Pass/Fail) is instant at the test center. Detailed scores and official certificate take a few weeks to process.</span>
+    </div>
+  </div>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <p>Chúc anh/chị thi đạt kết quả tốt! / Wishing you success in your exam! 🎓<br>
+    Bạn đã chuẩn bị kỹ — hãy tin tưởng vào bản thân. / You have prepared well — trust yourself.</p>
+    <div class="footer-links">
+      <a href="start-here.html">🚀 Start Here</a>
+      <a href="cissp-mindset.html">🧠 ISC2 Mindset</a>
+      <a href="index.html">🏠 Master Index</a>
+    </div>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

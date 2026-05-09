@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain 5: Identity &amp; Access Management | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">← Master Index</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-teal-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D5: IAM · 5 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="domain-5-iam.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#0f766e;">Domain 5 Overview</a></li>
+        <li><a href="d5-lesson-01-authentication.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Authentication &amp; MFA</a></li>
+        <li><a href="d5-lesson-02-sso-federation.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 SSO &amp; Federation</a></li>
+        <li><a href="d5-lesson-03-access-control-models.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">03 Access Control Models</a></li>
+        <li><a href="d5-lesson-04-pam.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Privileged Access Mgmt</a></li>
+        <li><a href="d5-lesson-05-identity-lifecycle.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 Identity Lifecycle</a></li>
+      </ul>
+      <div class="border-t border-slate-700 mt-4 mb-3"></div>
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-2">Other Domains</p>
+      <ul class="space-y-1">
+        <li><a href="domain-4-network-security.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">D4: Network Security</a></li>
+        <li><a href="domain-6-security-assessment.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm">D6: Assessment &amp; Testing</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-6">
+        <a href="index.html" class="hover:text-teal-600 font-medium">Home</a>
+        <span class="text-slate-300">›</span>
+        <span class="text-slate-700 font-semibold">Domain 5: Identity &amp; Access Management</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-8 mb-8 text-white" style="background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%);">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="bg-white bg-opacity-20 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wider uppercase">Domain 5 · 13%</span>
+            </div>
+            <h1 class="text-3xl font-extrabold leading-tight mb-2">Identity &amp; Access Management</h1>
+            <p class="text-teal-200 text-lg font-medium">Quản lý Danh tính &amp; Truy cập</p>
+            <p class="text-teal-300 text-sm mt-3 max-w-2xl">Domain 5 covers every aspect of proving and controlling who can access what. Master authentication factors, access control models, SSO protocols, and the identity lifecycle.</p>
+          </div>
+          <div class="bg-white bg-opacity-15 rounded-xl p-3 text-center min-w-[100px]">
+            <p class="text-2xl font-black">13%</p>
+            <p class="text-teal-200 text-xs font-medium">Exam Weight</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="section-card mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <p class="font-semibold text-slate-700">Domain Progress</p>
+          <p class="text-xs text-slate-500">0 / 5 lessons complete</p>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2">
+          <div class="h-2 rounded-full" style="width:0%;background:#0d9488;"></div>
+        </div>
+      </div>
+
+      <!-- Lesson cards -->
+      <h2 class="text-xl font-bold text-slate-800 mb-4">5 Lessons</h2>
+      <div class="space-y-4">
+
+        <a href="d5-lesson-01-authentication.html" class="section-card flex items-start gap-5 hover:border-teal-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#0d9488;">1</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Authentication Factors &amp; MFA</p>
+            <p class="text-slate-500 text-xs mt-0.5">Nhân tố Xác thực &amp; Đa yếu tố</p>
+            <p class="text-slate-600 text-sm mt-2">The 4 A's, three factor types, biometric accuracy (FAR/FRR/CER), NIST 800-63B password guidance, and what makes true MFA. Partner E MPIN + biometric deep dive.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">MFA</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Biometrics</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">FAR/FRR/CER</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">OTP</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">FIDO2</span>
+            </div>
+          </div>
+          <span class="text-teal-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d5-lesson-02-sso-federation.html" class="section-card flex items-start gap-5 hover:border-teal-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#0d9488;">2</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">SSO, Federation &amp; Identity Protocols</p>
+            <p class="text-slate-500 text-xs mt-0.5">Đăng nhập Một lần &amp; Giao thức Danh tính</p>
+            <p class="text-slate-600 text-sm mt-2">Kerberos, SAML 2.0, OAuth 2.0 vs OIDC, JWT structure and security risks. Platform C per-lender JWT security checklist with RSA asymmetric signing.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">JWT</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">OAuth 2.0</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">OIDC</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">SAML</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Kerberos</span>
+            </div>
+          </div>
+          <span class="text-teal-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d5-lesson-03-access-control-models.html" class="section-card flex items-start gap-5 hover:border-teal-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#0d9488;">3</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Access Control Models (DAC, MAC, RBAC, ABAC)</p>
+            <p class="text-slate-500 text-xs mt-0.5">Mô hình Kiểm soát Truy cập</p>
+            <p class="text-slate-600 text-sm mt-2">Discretionary, Mandatory, Role-Based, and Attribute-Based access control. Privilege creep, access recertification, and how Platform C uses both RBAC and ABAC.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">DAC</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">MAC</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">RBAC</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">ABAC</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Privilege Creep</span>
+            </div>
+          </div>
+          <span class="text-teal-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d5-lesson-04-pam.html" class="section-card flex items-start gap-5 hover:border-teal-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#0d9488;">4</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Privileged Access Management</p>
+            <p class="text-slate-500 text-xs mt-0.5">Quản lý Truy cập Đặc quyền</p>
+            <p class="text-slate-600 text-sm mt-2">PAM controls: JIT access, PAW, session recording, Vault-managed credentials, break-glass accounts. HashiCorp Vault implementation at FinTech Company X.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">JIT Access</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Vault</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Break-Glass</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Kerberoasting</span>
+            </div>
+          </div>
+          <span class="text-teal-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+        <a href="d5-lesson-05-identity-lifecycle.html" class="section-card flex items-start gap-5 hover:border-teal-400 transition-colors cursor-pointer no-underline">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white font-black text-lg" style="background:#0d9488;">5</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-base">Identity Lifecycle (JML) &amp; Directory Services</p>
+            <p class="text-slate-500 text-xs mt-0.5">Vòng đời Danh tính (JML) &amp; Dịch vụ Thư mục</p>
+            <p class="text-slate-600 text-sm mt-2">Joiners, Movers, Leavers — why leaver timing is critical. LDAP, Active Directory, RADIUS vs TACACS+. TS engineer offboarding 2-hour target checklist.</p>
+            <div class="flex gap-2 mt-3 flex-wrap">
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">JML</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">LDAP</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">RADIUS</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">TACACS+</span>
+              <span class="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full font-medium">Access Recertification</span>
+            </div>
+          </div>
+          <span class="text-teal-600 font-bold text-lg flex-shrink-0">→</span>
+        </a>
+
+      </div>
+
+      <!-- Key themes -->
+      <div class="section-card mt-6">
+        <h3 class="font-bold text-slate-800 mb-3">Key Domain 5 Exam Themes</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
+          <div class="flex gap-2 items-start"><span class="text-teal-500 font-bold flex-shrink-0">•</span><span><strong>True MFA</strong> requires two DIFFERENT factor types — same type twice is not MFA.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-teal-500 font-bold flex-shrink-0">•</span><span><strong>OAuth 2.0</strong> = authorization only; OIDC adds authentication (ID Token).</span></div>
+          <div class="flex gap-2 items-start"><span class="text-teal-500 font-bold flex-shrink-0">•</span><span><strong>ABAC</strong> is most flexible; MAC is most restrictive; RBAC is most common in enterprise.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-teal-500 font-bold flex-shrink-0">•</span><span><strong>Leaver access</strong> must be disabled IMMEDIATELY on termination decision — not last working day.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-teal-500 font-bold flex-shrink-0">•</span><span><strong>TACACS+</strong> encrypts entire packet; RADIUS encrypts password only.</span></div>
+          <div class="flex gap-2 items-start"><span class="text-teal-500 font-bold flex-shrink-0">•</span><span><strong>Lower CER</strong> = more accurate biometric system.</span></div>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-8">
+        <a href="domain-4-network-security.html" class="nav-btn nav-prev">← Domain 4: Network Security</a>
+        <a href="d5-lesson-01-authentication.html" class="nav-btn" style="background:#0d9488;color:white;">Start Lesson 1 →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

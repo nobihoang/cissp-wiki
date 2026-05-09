@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D7 L3: Monitoring, SIEM &amp; Threat Hunting | CISSP Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Inter',sans-serif}
+    .callout-exam{border-left:4px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-exam .ct{font-weight:700;color:#b45309;display:block;margin-bottom:.4rem}
+    .callout-exam .ct::before{content:"⚡ "}
+    .callout-action{border-left:4px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
+    .callout-action .ct{font-weight:700;color:#047857;display:block;margin-bottom:.4rem}
+    .callout-action .ct::before{content:"🚀 "}
+    .quiz-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.5rem;padding:1.25rem;margin:.75rem 0}
+    .quiz-correct{background:#f0fdf4;border-left:3px solid #10b981;padding:.3rem .75rem;border-radius:.25rem;font-weight:600;color:#065f46;display:block;margin:.2rem 0}
+    .quiz-rationale{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e2e8f0;color:#475569;font-size:.85rem}
+    table{width:100%;border-collapse:collapse;margin:.75rem 0}
+    th{background:#1e293b;color:white;padding:.6rem 1rem;text-align:left;font-size:.8rem}
+    td{padding:.65rem 1rem;border-bottom:1px solid #e2e8f0;font-size:.875rem;vertical-align:top}
+    .section-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;font-weight:600;text-decoration:none}
+    .nav-prev{background:#f1f5f9;color:#475569}
+    .nav-next{background:#ea580c;color:white}
+    .nav-link-sidebar{transition:background-color .15s ease,color .15s ease}
+    .nav-link-sidebar:hover{background-color:#1e293b;color:#e2e8f0}
+    .sidebar-nav::-webkit-scrollbar{width:4px}
+    .sidebar-nav::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+    details summary{cursor:pointer;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    .chevron{display:inline-block;transition:transform .2s}
+    details[open] .chevron{transform:rotate(180deg)}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-orange-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+      <a href="index.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-2">← Master Index</a>
+      <a href="domain-7-security-operations.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm mb-3">D7: Security Operations</a>
+      <div class="border-t border-slate-700 mb-3"></div>
+      <p class="text-orange-400 text-xs font-bold uppercase tracking-widest px-2 mb-2">D7: Security Operations · 6 Lessons · 13%</p>
+      <ul class="space-y-1">
+        <li><a href="d7-lesson-01-incident-response.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">01 Incident Response</a></li>
+        <li><a href="d7-lesson-02-digital-forensics.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">02 Digital Forensics</a></li>
+        <li><a href="d7-lesson-03-monitoring-siem.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-white text-sm font-semibold" style="background-color:#9a3412;">03 Monitoring &amp; SIEM</a></li>
+        <li><a href="d7-lesson-04-change-management.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">04 Change Management</a></li>
+        <li><a href="d7-lesson-05-bcp-drp.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">05 BCP &amp; Disaster Recovery</a></li>
+        <li><a href="d7-lesson-06-physical-ops.html" class="nav-link-sidebar flex items-center gap-2 px-3 py-2 rounded-lg text-slate-300 text-sm">06 Physical &amp; Environmental</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 min-h-screen" style="margin-left:260px;">
+    <div class="p-8 max-w-4xl">
+
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="index.html" class="hover:text-orange-600">Home</a>
+        <span>›</span>
+        <a href="domain-7-security-operations.html" class="hover:text-orange-600">Domain 7</a>
+        <span>›</span>
+        <span class="text-slate-700 font-semibold">Lesson 3: Monitoring &amp; SIEM</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="rounded-2xl p-7 mb-7 text-white" style="background:linear-gradient(135deg,#7c2d12 0%,#c2410c 60%,#b45309 100%);">
+        <p class="text-orange-300 text-sm font-semibold mb-1">Domain 7 · Lesson 3 of 6</p>
+        <h1 class="text-2xl font-extrabold mb-1">Security Monitoring, SIEM &amp; Threat Hunting</h1>
+        <p class="text-orange-200 font-medium">Giám sát Bảo mật, SIEM &amp; Săn lùng Mối đe dọa</p>
+      </div>
+
+      <!-- SIEM -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">SIEM — Security Information and Event Management</h2>
+        <div class="flex flex-wrap gap-2 items-center mb-4">
+          <div class="bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold text-slate-700">Log Sources</div>
+          <span class="text-slate-400 text-xs">→ Collect</span>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs font-semibold text-blue-700">Normalize</div>
+          <span class="text-slate-400 text-xs">→</span>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-xs font-semibold text-amber-700">Correlate Events</div>
+          <span class="text-slate-400 text-xs">→</span>
+          <div class="bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-xs font-semibold text-red-700">Alert on Patterns</div>
+          <span class="text-slate-400 text-xs">→</span>
+          <div class="bg-green-50 border border-green-200 rounded-lg px-3 py-2 text-xs font-semibold text-green-700">SOC Response</div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">SIEM Use Cases</p>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li><strong>Brute force:</strong> many failed logins from one IP in 5 minutes</li>
+              <li><strong>Privilege escalation:</strong> admin role added at 3am by service account</li>
+              <li><strong>Lateral movement:</strong> service accessing unusual internal resources</li>
+              <li><strong>Data exfiltration:</strong> large outbound data transfer to unknown IP</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">Log Sources to Ingest</p>
+            <ul class="text-sm text-slate-600 space-y-1">
+              <li>Authentication events (login, MFA)</li>
+              <li>Authorization decisions (access denied)</li>
+              <li>Network flows and DNS queries</li>
+              <li>Application errors and WAF blocks</li>
+              <li>IDS/IPS alerts</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+          <p class="text-sm font-bold text-red-700">Alert Fatigue</p>
+          <p class="text-xs text-red-600 mt-1">Too many false positive alerts → analysts become desensitized → real threats are ignored. Tune SIEM detection rules carefully. Target false positive rate below 20%. Alert fatigue is a security risk, not just an operational nuisance.</p>
+        </div>
+      </div>
+
+      <!-- SOC tiers -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">SOC (Security Operations Center) Tiers</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Role</th>
+                <th>Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="bg-blue-100 text-blue-700 font-bold text-xs px-2 py-1 rounded">Tier 1</span></td>
+                <td><strong>Alert Analyst</strong></td>
+                <td>Triage and initial classification of alerts — real vs false positive, priority assignment</td>
+              </tr>
+              <tr>
+                <td><span class="bg-orange-100 text-orange-700 font-bold text-xs px-2 py-1 rounded">Tier 2</span></td>
+                <td><strong>Incident Responder</strong></td>
+                <td>Deep investigation, log correlation, containment actions, escalate to T3 if needed</td>
+              </tr>
+              <tr>
+                <td><span class="bg-red-100 text-red-700 font-bold text-xs px-2 py-1 rounded">Tier 3</span></td>
+                <td><strong>Threat Hunter / Expert</strong></td>
+                <td>Proactive threat hunting, advanced malware analysis, custom detection rule development, APT investigation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Key metrics -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Key Operational Metrics</h2>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Full Name</th>
+                <th>Definition</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="bg-red-100 text-red-700 font-bold text-xs px-2 py-1 rounded">MTTD</span></td>
+                <td>Mean Time to Detect</td>
+                <td>From when the incident <strong>STARTED</strong> to when it was first detected</td>
+                <td>As low as possible</td>
+              </tr>
+              <tr>
+                <td><span class="bg-orange-100 text-orange-700 font-bold text-xs px-2 py-1 rounded">MTTR</span></td>
+                <td>Mean Time to Respond/Recover</td>
+                <td>From <strong>DETECTION</strong> to full resolution/recovery</td>
+                <td>As low as possible</td>
+              </tr>
+              <tr>
+                <td><span class="bg-yellow-100 text-yellow-700 font-bold text-xs px-2 py-1 rounded">FP Rate</span></td>
+                <td>False Positive Rate</td>
+                <td>Percentage of alerts that are not real threats</td>
+                <td>&lt;20% ideal</td>
+              </tr>
+              <tr>
+                <td><span class="bg-slate-100 text-slate-700 font-bold text-xs px-2 py-1 rounded">Alert Vol</span></td>
+                <td>Alert Volume</td>
+                <td>Number of alerts per day requiring analyst attention</td>
+                <td>Manageable by team size</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3">
+          <p class="text-sm font-bold text-amber-700">MTTD vs MTTR — Critical Distinction</p>
+          <p class="text-xs text-amber-700 mt-1">MTTD clock starts when the <em>incident begins</em> (not when the alert fires). An attacker who compromised a system 3 days ago but was only detected today = MTTD of 3 days. MTTR clock starts at <em>detection</em> and ends at <em>full recovery</em>.</p>
+        </div>
+      </div>
+
+      <!-- Threat hunting + threat intel -->
+      <div class="section-card">
+        <h2 class="text-lg font-bold text-slate-800 mb-3">Threat Hunting &amp; Threat Intelligence</h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+            <p class="font-bold text-green-700 text-sm mb-2">Threat Hunting — PROACTIVE</p>
+            <p class="text-xs text-slate-600 mb-2">Search for threats already in the environment without waiting for alerts. Assumes breach has already occurred.</p>
+            <p class="text-xs text-slate-600"><strong>Hypothesis-driven:</strong> "Are there indicators of an APT in our Platform C network right now?" → search the data to find out.</p>
+            <p class="text-xs text-slate-600 mt-2"><strong>Uses:</strong> MITRE ATT&amp;CK framework — matrix of known adversary tactics and techniques</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p class="font-bold text-blue-700 text-sm mb-2">Incident Response — REACTIVE</p>
+            <p class="text-xs text-slate-600 mb-2">Responds to an alert or report that something bad has happened. Triggered by detection.</p>
+            <p class="text-xs text-slate-600"><strong>Key difference:</strong> IR starts with a known alert; threat hunting starts with a hypothesis and searches for evidence.</p>
+            <p class="text-xs text-slate-600 mt-2">IR = reactive to what happened. Threat hunting = proactive search for what might already be happening.</p>
+          </div>
+        </div>
+        <h3 class="text-sm font-bold text-slate-700 mb-2">Threat Intelligence Types</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Audience</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Strategic</strong></td>
+                <td>Executives / CISO</td>
+                <td>"Nation-state actors targeting fintech companies in Southeast Asia"</td>
+              </tr>
+              <tr>
+                <td><strong>Operational</strong></td>
+                <td>SOC managers</td>
+                <td>"APT group X is running a campaign targeting Philippine banks this quarter"</td>
+              </tr>
+              <tr>
+                <td><strong>Tactical</strong></td>
+                <td>SOC analysts</td>
+                <td>"This malware family uses PowerShell with base64 encoding for C2 communication"</td>
+              </tr>
+              <tr>
+                <td><strong>Technical</strong></td>
+                <td>Systems / Tools (SIEM rules)</td>
+                <td>IOC: IP 1.2.3.4, hash abc123, malicious domain evil.com</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+            <p class="font-bold text-red-700 text-xs mb-1">IOC — Indicators of Compromise</p>
+            <p class="text-xs text-slate-600">Evidence that a compromise has already occurred: known bad IP, malware hash, suspicious domain. Retrospective — looks at past activity.</p>
+          </div>
+          <div class="bg-orange-50 border border-orange-200 rounded-lg p-3">
+            <p class="font-bold text-orange-700 text-xs mb-1">IOA — Indicators of Attack</p>
+            <p class="text-xs text-slate-600">Behavioral patterns suggesting an attack is in progress: unusual privilege use, abnormal process spawning. Proactive — detects active attacks before IOCs exist.</p>
+          </div>
+        </div>
+        <h3 class="text-sm font-bold text-slate-700 mt-4 mb-2">Key Terms</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SIEM</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">SOC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Alert Fatigue</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MTTD</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MTTR</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Threat Hunting</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">MITRE ATT&amp;CK</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">IOC</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">IOA</span>
+          <span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1 rounded-full">Strategic/Tactical Intelligence</span>
+        </div>
+      </div>
+
+      <!-- Exam tips -->
+      <div class="callout-exam">
+        <span class="ct">Exam Tips</span>
+        <ol class="list-decimal list-inside space-y-2 text-sm">
+          <li>SIEM correlates events from multiple sources — correlation detects PATTERNS, not individual events</li>
+          <li>MTTD: measured from when the incident STARTED (not when alert fired). An undetected breach of 3 days = MTTD of 3 days.</li>
+          <li>MTTR: measured from DETECTION to RECOVERY (not from incident start)</li>
+          <li>Threat hunting is PROACTIVE (assume breach, go searching); IR is REACTIVE (respond to alert)</li>
+          <li>IOC = past evidence of compromise; IOA = current behavior suggesting active attack — IOA is more useful for catching attacks in progress</li>
+          <li>Alert fatigue: too many false positive alerts → real alerts are ignored → security risk. Tune detection rules aggressively.</li>
+        </ol>
+      </div>
+
+      <!-- Work application -->
+      <div class="callout-action">
+        <span class="ct">Work Application — FinTech Company X Datadog Monitoring Gaps Audit</span>
+        <div class="text-sm space-y-2">
+          <p><strong>Gap audit — missing Datadog alerts:</strong></p>
+          <ul class="list-disc list-inside ml-4 space-y-1 text-sm">
+            <li><strong>Brute force:</strong> Is there an alert for auth_failure_rate > 50/min? Target MTTD &lt;2 minutes from attack start.</li>
+            <li><strong>Kafka lag:</strong> Is there an alert for consumer lag > 10,000 messages? Indicates processing backlog affecting loan decisions — potential SLA breach.</li>
+            <li><strong>Vault secret access:</strong> Is there an alert for Vault secret access by an unknown service or outside business hours? Indicates possible credential theft.</li>
+            <li><strong>Anomalous outbound transfer:</strong> Is there an alert for large data transfer from any Platform C pod to an external IP? Indicates possible exfiltration.</li>
+            <li><strong>Off-hours deployment:</strong> ArgoCD alert if deployment happens outside approved window (no deployments 10pm–6am VN time without P1 justification).</li>
+          </ul>
+          <p><strong>MTTD target for Platform C P1:</strong> &lt;15 minutes from incident start to Datadog alert firing. Current baseline: unknown — measure and track.</p>
+          <p><strong>OpenTelemetry:</strong> Distributed traces across Platform C microservices create an audit trail for security analysis — unusual call patterns (e.g., a loan service calling the PII service 1000x in a minute) are visible in traces before showing up in SIEM.</p>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <h2 class="text-lg font-bold text-slate-800 mt-8 mb-3">Practice Quiz</h2>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q1. What does a SIEM do with logs from multiple sources?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">A SIEM collects logs from multiple sources, normalizes them into a common format, correlates events across sources to identify patterns, and generates alerts when those patterns match known attack behaviors. It detects patterns that no single log source could reveal on its own.</span>
+            <div class="quiz-rationale">The power of SIEM is correlation — a failed login might be noise, but 500 failed logins from the same IP against 20 different accounts in 5 minutes is a brute force attack pattern that SIEM rules can detect. Individual log sources (auth server, WAF, network) each see a piece; the SIEM sees the whole picture. This is why Datadog at FinTech Company X is valuable even if it's not a traditional SIEM — the principle of centralized log collection and correlation is the same.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q2. An attacker compromised Platform C on Monday, but the SOC only detected it Friday. What is the MTTD?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">MTTD = 4 days. The clock starts from when the incident began (Monday), not when the alert fired (Friday). A 4-day MTTD means the attacker had undetected access for 4 days — significant time to exfiltrate data or establish persistence.</span>
+            <div class="quiz-rationale">MTTD measures the gap between when an incident started and when it was detected. This is one of the most important security metrics because it directly measures how long an attacker is "in the dark" — operating undetected. Industry average MTTD for breaches is still measured in weeks to months. A MTTD of 4 days is actually better than average but still means 4 days of potential data exposure. Reducing MTTD requires better detection rules, more comprehensive log coverage, and proactive threat hunting.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q3. Threat hunting vs incident response — which is proactive and which is reactive?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Threat hunting is PROACTIVE — analysts hypothesize that a threat exists and actively search for evidence without waiting for an alert. Incident response is REACTIVE — it begins when an alert or report triggers the response process.</span>
+            <div class="quiz-rationale">The key distinction is the trigger. IR trigger = an alert has fired. Threat hunting trigger = an analyst decides to look. Threat hunting operates on the "assume breach" model: even if no alerts have fired, an attacker might already be present. Threat hunters use MITRE ATT&amp;CK to generate hypotheses about what attack techniques adversaries would use and then search logs/telemetry for evidence of those techniques. This is how you find the sophisticated attackers who know how to evade SIEM rules.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q4. Alert fatigue — what is the security risk it creates?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">Alert fatigue occurs when analysts receive so many false positive alerts that they start ignoring all alerts — including real threats. The security risk is that a genuine attack alert gets dismissed as another false positive, and the breach goes undetected and unresponded to.</span>
+            <div class="quiz-rationale">Alert fatigue is one of the biggest operational security failures in practice. If a SOC generates 10,000 alerts per day and 9,800 are false positives, analysts will develop a bias to dismiss everything. When the real attack alert appears, it looks like just another false positive. The solution is rigorous tuning: detect meaningful patterns, suppress noisy rules, and maintain a manageable alert volume. A well-tuned SIEM with 100 high-quality alerts per day is safer than a poorly tuned one with 10,000 noisy alerts.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="quiz-box">
+        <p class="font-semibold text-slate-800 text-sm mb-3">Q5. IOC vs IOA — which is more useful for detecting an active, ongoing attack?</p>
+        <details>
+          <summary class="flex items-center gap-2 text-sm font-semibold text-orange-700 cursor-pointer"><span class="chevron">▼</span> Reveal Answer</summary>
+          <div class="mt-3">
+            <span class="quiz-correct">IOA (Indicators of Attack) — because they detect behavioral patterns that indicate an attack is currently in progress, even before any IOCs (like known bad IPs or hashes) are available. IOAs are forward-looking; IOCs are backward-looking.</span>
+            <div class="quiz-rationale">IOCs are signatures of past compromise: "this IP is in our threat feed," "this hash is known malware." IOCs are valuable for detecting known threats. IOAs are behavioral patterns: "this service is making an unusual number of authentication attempts," "a process is spawning child processes in an unusual sequence." IOAs catch attacks that use novel techniques or zero-day exploits where no IOCs exist yet. For sophisticated attackers targeting Platform C, IOAs (behavioral anomaly detection in Datadog) will detect them before traditional signature-based IOC matching would.</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex justify-between items-center mt-10">
+        <a href="d7-lesson-02-digital-forensics.html" class="nav-btn nav-prev">← Lesson 2: Digital Forensics</a>
+        <a href="d7-lesson-04-change-management.html" class="nav-btn nav-next">Lesson 4: Change Management →</a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CISSP Formulas &amp; Mnemonics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Sidebar scrollbar */
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+    .nav-link { transition: background-color 0.15s ease, color 0.15s ease; }
+    .nav-link:hover { background-color: #1e293b; color: #e2e8f0; }
+
+    /* ── Spec CSS ── */
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: .75rem;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    }
+    .formula-box {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+      font-family: 'Courier New', monospace;
+      font-size: .95rem;
+      margin: .75rem 0;
+      letter-spacing: .02em;
+    }
+    .formula-box .var { color: #93c5fd; }
+    .formula-box .eq  { color: #fde68a; }
+    .formula-box .result { color: #6ee7b7; }
+
+    .example-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+      margin: .75rem 0;
+    }
+    .example-box .label {
+      font-weight: 700;
+      color: #065f46;
+      font-size: .8rem;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+      display: block;
+    }
+
+    .mnemonic-box {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+      margin: .75rem 0;
+    }
+    .mnemonic-box .word {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #7c3aed;
+      letter-spacing: .1em;
+      display: block;
+      margin-bottom: .4rem;
+    }
+    .mnemonic-box .expand { font-size: .85rem; color: #5b21b6; }
+
+    .priority-chain {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-wrap: wrap;
+      margin: .75rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: .5rem;
+    }
+    .p-pill {
+      background: #4f46e5;
+      color: white;
+      padding: .3rem .75rem;
+      border-radius: 9999px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .p-arr { color: #94a3b8; font-weight: 300; font-size: 1.1rem; }
+
+    .comparison-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .5rem 0; }
+    .comp-left  { background: #fef2f2; border-radius: .5rem; padding: .75rem 1rem; border-left: 3px solid #ef4444; }
+    .comp-right { background: #f0fdf4; border-radius: .5rem; padding: .75rem 1rem; border-left: 3px solid #10b981; }
+
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    th { background: #1e293b; color: white; padding: .6rem 1rem; text-align: left; font-size: .8rem; }
+    td { padding: .65rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .875rem; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+
+    .section-label {
+      background: #4f46e5;
+      color: white;
+      border-radius: .4rem;
+      padding: .25rem .6rem;
+      font-size: .75rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #ef4444;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+      margin: .75rem 0;
+      font-size: .875rem;
+      color: #7f1d1d;
+    }
+    .warning-box strong { color: #dc2626; }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: .5rem;
+      padding: .9rem 1.25rem;
+      margin: .75rem 0;
+      font-size: .875rem;
+      color: #78350f;
+    }
+
+    /* Hero */
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #312e81 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+
+  <!-- ═══════════════════════════════════════════
+       STICKY LEFT SIDEBAR
+  ════════════════════════════════════════════ -->
+  <aside class="fixed top-0 left-0 h-screen flex flex-col z-30 overflow-hidden" style="width:260px;background-color:#0f172a;">
+    <!-- Logo -->
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-700">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-indigo-400 flex-shrink-0">
+        <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08z" clip-rule="evenodd"/>
+      </svg>
+      <div>
+        <p class="text-white font-bold text-lg leading-tight">CISSP Wiki</p>
+        <p class="text-slate-400 text-xs font-medium">Security Knowledge Base</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto sidebar-nav px-3 py-4">
+
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">8 Domains</p>
+      <ul class="space-y-1">
+        <li><a href="domain-1-security-risk-management.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+          <span class="text-sm font-medium leading-tight">Security &amp; Risk Mgmt</span>
+        </a></li>
+        <li><a href="domain-2-asset-security.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+          <span class="text-sm font-medium leading-tight">Asset Security</span>
+        </a></li>
+        <li><a href="domain-3-security-architecture.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-violet-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+          <span class="text-sm font-medium leading-tight">Architecture &amp; Eng.</span>
+        </a></li>
+        <li><a href="domain-4-network-security.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-sky-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+          <span class="text-sm font-medium leading-tight">Network Security</span>
+        </a></li>
+        <li><a href="domain-5-iam.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-teal-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+          <span class="text-sm font-medium leading-tight">IAM</span>
+        </a></li>
+        <li><a href="domain-6-security-assessment.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+          <span class="text-sm font-medium leading-tight">Assessment &amp; Testing</span>
+        </a></li>
+        <li><a href="domain-7-security-operations.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-orange-600 text-white text-xs font-bold flex items-center justify-center">7</span>
+          <span class="text-sm font-medium leading-tight">Security Operations</span>
+        </a></li>
+        <li><a href="domain-8-software-development.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300">
+          <span class="flex-shrink-0 w-6 h-6 rounded-md bg-rose-600 text-white text-xs font-bold flex items-center justify-center">8</span>
+          <span class="text-sm font-medium leading-tight">Software Dev Security</span>
+        </a></li>
+      </ul>
+
+      <div class="border-t border-slate-700 my-4"></div>
+
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">Study Guide</p>
+      <ul class="space-y-1">
+        <li><a href="start-here.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">🚀</span><span>Start Here</span></a></li>
+        <li><a href="cissp-mindset.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">🧠</span><span>ISC2 Mindset</span></a></li>
+        <li><a href="exam-tips.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">⚡</span><span>Exam Tips</span></a></li>
+        <li><a href="formulas.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-white" style="background-color:#475569;"><span class="text-base">🔢</span><span>Formulas &amp; Mnemonics</span></a></li>
+      </ul>
+
+      <div class="border-t border-slate-700 my-4"></div>
+
+      <p class="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-3">Practice Quizzes (100Q)</p>
+      <ul class="space-y-1">
+        <li><a href="quiz-d1-security-risk.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-indigo-700 text-white text-xs font-bold flex items-center justify-center">1</span><span>Quiz D1</span></a></li>
+        <li><a href="quiz-d2-asset-security.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-blue-700 text-white text-xs font-bold flex items-center justify-center">2</span><span>Quiz D2</span></a></li>
+        <li><a href="quiz-d3-architecture.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-violet-700 text-white text-xs font-bold flex items-center justify-center">3</span><span>Quiz D3</span></a></li>
+        <li><a href="quiz-d4-network.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-sky-700 text-white text-xs font-bold flex items-center justify-center">4</span><span>Quiz D4</span></a></li>
+        <li><a href="quiz-d5-iam.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-teal-700 text-white text-xs font-bold flex items-center justify-center">5</span><span>Quiz D5</span></a></li>
+        <li><a href="quiz-d6-assessment.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-amber-700 text-white text-xs font-bold flex items-center justify-center">6</span><span>Quiz D6</span></a></li>
+        <li><a href="quiz-d7-operations.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-orange-700 text-white text-xs font-bold flex items-center justify-center">7</span><span>Quiz D7</span></a></li>
+        <li><a href="quiz-d8-software.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="flex-shrink-0 w-5 h-5 rounded bg-rose-700 text-white text-xs font-bold flex items-center justify-center">8</span><span>Quiz D8</span></a></li>
+      </ul>
+
+      <div class="border-t border-slate-700 my-4"></div>
+      <ul class="space-y-1">
+        <li><a href="index.html" class="nav-link flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 text-sm"><span class="text-base">🏠</span><span>Master Index</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════ -->
+  <main class="flex-1 overflow-y-auto" style="margin-left:260px;">
+
+    <!-- HERO HEADER -->
+    <div class="hero-gradient px-10 py-12">
+      <div class="max-w-4xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl">🔢</span>
+          <h1 class="text-3xl font-extrabold text-white leading-tight">
+            CISSP Formulas &amp; Mnemonics
+            <span class="block text-indigo-300 text-xl font-semibold mt-1">Công thức &amp; Ghi nhớ</span>
+          </h1>
+        </div>
+        <p class="text-slate-300 text-base leading-relaxed max-w-2xl">
+          Tất cả công thức, thứ tự ưu tiên, và mnemonic cần nhớ cho kỳ thi /
+          All formulas, priority orders, and mnemonics needed for the exam.
+        </p>
+        <!-- Jump nav -->
+        <div class="flex flex-wrap gap-2 mt-6">
+          <a href="#risk" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">📊 Risk Formulas</a>
+          <a href="#recovery" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">⏱ Recovery Time</a>
+          <a href="#biometric" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">🔐 Biometric</a>
+          <a href="#priority" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">🧠 Priority Chains</a>
+          <a href="#crypto" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">🔑 Cryptography</a>
+          <a href="#access" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">🎯 Access Control</a>
+          <a href="#models" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">📐 Security Models</a>
+          <a href="#numbers" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition">🔢 Key Numbers</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="max-w-4xl mx-auto px-6 py-10">
+
+      <!-- ═══════════════════════════════════════
+           SECTION 1: Risk Quantitative Formulas
+      ════════════════════════════════════════ -->
+      <section id="risk" class="mb-12">
+        <span class="section-label">D1 — Security &amp; Risk Management</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">📊 Risk Quantitative Formulas</h2>
+
+        <!-- SLE -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Formula 1: Single Loss Expectancy (SLE)</h3>
+          <p class="text-slate-500 text-sm mb-3">Thiệt hại kỳ vọng mỗi lần sự cố xảy ra / Expected loss per single incident</p>
+          <div class="formula-box">
+            <span class="result">SLE</span> <span class="eq">=</span> <span class="var">AV</span> <span class="eq">×</span> <span class="var">EF</span>
+            <br/><br/>
+            <span class="var">AV</span> <span class="eq">=</span> Asset Value (Giá trị tài sản)
+            <br/>
+            <span class="var">EF</span> <span class="eq">=</span> Exposure Factor — % of asset lost per incident (% tài sản mất mỗi lần)
+            <br/>
+            <span class="result">SLE</span> <span class="eq">=</span> Single Loss Expectancy (Thiệt hại kỳ vọng mỗi lần)
+          </div>
+          <div class="example-box">
+            <span class="label">Example — Partner A Loan Platform</span>
+            Partner A VN loan platform: Asset Value (AV) = $2,000,000. A ransomware attack would destroy 40% of data (EF = 0.4).
+            <br/><br/>
+            <strong>SLE = $2,000,000 × 0.4 = $800,000</strong>
+          </div>
+        </div>
+
+        <!-- ALE -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Formula 2: Annual Loss Expectancy (ALE)</h3>
+          <p class="text-slate-500 text-sm mb-3">Thiệt hại kỳ vọng hàng năm / Annualized expected loss</p>
+          <div class="formula-box">
+            <span class="result">ALE</span> <span class="eq">=</span> <span class="var">SLE</span> <span class="eq">×</span> <span class="var">ARO</span>
+            <br/><br/>
+            <span class="var">ARO</span> <span class="eq">=</span> Annual Rate of Occurrence (Tần suất xảy ra hàng năm)
+            <br/>
+            <span class="result">ALE</span> <span class="eq">=</span> Annual Loss Expectancy (Thiệt hại kỳ vọng hàng năm)
+          </div>
+          <div class="example-box">
+            <span class="label">Example — Ransomware ARO</span>
+            Ransomware occurs once every 5 years → ARO = 1/5 = <strong>0.2</strong>
+            <br/><br/>
+            <strong>ALE = $800,000 × 0.2 = $160,000/year</strong>
+          </div>
+        </div>
+
+        <!-- Control Value -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Formula 3: Control Value / ROI</h3>
+          <p class="text-slate-500 text-sm mb-3">Giá trị kiểm soát / Return on security investment</p>
+          <div class="formula-box">
+            <span class="result">Value</span> <span class="eq">=</span> <span class="var">ALE(before)</span> <span class="eq">−</span> <span class="var">ALE(after)</span> <span class="eq">−</span> <span class="var">Cost of Control</span>
+            <br/><br/>
+            If <span class="result">Value</span> <span class="eq">&gt; 0</span> → control IS worth implementing ✓
+            <br/>
+            If <span class="result">Value</span> <span class="eq">≤ 0</span> → control costs more than the risk mitigated ✗
+          </div>
+          <div class="example-box">
+            <span class="label">Example — Backup Solution ROI</span>
+            Implementing a backup solution costs $20,000/year and reduces ALE from $160,000 to $40,000.
+            <br/><br/>
+            <strong>Value = $160,000 − $40,000 − $20,000 = +$100,000</strong> ✓ Positive ROI — control is worth it.
+          </div>
+        </div>
+
+        <!-- Total / Residual Risk -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Formula 4: Total Risk vs Residual Risk</h3>
+          <p class="text-slate-500 text-sm mb-3">Rủi ro tổng thể và rủi ro còn lại / Risk before and after controls</p>
+          <div class="formula-box">
+            <span class="result">Total Risk</span>    <span class="eq">=</span> <span class="var">Threat</span> <span class="eq">×</span> <span class="var">Vulnerability</span> <span class="eq">×</span> <span class="var">Asset Value</span>
+            <br/><br/>
+            <span class="result">Residual Risk</span> <span class="eq">=</span> <span class="var">Total Risk</span> <span class="eq">×</span> <span class="eq">(1 − Control Effectiveness)</span>
+          </div>
+          <div class="note-box">
+            <strong>Key Rule:</strong> Risk can <em>NEVER</em> be zero. Residual risk always remains after controls are applied. The goal is risk <em>reduction</em>, not elimination. / Rủi ro không bao giờ bằng zero. Luôn còn rủi ro tồn dư sau khi áp dụng kiểm soát.
+          </div>
+
+          <!-- CVSS Reference Table -->
+          <h4 class="font-semibold text-slate-700 mt-4 mb-2">CVSS Score Reference — Severity &amp; SLA</h4>
+          <table>
+            <thead><tr><th>CVSS Score</th><th>Severity</th><th>Remediation SLA</th></tr></thead>
+            <tbody>
+              <tr><td>0.0</td><td>None</td><td>No action required</td></tr>
+              <tr><td>0.1 – 3.9</td><td><span class="text-green-700 font-semibold">Low</span></td><td>90 days</td></tr>
+              <tr><td>4.0 – 6.9</td><td><span class="text-yellow-600 font-semibold">Medium</span></td><td>30 days</td></tr>
+              <tr><td>7.0 – 8.9</td><td><span class="text-orange-600 font-semibold">High</span></td><td>7 days</td></tr>
+              <tr><td>9.0 – 10.0</td><td><span class="text-red-600 font-semibold">Critical</span></td><td>24 – 48 hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 2: Recovery Time Formulas
+      ════════════════════════════════════════ -->
+      <section id="recovery" class="mb-12">
+        <span class="section-label">D1 / D7 — Business Continuity &amp; Operations</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">⏱ Recovery Time Formulas</h2>
+
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-3">The Master Recovery Equation</h3>
+          <div class="formula-box">
+            <span class="var">RTO</span> <span class="eq">+</span> <span class="var">WRT</span> <span class="eq">≤</span> <span class="result">MTD</span>
+            <br/><br/>
+            <span class="var">RTO</span> <span class="eq">=</span> Recovery Time Objective
+                  — thời gian phục hồi hệ thống kỹ thuật
+            <br/>
+            <span class="var">WRT</span> <span class="eq">=</span> Work Recovery Time
+                  — thời gian xác nhận / restore dữ liệu sau khi hệ thống online
+            <br/>
+            <span class="result">MTD</span> <span class="eq">=</span> Maximum Tolerable Downtime
+                  — thời gian tối đa doanh nghiệp có thể chịu đựng
+            <br/>
+            <span class="var">RPO</span> <span class="eq">=</span> Recovery Point Objective
+                  — lượng dữ liệu tối đa có thể mất, tính theo thời gian
+          </div>
+
+          <div class="warning-box">
+            <strong>Critical Rule:</strong> If RTO + WRT &gt; MTD → Business FAILS before IT recovers → Unacceptable design. Must redesign recovery strategy or invest in faster recovery. / Nếu RTO + WRT &gt; MTD → doanh nghiệp sụp đổ trước khi IT phục hồi xong — thiết kế không được chấp nhận.
+          </div>
+
+          <h4 class="font-semibold text-slate-700 mt-4 mb-2">Example Table — Platform C Multi-Tenant Platform</h4>
+          <table>
+            <thead><tr><th>Tenant</th><th>MTD</th><th>RTO</th><th>WRT</th><th>RPO</th><th>RTO+WRT ≤ MTD?</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Partner A VN</strong><br/><span class="text-xs text-slate-500">Loan disbursement</span></td>
+                <td>8 h</td><td>4 h</td><td>2 h</td><td>15 min</td>
+                <td><span class="text-green-600 font-bold">✅ 6h ≤ 8h</span></td>
+              </tr>
+              <tr>
+                <td><strong>Partner E PH</strong><br/><span class="text-xs text-slate-500">Card processing</span></td>
+                <td>2 h</td><td>1 h</td><td>30 min</td><td>2 min</td>
+                <td><span class="text-green-600 font-bold">✅ 1.5h ≤ 2h</span></td>
+              </tr>
+              <tr>
+                <td><strong>Partner C PH</strong><br/><span class="text-xs text-slate-500">Lead generation</span></td>
+                <td>24 h</td><td>8 h</td><td>2 h</td><td>1 h</td>
+                <td><span class="text-green-600 font-bold">✅ 10h ≤ 24h</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 3: Biometric Formulas
+      ════════════════════════════════════════ -->
+      <section id="biometric" class="mb-12">
+        <span class="section-label">D5 — Identity &amp; Access Management</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">🔐 Biometric Error Rate Formulas</h2>
+
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-3">Crossover Error Rate (CER / EER)</h3>
+          <div class="formula-box">
+            <span class="result">CER</span> <span class="eq">=</span> point where <span class="var">FAR</span> <span class="eq">=</span> <span class="var">FRR</span>
+            <br/><br/>
+            <span class="var">FAR</span> <span class="eq">=</span> False Accept Rate
+                  — người sai được vào (rủi ro bảo mật / security risk)
+            <br/>
+            <span class="var">FRR</span> <span class="eq">=</span> False Reject Rate
+                  — người đúng bị từ chối (rủi ro usability / user experience)
+            <br/>
+            <span class="result">CER/EER</span> <span class="eq">=</span> Crossover Error Rate — điểm giao FAR = FRR — đo độ chính xác tổng thể
+          </div>
+
+          <div class="note-box">
+            <strong>Rule:</strong> <strong>Lower CER = More accurate system.</strong> A system with CER of 1% is more accurate than one with CER of 5%. The CER is the single number used to compare biometric systems.
+          </div>
+
+          <h4 class="font-semibold text-slate-700 mt-4 mb-2">Trade-off: Security vs Usability</h4>
+          <div class="comparison-row">
+            <div class="comp-left">
+              <strong class="block text-red-700 mb-1">High Security Priority</strong>
+              <p class="text-sm text-red-800">Lower FAR threshold → Accept more FRR (more rejections). Tighter security, more friction for users.</p>
+              <p class="text-xs text-red-600 mt-1">Example: Government facility access control</p>
+            </div>
+            <div class="comp-right">
+              <strong class="block text-green-700 mb-1">High Usability Priority</strong>
+              <p class="text-sm text-green-800">Lower FRR threshold → Accept more FAR (security risk). Smoother UX, but higher impersonation risk.</p>
+              <p class="text-xs text-green-600 mt-1">Example: Consumer banking app fingerprint login</p>
+            </div>
+          </div>
+          <div class="note-box mt-3">
+            <strong>Partner E scenario:</strong> Consumer card app — balance both FAR and FRR. Target CER &lt; 1% for production deployment.
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 4: Priority Chains & Mnemonics
+      ════════════════════════════════════════ -->
+      <section id="priority" class="mb-12">
+        <span class="section-label">All Domains — Mindset</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">🧠 ISC2 Priority Chains &amp; Mnemonics</h2>
+
+        <!-- Chain 1 -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Chain 1: ISC2 Decision Priority</h3>
+          <p class="text-slate-500 text-sm mb-3">Thứ tự ưu tiên khi ra quyết định / When answering CISSP questions, always think in this order</p>
+          <div class="priority-chain">
+            <span class="p-pill">Risk / Business Impact</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Policy / Governance</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">People / Process</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Technology</span>
+          </div>
+          <div class="mnemonic-box">
+            <span class="word">R P P T</span>
+            <span class="expand"><strong>R</strong>eal <strong>P</strong>olicemen <strong>P</strong>rotect <strong>T</strong>own — Risk, Policy, People, Technology</span>
+          </div>
+          <p class="text-sm text-slate-600">ISC2 always prioritizes risk and business impact first, then governance/policy, then people and process, and technology solutions last.</p>
+        </div>
+
+        <!-- Chain 2 -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Chain 2: ISC2 Code of Ethics Canons (Priority Order)</h3>
+          <p class="text-slate-500 text-sm mb-3">Thứ tự ưu tiên trong Code of Ethics — Society đứng ĐẦU</p>
+          <div class="priority-chain">
+            <span class="p-pill">1. Society &amp; Public</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">2. Principals / Clients</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">3. Profession</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">4. Self</span>
+          </div>
+          <div class="mnemonic-box">
+            <span class="word">S P P S</span>
+            <span class="expand"><strong>S</strong>mart <strong>P</strong>eople <strong>P</strong>rotect <strong>S</strong>ociety — but Society is ALWAYS FIRST</span>
+          </div>
+          <div class="note-box">
+            <strong>Exam trap:</strong> When employer interests conflict with public safety, <em>Society always wins</em>. You must protect the public even if your employer says otherwise.
+          </div>
+        </div>
+
+        <!-- Chain 3 -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Chain 3: Incident Response Phases (NIST 800-61)</h3>
+          <p class="text-slate-500 text-sm mb-3">Các giai đoạn phản ứng sự cố / IR lifecycle in order</p>
+          <div class="priority-chain">
+            <span class="p-pill">Preparation</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Detection</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Containment</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Eradication</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Recovery</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Lessons Learned</span>
+          </div>
+          <div class="mnemonic-box">
+            <span class="word">PDCERL</span>
+            <span class="expand"><strong>P</strong>lease <strong>D</strong>on't <strong>C</strong>all <strong>E</strong>mergency <strong>R</strong>esponders <strong>L</strong>ately</span>
+          </div>
+        </div>
+
+        <!-- Chain 4 -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Chain 4: Evidence Collection Order</h3>
+          <p class="text-slate-500 text-sm mb-3">Thứ tự thu thập bằng chứng: dễ mất nhất → bền nhất / Most volatile → Least volatile (RFC 3227)</p>
+          <div class="priority-chain">
+            <span class="p-pill">CPU / Cache</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">RAM</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Swap / Page File</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Network State</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Processes</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Disk</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Removable Media</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Remote Logs</span>
+          </div>
+          <div class="mnemonic-box">
+            <span class="word">CRSNPDRL</span>
+            <span class="expand"><strong>C</strong>ats <strong>R</strong>eally <strong>S</strong>eem <strong>N</strong>ice, <strong>P</strong>eople <strong>D</strong>on't <strong>R</strong>ealize (it) <strong>L</strong>ater</span>
+          </div>
+          <div class="note-box">
+            <strong>Forensic rule:</strong> Always collect most volatile evidence first. CPU registers and cache are gone the moment power is cut. Remote logs are the safest and can be retrieved later.
+          </div>
+        </div>
+
+        <!-- Chain 5 -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Chain 5: BCP / DR Testing (Least → Most Disruptive)</h3>
+          <p class="text-slate-500 text-sm mb-3">Thứ tự kiểm tra BCP từ nhẹ đến nặng / Testing escalation ladder</p>
+          <div class="priority-chain">
+            <span class="p-pill">Checklist Review</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Tabletop Exercise</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Simulation</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Parallel Test</span>
+            <span class="p-arr">→</span>
+            <span class="p-pill">Full Interruption</span>
+          </div>
+          <div class="mnemonic-box">
+            <span class="word">CTSPF</span>
+            <span class="expand"><strong>C</strong>hildren <strong>T</strong>ry <strong>S</strong>wimming <strong>P</strong>ools <strong>F</strong>irst</span>
+          </div>
+          <table>
+            <thead><tr><th>Test Type</th><th>Disruption</th><th>Production Systems</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Checklist Review</td><td>None</td><td>No impact</td><td>Document review only</td></tr>
+              <tr><td>Tabletop Exercise</td><td>None</td><td>No impact</td><td>Discussion-based walkthrough</td></tr>
+              <tr><td>Simulation</td><td>Low</td><td>No impact</td><td>Realistic scenario practice</td></tr>
+              <tr><td>Parallel Test</td><td>Medium</td><td>Both run simultaneously</td><td>DR site activated, production stays up</td></tr>
+              <tr><td>Full Interruption</td><td><span class="text-red-600 font-semibold">High</span></td><td>Production shut down</td><td>Most realistic — real failover test</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 5: Cryptography Quick Reference
+      ════════════════════════════════════════ -->
+      <section id="crypto" class="mb-12">
+        <span class="section-label">D3 — Security Architecture &amp; Engineering</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">🔑 Cryptography Quick Reference</h2>
+
+        <!-- Key Operation Rules -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-3">Key Operation Rules — Which Key for What?</h3>
+          <table>
+            <thead><tr><th>Operation</th><th>Key Used</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Encrypt data for recipient</strong></td>
+                <td>Recipient's <span class="text-blue-600 font-semibold">PUBLIC key</span></td>
+                <td>TLS: browser uses server's public key</td>
+              </tr>
+              <tr>
+                <td><strong>Decrypt received data</strong></td>
+                <td>YOUR <span class="text-red-600 font-semibold">PRIVATE key</span></td>
+                <td>Server decrypts session key with private key</td>
+              </tr>
+              <tr>
+                <td><strong>Sign a message / document</strong></td>
+                <td>YOUR <span class="text-red-600 font-semibold">PRIVATE key</span></td>
+                <td>JWT: server signs token with RSA private key</td>
+              </tr>
+              <tr>
+                <td><strong>Verify a signature</strong></td>
+                <td>Signer's <span class="text-blue-600 font-semibold">PUBLIC key</span></td>
+                <td>Client verifies JWT with server's public key</td>
+              </tr>
+              <tr>
+                <td><strong>HMAC (keyed hash)</strong></td>
+                <td><span class="text-purple-600 font-semibold">SHARED SECRET key</span></td>
+                <td>Partner D B2B API: both sides hold same HMAC key</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mnemonic-box mt-3">
+            <span class="word">EPIC</span>
+            <span class="expand"><strong>E</strong>ncrypt with <strong>P</strong>ublic, <strong>I</strong>dentify with <strong>C</strong>onfidential (private) — both encrypt &amp; sign use asymmetric but opposite key</span>
+          </div>
+        </div>
+
+        <!-- AES Modes -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-3">AES Modes Reference</h3>
+          <table>
+            <thead><tr><th>Mode</th><th>Security</th><th>Nonce / IV</th><th>FinTech Company X Usage</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>ECB</strong></td>
+                <td><span class="text-red-600 font-bold">❌ INSECURE</span><br/><span class="text-xs text-red-500">Same input → same output. Patterns visible.</span></td>
+                <td>None</td>
+                <td>Never use</td>
+              </tr>
+              <tr>
+                <td><strong>CBC</strong></td>
+                <td><span class="text-yellow-600 font-bold">⚠️ Good</span><br/><span class="text-xs text-slate-500">Padding oracle risk if implemented wrong.</span></td>
+                <td>IV required (random)</td>
+                <td>Legacy systems only</td>
+              </tr>
+              <tr>
+                <td><strong>CTR</strong></td>
+                <td><span class="text-green-600 font-bold">✅ Good</span><br/><span class="text-xs text-slate-500">Stream cipher. Parallelizable.</span></td>
+                <td>Nonce MUST be unique per key</td>
+                <td>Platform C PII field encryption</td>
+              </tr>
+              <tr>
+                <td><strong>GCM</strong></td>
+                <td><span class="text-green-700 font-bold">✅✅ Best</span><br/><span class="text-xs text-slate-500">Authenticated encryption (AEAD). Integrity + confidentiality.</span></td>
+                <td>Nonce required (96-bit recommended)</td>
+                <td>APIs, TLS 1.3, all new systems</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="warning-box mt-3">
+            <strong>AES-CTR Nonce Reuse = CATASTROPHE:</strong> Two ciphertexts encrypted with the same nonce can be XOR'd together to recover the plaintext — effectively no encryption. Always use <code>crypto/rand</code> for nonce generation. NEVER use counters or timestamps as nonces.
+            <br/><br/>
+            <em>Nonce lặp lại trong AES-CTR là thảm họa — hai ciphertext cùng nonce có thể bị XOR để lộ plaintext. Luôn dùng crypto/rand để tạo nonce.</em>
+          </div>
+        </div>
+
+        <!-- Hash Status -->
+        <div class="card">
+          <h3 class="text-lg font-bold text-slate-800 mb-3">Hash Algorithm Status</h3>
+          <table>
+            <thead><tr><th>Algorithm</th><th>Output Size</th><th>Status</th><th>Approved Use</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>MD5</strong></td>
+                <td>128-bit</td>
+                <td><span class="text-red-600 font-bold">❌ BROKEN</span><br/><span class="text-xs text-red-500">Collision attacks demonstrated 2004.</span></td>
+                <td>Never for security. Checksums only.</td>
+              </tr>
+              <tr>
+                <td><strong>SHA-1</strong></td>
+                <td>160-bit</td>
+                <td><span class="text-red-600 font-bold">❌ DEPRECATED</span><br/><span class="text-xs text-red-500">Practical collision attack (2017).</span></td>
+                <td>Never for new systems.</td>
+              </tr>
+              <tr>
+                <td><strong>SHA-256</strong></td>
+                <td>256-bit</td>
+                <td><span class="text-green-600 font-bold">✅ Current standard</span></td>
+                <td>Digital signatures, HMAC, certificate integrity</td>
+              </tr>
+              <tr>
+                <td><strong>SHA-3</strong></td>
+                <td>Variable (224–512)</td>
+                <td><span class="text-green-600 font-bold">✅ Alternative standard</span></td>
+                <td>High-security applications, post-SHA-2 transition</td>
+              </tr>
+              <tr>
+                <td><strong>bcrypt / Argon2</strong></td>
+                <td>Variable</td>
+                <td><span class="text-green-700 font-bold">✅ Password hashing</span></td>
+                <td>ALWAYS use for passwords. Never SHA-256 raw for passwords.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="note-box mt-2">
+            <strong>Key distinction:</strong> SHA-256 is for <em>integrity</em> (document hashing, signatures). bcrypt/Argon2 is for <em>passwords</em> — they are intentionally slow to resist brute-force. Using SHA-256 for passwords is a critical vulnerability.
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 6: Access Control Models
+      ════════════════════════════════════════ -->
+      <section id="access" class="mb-12">
+        <span class="section-label">D5 — Identity &amp; Access Management</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">🎯 Access Control Models Quick Reference</h2>
+
+        <div class="card">
+          <table>
+            <thead><tr><th>Model</th><th>Who Controls Access</th><th>Flexibility</th><th>Typical Use</th><th>TS Example</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>DAC</strong><br/><span class="text-xs text-slate-500">Discretionary</span></td>
+                <td>Object owner decides</td>
+                <td><span class="text-green-600 font-semibold">High</span></td>
+                <td>Linux files, shared drives, consumer apps</td>
+                <td><span class="text-slate-400 text-xs">N/A — too flexible for fintech</span></td>
+              </tr>
+              <tr>
+                <td><strong>MAC</strong><br/><span class="text-xs text-slate-500">Mandatory</span></td>
+                <td>System enforces labels</td>
+                <td><span class="text-red-600 font-semibold">Low (most restrictive)</span></td>
+                <td>Government classified systems, military</td>
+                <td><span class="text-slate-400 text-xs">N/A — too rigid for SaaS</span></td>
+              </tr>
+              <tr>
+                <td><strong>RBAC</strong><br/><span class="text-xs text-slate-500">Role-Based</span></td>
+                <td>Admin assigns roles to users</td>
+                <td><span class="text-yellow-600 font-semibold">Medium</span></td>
+                <td>Enterprise portals, SaaS admin modules</td>
+                <td>Platform C admin module — role-based permissions per lender</td>
+              </tr>
+              <tr>
+                <td><strong>ABAC</strong><br/><span class="text-xs text-slate-500">Attribute-Based</span></td>
+                <td>Policy engine evaluates attributes</td>
+                <td><span class="text-green-700 font-semibold">Very High</span></td>
+                <td>Fine-grained, context-aware, multi-tenant</td>
+                <td>Platform C per-lender scoped JWT validation (tenant + role + action)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mnemonic-box mt-4">
+            <span class="word">D M R A</span>
+            <span class="expand"><strong>D</strong>iscretionary = <strong>D</strong>irector decides (owner) · <strong>M</strong>andatory = <strong>M</strong>ilitary labels · <strong>R</strong>BAC = <strong>R</strong>oles in enterprise · <strong>A</strong>BAC = <strong>A</strong>ll attributes evaluated dynamically</span>
+          </div>
+
+          <div class="note-box mt-3">
+            <strong>Decision rule:</strong> Use <strong>RBAC</strong> when roles are stable and well-defined (e.g., Admin, Viewer, Approver). Use <strong>ABAC</strong> when context matters — time of day, location, tenant ID, data sensitivity level, or when the same user needs different permissions depending on the resource.
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 7: Security Model Rules
+      ════════════════════════════════════════ -->
+      <section id="models" class="mb-12">
+        <span class="section-label">D3 — Security Architecture &amp; Engineering</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">📐 Security Model Rules Quick Reference</h2>
+
+        <div class="card">
+          <table>
+            <thead><tr><th>Model</th><th>Focus</th><th>Rule 1</th><th>Rule 2</th><th>Memory Trick</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Bell-LaPadula</strong></td>
+                <td><span class="text-blue-600 font-semibold">Confidentiality</span></td>
+                <td>No Read UP (NRU)<br/><span class="text-xs text-slate-500">Can't read higher-classified data</span></td>
+                <td>No Write DOWN (NWD)<br/><span class="text-xs text-slate-500">Can't write to lower-classified</span></td>
+                <td>"BLP: info flows <em>UP</em>"<br/><span class="text-xs text-indigo-600">Simple Security + *-Property</span></td>
+              </tr>
+              <tr>
+                <td><strong>Biba</strong></td>
+                <td><span class="text-green-600 font-semibold">Integrity</span></td>
+                <td>No Read DOWN (NRD)<br/><span class="text-xs text-slate-500">Can't read lower-integrity data</span></td>
+                <td>No Write UP (NWU)<br/><span class="text-xs text-slate-500">Can't write to higher-integrity</span></td>
+                <td>"Biba: trust flows <em>DOWN</em>"<br/><span class="text-xs text-indigo-600">Opposite of BLP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Clark-Wilson</strong></td>
+                <td><span class="text-green-600 font-semibold">Integrity</span></td>
+                <td>Well-Formed Transactions (CDI + IVP)</td>
+                <td>Separation of Duties<br/><span class="text-xs text-slate-500">TP → UDI → CDI pipeline</span></td>
+                <td>"Clark-Wilson = Commercial banking"<br/><span class="text-xs text-indigo-600">Designed for business systems</span></td>
+              </tr>
+              <tr>
+                <td><strong>Brewer-Nash</strong></td>
+                <td><span class="text-purple-600 font-semibold">Conflicts of Interest</span></td>
+                <td>Cannot access competing clients in same conflict class</td>
+                <td>Dynamic SoD — access history determines future access</td>
+                <td>"Chinese Wall = Consulting firms"<br/><span class="text-xs text-indigo-600">Investment banks, law firms</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="comparison-row mt-4">
+            <div class="comp-left">
+              <strong class="block text-red-700 mb-1">Bell-LaPadula (BLP)</strong>
+              <p class="text-sm text-red-800">Protects <strong>confidentiality</strong>. Military classification. Read UP blocked, Write DOWN blocked. Information can only move UP the sensitivity ladder.</p>
+            </div>
+            <div class="comp-right">
+              <strong class="block text-green-700 mb-1">Biba Model</strong>
+              <p class="text-sm text-green-800">Protects <strong>integrity</strong>. Opposite direction rules. Read DOWN blocked (dirty input), Write UP blocked (contaminating clean data). Trust flows downward.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 8: Key Numbers to Memorize
+      ════════════════════════════════════════ -->
+      <section id="numbers" class="mb-12">
+        <span class="section-label">All Domains — Exam Essentials</span>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">🔢 CISSP Exam Key Numbers to Memorize</h2>
+
+        <div class="card">
+          <table>
+            <thead><tr><th>Number</th><th>What It Represents</th></tr></thead>
+            <tbody>
+              <tr><td><strong class="text-indigo-600">700 / 1000</strong></td><td>CISSP passing score (scaled scoring)</td></tr>
+              <tr><td><strong class="text-indigo-600">125 – 175</strong></td><td>Number of exam questions (CAT adaptive format)</td></tr>
+              <tr><td><strong class="text-indigo-600">180 min</strong></td><td>Exam duration (3 hours)</td></tr>
+              <tr><td><strong class="text-indigo-600">5 years</strong></td><td>Required work experience (minimum, in 2+ domains)</td></tr>
+              <tr><td><strong class="text-indigo-600">30 days</strong></td><td>Minimum wait after 1st failed attempt before retake</td></tr>
+              <tr><td><strong class="text-indigo-600">90 days</strong></td><td>Minimum wait before 3rd and subsequent attempts</td></tr>
+              <tr><td><strong class="text-indigo-600">9 months</strong></td><td>Time limit to submit endorsement after passing</td></tr>
+              <tr><td><strong class="text-indigo-600">15%</strong></td><td>D1 Security &amp; Risk Management exam weight (largest domain)</td></tr>
+              <tr><td><strong class="text-indigo-600">10%</strong></td><td>D2 Asset Security exam weight (smallest domain)</td></tr>
+              <tr><td><strong class="text-indigo-600">72 hours</strong></td><td>GDPR + Philippines DPA breach notification deadline to authority</td></tr>
+              <tr><td><strong class="text-indigo-600">9.0 – 10.0</strong></td><td>CVSS Critical range → patch within 24–48 hours</td></tr>
+              <tr><td><strong class="text-indigo-600">5 / hour</strong></td><td>OTP rate limit best practice (FinTech Company X implementation example)</td></tr>
+              <tr><td><strong class="text-indigo-600">3-2-1</strong></td><td>Backup rule: 3 copies, 2 different media types, 1 offsite location</td></tr>
+              <tr><td><strong class="text-indigo-600">EAL 4</strong></td><td>Most common commercial Common Criteria evaluation level</td></tr>
+              <tr><td><strong class="text-indigo-600">128-bit</strong></td><td>AES minimum key size (256-bit strongly preferred)</td></tr>
+              <tr><td><strong class="text-indigo-600">2048-bit</strong></td><td>RSA minimum key size for current security</td></tr>
+              <tr><td><strong class="text-indigo-600">256-bit</strong></td><td>ECC key equivalent in strength to RSA-3072</td></tr>
+            </tbody>
+          </table>
+
+          <div class="mnemonic-box mt-4">
+            <span class="word">3-2-1 Backup Rule</span>
+            <span class="expand">3 total copies of data · 2 different storage media types · 1 copy stored offsite (or in cloud). If you only have 2 copies on the same disk — that's not a backup. / 3 bản sao — 2 loại phương tiện — 1 bản offsite.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="border-t border-slate-200 pt-8 pb-12">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-slate-500 text-sm font-medium mb-1">CISSP Study Wiki — Quick Reference Pages</p>
+            <div class="flex flex-wrap gap-3">
+              <a href="index.html" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium transition">🏠 Master Index</a>
+              <span class="text-slate-300">|</span>
+              <a href="exam-tips.html" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium transition">⚡ Exam Tips</a>
+              <span class="text-slate-300">|</span>
+              <a href="cissp-mindset.html" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium transition">🧠 ISC2 Mindset</a>
+              <span class="text-slate-300">|</span>
+              <a href="start-here.html" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium transition">🚀 Start Here</a>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-slate-400 text-xs">Domain coverage: D1 · D3 · D5 · D7</p>
+            <p class="text-slate-400 text-xs mt-0.5">All formulas verified against ISC2 CISSP CBK 2024</p>
+          </div>
+        </div>
+      </footer>
+
+    </div><!-- /max-w-4xl -->
+  </main>
+
+</body>
+</html>
